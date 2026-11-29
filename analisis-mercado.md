@@ -2,6 +2,19 @@
 
 Actualizado: 29 nov 2026. Todos los precios están en USD, salvo donde se indica otra moneda. Son precios publicados por cada proveedor, no cotizaciones.
 
+## Precios aplicados en la calculadora (29 nov 2026)
+| Módulo | Instalación | Mensual |
+|---|---|---|
+| Página web | $250 | $20 |
+| Dominio propio | $25 | $2 |
+| Agente de WhatsApp | $140 | $59 |
+| Número nuevo | $20 | $8 |
+| Dashboard N1 / N2 / N3 | $30 / $60 / $150 | $12 / $30 / $75 |
+| Conexión agente ↔ Dashboard | $50 | $15 |
+| Redes básico / pro | $50 / $80 | $160 / $280 |
+
+Instalación en modo «precios fijos». El modo «costo + %» sigue disponible como referencia del mínimo con 30% de ganancia. Los descuentos se deciden por cliente.
+
 ## Resumen
 
 | Módulo | Mercado (referencias) | Calculadora hoy | Propuesta para evaluar |

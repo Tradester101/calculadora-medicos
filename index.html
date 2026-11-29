@@ -240,18 +240,18 @@ details summary{cursor:pointer;font:700 18px 'Red Hat Display';padding:4px 0;min
 {
 const DEF={
  p:{ // precio al médico: [nombre, instalación, mensual, costo instalación, costo mensual]
-  web:['Página web',120,15,0,0],
-  dom:['Dominio propio',0,2,13,1.1],
-  ag:['Agente de WhatsApp',80,40,0,8],
-  num:['Número nuevo',10,8,5,5],
-  p1:['Dashboard nivel 1 · Agenda personal',30,10,0,0],
-  p2:['Dashboard nivel 2 · Consultorio',60,25,0,2],
-  p3:['Dashboard nivel 3 · Clínica / equipo',150,60,0,6],
-  int:['Conexión agente WA ↔ Dashboard',40,15,0,1],
-  rb:['Redes básico (12 posts/mes)',0,120,0,0],
-  rp:['Redes pro (20 posts + reels)',30,220,0,10]},
+  web:['Página web',250,20,0,0],
+  dom:['Dominio propio',25,2,13,1.1],
+  ag:['Agente de WhatsApp',140,59,0,8],
+  num:['Número nuevo',20,8,5,5],
+  p1:['Dashboard nivel 1 · Agenda personal',30,12,0,0],
+  p2:['Dashboard nivel 2 · Consultorio',60,30,0,2],
+  p3:['Dashboard nivel 3 · Clínica / equipo',150,75,0,6],
+  int:['Conexión agente WA ↔ Dashboard',50,15,0,1],
+  rb:['Redes básico (12 posts/mes)',50,160,0,0],
+  rp:['Redes pro (20 posts + reels)',80,280,0,10]},
  redes:{subs:55,piso:45,cli:1},
- hrs:{web:8,dom:0.5,ag:6,num:1,p1:2,p2:4,p3:10,int:3,rb:2,rp:3},rate:10,instMode:'calc',instPct:30,
+ hrs:{web:8,dom:0.5,ag:6,num:1,p1:2,p2:4,p3:10,int:3,rb:2,rp:3},rate:10,instMode:'fijo',instPct:30,
  msg:{util:0.013,mkt:0.085},
  fijos:[['Vercel Pro (hosting comercial)',20],['Servidor del agente (VPS)',6],['Base de datos (Supabase)',0],['Herramientas de redes (programador)',0]],
  per:[['Mensual',1,0],['Trimestral',3,5],['Semestral',6,10],['Anual',12,15]],
@@ -261,9 +261,9 @@ const PRE=[['Web + agente WA',{web:1,dom:1,ag:1}],['Web + Dashboard',{web:1,dom:
 const KEYS=['web','dom','ag','num','pan','int','red'];
 let S;
 const clone=o=>JSON.parse(JSON.stringify(o));
-try{S=JSON.parse(localStorage.getItem('calc-medicos-v4'))}catch(e){}
+try{S=JSON.parse(localStorage.getItem('calc-medicos-v5'))}catch(e){}
 if(!S||!S.p||!S.redes||!S.p.int||!S.hrs)S=clone(DEF);
-const save=()=>{try{localStorage.setItem('calc-medicos-v4',JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem('calc-medicos-v5',JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 const num=id=>Math.max(0,parseFloat($(id).value)||0);
 const usd=(v,d)=>(v<0?'−':'')+'$'+Math.abs(v).toLocaleString('es-VE',{minimumFractionDigits:d??0,maximumFractionDigits:d??0});
