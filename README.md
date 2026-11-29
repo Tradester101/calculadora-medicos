@@ -22,6 +22,8 @@ Herramienta privada para cotizar el paquete digital para médicos:
 | Archivo | Uso |
 |---|---|
 | `index.html` | La calculadora completa, en un solo archivo, sin build |
+| `documentos.html` | Página con todos los PDF: descargar, ver o compartir por WhatsApp (envía el archivo) |
+| `pdf/` | Lista de precios, propuestas (web, Dashboard, agente↔Dashboard), tutorial Etapa 1 y presupuesto de ejemplo |
 | `analisis-mercado.md` | Notas del análisis de mercado para ajustar precios |
 | `vercel.json` | Configuración del despliegue (noindex) |
 

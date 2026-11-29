@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Documentos para médicos</title>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--panel:light-dark(#fff,#0f1a3a);--ink:light-dark(#0b1430,#e8ecf7);--mut:light-dark(#5a6482,#9aa6c6);--line:light-dark(#dde2ee,#22305a);--ox:#0b1f4b;--wa:#1fa855}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Red Hat Text',system-ui,sans-serif}
+.top{background:var(--ox);color:#fff;padding:24px max(5vw,16px) 20px}
+.top h1{font:800 clamp(26px,4vw,36px)/1.1 'Red Hat Display';margin:0}
+.top p{margin:6px 0 0;color:#c4cde6}
+.top a{color:#fff;font-weight:600}
+.wrap{max-width:1000px;margin:0 auto;padding:20px max(3vw,14px) 50px}
+h2{font:700 18px 'Red Hat Display';margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.doc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.doc b{font:700 17px 'Red Hat Display'}
+.doc p{margin:0;color:var(--mut);font-size:14px}
+.doc small{color:var(--mut);font-size:13px}
+.doc .who{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:light-dark(#e6ebf7,#16244d);align-self:flex-start}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 14px;border-radius:12px;font:600 14px 'Red Hat Text';text-decoration:none;cursor:pointer;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn:focus-visible{outline:3px solid #e0115f;outline-offset:2px}
+.note{font-size:13px;color:var(--mut);margin-top:18px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ox);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
+</style></head><body>
+<header class="top"><h1>Documentos para médicos</h1>
+<p>Descarga o comparte por WhatsApp cada PDF. <a href="/">← Volver a la calculadora</a></p></header>
+<main class="wrap">
+  <h2>Para enviar a médicos</h2><div class="grid" id="g1"></div>
+  <h2>Ejemplos y uso interno</h2><div class="grid" id="g2"></div>
+  <p class="note">«Compartir por WhatsApp» envía el archivo PDF, no un enlace. Esta página está protegida, así que un enlace no le abriría al médico. En el celular se abre el menú para compartir: elige WhatsApp y el contacto. En la computadora, si tu navegador no puede compartir archivos, el PDF se descarga y se abre WhatsApp Web con un mensaje listo para que adjuntes el archivo.</p>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+{
+const D=[
+ {f:'Lista-de-Precios-2026.pdf',t:'Lista de precios 2026',d:'Todos los servicios con instalación, mensual y anual, más paquetes sugeridos.',p:1,g:1,who:'Para elegir servicios',m:'Te comparto la lista de precios de nuestros servicios digitales para tu consultorio.'},
+ {f:'Propuesta-Pagina-Web-Medica.pdf',t:'Propuesta: página web médica',d:'Cómo se ve tu web, estilos, dominio propio y lo que necesitamos.',p:11,g:1,who:'Web',m:'Te comparto la propuesta de página web para tu consultorio.'},
+ {f:'Propuesta-Panel-Medico.pdf',t:'Propuesta: Dashboard (panel médico)',d:'Agenda privada en tu dominio, instalable como app, con recordatorios por WhatsApp.',p:11,g:1,who:'Dashboard',m:'Te comparto la propuesta del panel médico para tu consultorio.'},
+ {f:'Propuesta-Agente-Panel.pdf',t:'Propuesta: agente WhatsApp ↔ Dashboard',d:'Cómo las citas que agenda el asistente entran solas a tu panel.',p:6,g:1,who:'Agente + Dashboard',m:'Te comparto cómo funciona el asistente de WhatsApp conectado a tu panel.'},
+ {f:'Tutorial-Agente-WhatsApp-Etapa1.pdf',t:'Tutorial: agente de WhatsApp · Etapa 1',d:'Paso a paso para crear tu cuenta de desarrollador y tu app en Meta.',p:11,g:1,who:'Para el médico que contrata',m:'Te comparto el tutorial para preparar tu cuenta de Meta (Etapa 1).'},
+ {f:'Presupuesto-Ejemplo.pdf',t:'Presupuesto de ejemplo',d:'Ejemplo con una médica ficticia y las opciones mensual y anual. Genera los reales en la calculadora.',p:1,g:2,who:'Ejemplo',m:'Te comparto un ejemplo de presupuesto.'}
+];
+const $=id=>document.getElementById(id);
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)};
+const card=(x,i)=>`<article class="doc"><span class="who">${x.who}</span><b>${x.t}</b><p>${x.d}</p><small>PDF · ${x.p} ${x.p>1?'páginas':'página'}</small>
+ <div class="acts"><button class="btn wa" data-i="${i}">Compartir por WhatsApp</button><a class="btn" href="pdf/${x.f}" download>Descargar</a><a class="btn" href="pdf/${x.f}" target="_blank" rel="noopener">Ver</a></div></article>`;
+$('g1').innerHTML=D.map((x,i)=>x.g===1?card(x,i):'').join('');
+$('g2').innerHTML=D.map((x,i)=>x.g===2?card(x,i):'').join('');
+async function share(x){
+  try{
+    const r=await fetch('pdf/'+x.f);if(!r.ok)throw new Error('no');const b=await r.blob();
+    const file=new File([b],x.f,{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:x.t,text:x.m});return}
+    const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=x.f;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+    toast('PDF descargado. Adjúntalo en WhatsApp.');
+    window.open('https://wa.me/?text='+encodeURIComponent(x.m+' (te envío el PDF adjunto)'),'_blank','noopener');
+  }catch(e){if(e&&e.name==='AbortError')return;toast('No se pudo compartir. Usa «Descargar».')}
+}
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)share(D[+b.dataset.i])});
+}
+</script>
+</body></html>
