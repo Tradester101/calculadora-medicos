@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Calculadora de presupuestos</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: herramienta privada de precios, clara como una hoja de cálculo de un buen contador
+   IDEA: una cotización que se arma sola; la cifra que le das al médico y la que te queda a ti
+   PICTURE: el resultado grande (precio cliente / mi inversión / mi ganancia) fijo junto a los controles
+   COLOUR and TYPE: banda azul oxford #0b1f4b, paneles blancos, magenta #e0115f para la ganancia; Red Hat Display + Red Hat Text
+   LAYOUT: controles a la izquierda, resultado pegajoso a la derecha; debajo comparativa, presupuesto y ajustes */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--panel:light-dark(#fff,#0f1a3a);--ink:light-dark(#0b1430,#e8ecf7);--mut:light-dark(#5a6482,#9aa6c6);--line:light-dark(#dde2ee,#22305a);--ox:#0b1f4b;--mag:#e0115f;--ok:light-dark(#0f7a4a,#4fd59a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Red Hat Text',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Red Hat Display',sans-serif;line-height:1.08;margin:0}
+.top{background:var(--ox);color:#fff;padding:26px max(5vw,16px) 22px}
+.top h1{font-size:clamp(28px,4vw,40px);font-weight:800;text-wrap:balance}
+.top p{margin:6px 0 0;color:#c4cde6;max-width:70ch}
+.wrap{max-width:1240px;margin:0 auto;padding:22px max(3vw,14px) 60px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.card h2{font-size:20px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:10px 14px;font:600 14px 'Red Hat Text';cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:var(--ox);color:#fff;border-color:var(--ox)}
+.mod{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.mod:first-of-type{border-top:0}
+.mod b{display:block}.mod small{color:var(--mut);font-size:13px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--ox)}
+input[type=number],input[type=text],select{font:16px 'Red Hat Text';color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;min-height:44px;width:100%}
+input[type=number]{text-align:right}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut);font-weight:600}
+.res{position:sticky;top:14px}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.sv{position:relative;display:block;cursor:pointer}
+.sv input{position:absolute;top:12px;right:12px}
+.sv>span{display:flex;flex-direction:column;gap:3px;height:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 40px 12px 14px;min-height:96px}
+.sv b{font-family:'Red Hat Display';font-size:16px}.sv small{color:var(--mut);font-size:13px;line-height:1.35}
+.sv em{font-style:normal;font-size:13px;font-weight:600;margin-top:auto;color:var(--ox)}
+:root[data-theme=dark] .sv em{color:#9fb6ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sv em{color:#9fb6ff}}
+.sv input:checked+span{border-color:var(--ox);background:light-dark(#e6ebf7,#16244d);box-shadow:inset 0 0 0 1px var(--ox)}
+.sv.hl>span{border-style:dashed}
+.big{background:var(--ox);color:#fff;border-radius:16px;padding:20px;margin-bottom:16px}
+.big .k{font-size:13px;color:#c4cde6}
+.big .v{font:800 clamp(34px,5vw,52px)/1 'Red Hat Display';white-space:nowrap}
+.big .v small{font-size:16px;font-weight:600;color:#c4cde6}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.trio>div{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px}
+.trio .v{font-size:clamp(20px,2.6vw,26px)}
+.gain .v{color:#ff6fa3}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-weight:600;color:var(--mut);font-size:13px;padding:6px 8px;border-bottom:1.5px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700;border-bottom:0}
+.neg{color:var(--mag)}.pos{color:var(--ok)}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--mag)}
+.btn{background:var(--mag);color:#fff;border:0;border-radius:12px;padding:12px 18px;font:700 15px 'Red Hat Text';cursor:pointer;min-height:44px}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+pre.q{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:14px;font:14px/1.55 'Red Hat Text';margin:12px 0}
+.note{font-size:13px;color:var(--mut)}
+details summary{cursor:pointer;font:700 18px 'Red Hat Display';padding:4px 0;min-height:44px;display:flex;align-items:center}
+.set td input{min-height:38px;padding:6px 8px;max-width:110px}
+.scroll{overflow-x:auto}
+.qwrap{background:#c9ced9;border-radius:12px;padding:14px;overflow:hidden}
+.qdoc{width:794px;transform-origin:top left;background:#fff;color:#1A2433;font:13px/1.5 'Figtree',sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.qdoc .qh{background:#0B1F3A;color:#fff;padding:34px 44px 28px;display:flex;justify-content:space-between;gap:20px}
+.qdoc .qh .br{font:800 22px 'Figtree';letter-spacing:-.01em}.qdoc .qh .br small{display:block;font-weight:500;font-size:12px;color:#c9d3e6;margin-top:4px}
+.qdoc .qh .tt{text-align:right}.qdoc .qh .tt b{display:block;font:800 26px 'Figtree';color:#E5C96A;letter-spacing:.04em}.qdoc .qh .tt span{font-size:12px;color:#c9d3e6}
+.qdoc .gl{height:4px;background:#C9A227}
+.qdoc .qb{padding:26px 44px 30px}
+.qdoc .to{display:flex;justify-content:space-between;gap:20px;margin-bottom:18px}
+.qdoc .to .k{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#C9A227}
+.qdoc .to b{display:block;font-size:17px;color:#0B1F3A}
+.qdoc table{font-size:12.5px;border-collapse:collapse;width:100%}
+.qdoc th{background:#F3F5F9;color:#0B1F3A;font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:9px 10px;border:0}
+.qdoc td{padding:10px;border-bottom:1px solid #E4E7EC;color:#1A2433}
+.qdoc td small{display:block;color:#5A6576;font-size:11.5px}
+.qdoc .sum{display:grid;grid-template-columns:1fr 300px;gap:24px;margin-top:18px;align-items:start}
+.qdoc .sum table td{border-bottom:1px solid #EEF0F3;padding:7px 4px}
+.qdoc .pay{background:#0B1F3A;color:#fff;border-radius:12px;padding:16px 18px;margin-top:10px}
+.qdoc .pay span{font-size:11px;color:#c9d3e6;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.qdoc .pay b{display:block;font:800 30px 'Figtree';color:#E5C96A;white-space:nowrap}
+.qdoc .pay small{color:#c9d3e6}
+.qdoc .cond{font-size:11.5px;color:#5A6576;margin:0;padding-left:16px}
+.qdoc .cond li{margin-bottom:4px}
+.qdoc .disc{display:inline-block;background:#FBF6E6;border:1px solid #E5C96A;color:#7a5d00;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700}
+.qdoc .opts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.qdoc .op{border:1.5px solid #E4E7EC;border-radius:14px;padding:16px 18px}
+.qdoc .op span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5A6576}
+.qdoc .op b{display:block;font:800 30px 'Figtree';color:#0B1F3A;margin:4px 0 6px;white-space:nowrap}.qdoc .op b i{font-style:normal;font-size:14px;font-weight:600;color:#5A6576}
+.qdoc .op p{margin:0;font-size:12.5px;color:#1A2433;line-height:1.55}
+.qdoc .op.best{background:#0B1F3A;border-color:#0B1F3A}.qdoc .op.best span{color:#E5C96A}.qdoc .op.best b{color:#fff}.qdoc .op.best b i,.qdoc .op.best p{color:#d5dcea}.qdoc .op.best strong{color:#E5C96A}
+.qdoc h5{font:800 12px 'Figtree';letter-spacing:.12em;text-transform:uppercase;color:#C9A227;margin:20px 0 6px}
+.qdoc .pk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.qdoc .pk div{border:1.5px solid #E4E7EC;border-radius:12px;padding:12px 14px}
+.qdoc .pk div.best{background:#0B1F3A;border-color:#0B1F3A;color:#fff}
+.qdoc .pk b{display:block;font-size:13.5px;color:#0B1F3A;margin-bottom:6px}.qdoc .pk div.best b{color:#E5C96A}
+.qdoc .pk p{margin:0;font-size:12px;line-height:1.55}.qdoc .pk div.best p{color:#d5dcea}
+.qdoc .pk strong{font-size:17px}
+.qdoc td.an{color:#7a5d00;font-weight:700}
+.qdoc.pl .qh{padding:24px 40px 20px}.qdoc.pl .qb{padding:14px 40px 16px!important}
+.qdoc.pl td{padding:6px 10px;font-size:12px}.qdoc.pl td small{font-size:10.5px}.qdoc.pl th{padding:7px 10px}
+.qdoc.pl h5{margin:14px 0 6px}.qdoc.pl .pk div{padding:10px 12px}.qdoc.pl .cond li{margin-bottom:2px;font-size:11px}.qdoc.pl .qf{padding:10px 40px 14px}
+.qdoc .qf{border-top:1px solid #E4E7EC;padding:14px 44px 22px;display:flex;justify-content:space-between;font-size:11.5px;color:#5A6576}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ox);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.res{position:static}}
+@media(max-width:600px){.trio{grid-template-columns:minmax(0,1fr)}.mod{grid-template-columns:auto minmax(0,1fr)}.mod select{grid-column:2}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style></head><body>
+<header class="top"><h1>Calculadora de presupuestos · Servicio para médicos</h1>
+<p>Solo para ti. Elige lo que quiere el médico y verás su precio, tu inversión mensual y tu ganancia. Todo en USD. Los precios y costos son ejemplos editables en «Ajustes».</p></header>
+<main class="wrap">
+<div class="grid">
+<section>
+  <div class="card"><h2>Cliente</h2>
+    <div class="row"><label class="f">Médico<input type="text" id="cli" value="Dra. Ejemplo"></label>
+    <label class="f">Especialidad<input type="text" id="esp" value="Cirugía pediátrica"></label></div></div>
+
+  <div class="card"><h2>Servicios a la carta</h2>
+    <p class="note" style="margin:-4px 0 12px">Toca cada servicio que quiere el médico. También puedes partir de un paquete y ajustar.</p>
+    <div class="svc" id="svc">
+      <label class="sv"><input type="checkbox" id="m_web"><span><b>Página web</b><small>Diseño, hosting y mantenimiento</small><em data-pr="web"></em></span></label>
+      <label class="sv"><input type="checkbox" id="m_dom"><span><b>Dominio propio</b><small>.com a nombre del médico</small><em data-pr="dom"></em></span></label>
+      <label class="sv"><input type="checkbox" id="m_pan"><span><b>Dashboard (panel médico)</b><small>panel.dominio.com · PWA / APK</small><em data-pr="pan"></em></span></label>
+      <label class="sv"><input type="checkbox" id="m_ag"><span><b>Agente de WhatsApp</b><small>Agenda, responde y recuerda citas</small><em data-pr="ag"></em></span></label>
+      <label class="sv hl"><input type="checkbox" id="m_int"><span><b>Agente WA ↔ Dashboard</b><small>Las citas de WhatsApp entran solas al panel</small><em data-pr="int"></em></span></label>
+      <label class="sv"><input type="checkbox" id="m_num"><span><b>Número nuevo de pago</b><small>Si no tiene un número libre</small><em data-pr="num"></em></span></label>
+      <label class="sv"><input type="checkbox" id="m_red"><span><b>Redes sociales</b><small>Posts, imágenes y videos con IA</small><em data-pr="red"></em></span></label>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <label class="f">Nivel del Dashboard<select id="pan_n"><option value="1">Nivel 1 · Agenda personal</option><option value="2" selected>Nivel 2 · Consultorio</option><option value="3">Nivel 3 · Clínica / equipo</option></select></label>
+      <label class="f">Plan de redes<select id="red_n"><option value="b">Básico · 12 posts/mes</option><option value="p">Pro · 20 posts + reels</option></select></label>
+    </div>
+    <p class="note" id="intNote" style="margin:10px 0 0"></p>
+    <h3 style="font-size:16px;margin:16px 0 8px">Paquetes rápidos</h3><div class="chips" id="presets"></div>
+  </div>
+
+  <div class="card"><h2>Uso del agente (mensajes de Meta)</h2>
+    <div class="row">
+      <label class="f">Citas al mes<input type="number" id="citas" min="0" value="60"></label>
+      <label class="f">Recordatorios por cita<input type="number" id="rpc" min="0" value="2"></label>
+      <label class="f">Avisos al médico/mes<input type="number" id="avm" min="0" value="30"></label>
+      <label class="f">Mensajes de marketing/mes<input type="number" id="mkt" min="0" value="0"></label>
+    </div>
+    <p class="note" style="margin:10px 0 0">Las respuestas a pacientes dentro de las 24 h siguientes a su mensaje no pagan plantilla. Los recordatorios y los avisos son plantillas de utilidad.</p></div>
+
+  <div class="card"><h2>Forma de pago</h2>
+    <div class="row">
+      <label class="f">Periodo<select id="per"></select></label>
+      <label class="f">Método<select id="met"></select></label>
+      <label class="f">Descuento extra %<input type="number" id="dx" min="0" max="100" value="0"></label>
+      <label class="f">Cobrar instalación<select id="inst"><option value="1">Completa al inicio</option><option value="2">En 2 cuotas</option><option value="0">Bonificada (gratis)</option></select></label>
+    </div>
+    <label style="display:flex;gap:10px;align-items:center;margin-top:12px"><input type="checkbox" id="tras" checked> Cobrar la comisión del método al cliente</label></div>
+
+  <div class="card"><h2>Precio de instalación</h2>
+    <div class="chips" role="group" aria-label="Modo de precio"><button class="chip" id="imC">Costo + % de ganancia</button><button class="chip" id="imF">Mis precios fijos</button></div>
+    <div id="ipBox" style="margin-top:12px">
+      <div class="row" style="align-items:end"><label class="f">Ganancia sobre el costo (mínimo 30%)<input type="number" id="ipct" min="30" step="5" value="30"></label></div>
+      <div class="chips" id="ipc" style="margin-top:10px"><button class="chip" data-v="30">30%</button><button class="chip" data-v="40">40%</button><button class="chip" data-v="50">50%</button><button class="chip" data-v="75">75%</button><button class="chip" data-v="100">100%</button></div>
+    </div>
+    <div class="scroll" style="margin-top:12px"><table id="itab"></table></div>
+    <p class="note" id="inote" style="margin:8px 0 0"></p></div>
+
+  <div class="card"><h2>Descuento en la instalación</h2>
+    <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="dI"> Aplicar descuento especial (primeros clientes, colegas, referidos)</label>
+    <div class="row" style="margin-top:12px;align-items:end">
+      <label class="f">Descuento %<input type="number" id="dIp" min="0" max="100" value="20"></label>
+      <label class="f">Motivo (sale en el presupuesto)<input type="text" id="dIm" value="Cliente fundador"></label>
+    </div>
+    <div class="chips" id="dIc" style="margin-top:10px"><button class="chip" data-v="10">10%</button><button class="chip" data-v="15">15%</button><button class="chip" data-v="20">20%</button><button class="chip" data-v="30">30%</button><button class="chip" data-v="50">50%</button></div></div>
+</section>
+
+<aside class="res">
+  <div class="big">
+    <div class="k">Precio mensual para el médico</div>
+    <div class="v" id="rMes">$0</div>
+    <div class="k" id="rGlob" style="margin-top:8px"></div>
+    <div class="trio">
+      <div><div class="k">Mi inversión / mes</div><div class="v" id="rInv">$0</div></div>
+      <div class="gain"><div class="k">Mi ganancia / mes</div><div class="v" id="rGan">$0</div></div>
+      <div><div class="k">Margen</div><div class="v" id="rMar">0%</div></div>
+    </div>
+    <div class="k" id="rAno" style="margin-top:12px"></div>
+  </div>
+  <div class="card"><h2>Desglose mensual</h2><div class="scroll"><table id="des"></table></div>
+    <p class="note" id="fijoNote" style="margin:10px 0 0"></p></div>
+</aside>
+</div>
+
+<div class="card"><h2>Comparativa de paquetes</h2><p class="note" style="margin:-4px 0 10px">Usa el mismo uso del agente, el mismo número y la misma forma de pago de arriba.</p><div class="scroll"><table id="cmp"></table></div></div>
+
+<div class="card"><h2>Presupuesto para el médico</h2>
+  <div class="row" style="margin-bottom:12px">
+    <label class="f">Mi marca<input type="text" id="brand" value="Servicio Digital Médico"></label>
+    <label class="f">Mi contacto (WhatsApp / correo)<input type="text" id="contact" value="+58 000 000 0000 · correo@ejemplo.com"></label>
+    <label class="f">N.º de presupuesto<input type="text" id="qn" value=""></label>
+    <label class="f">Válido por (días)<input type="number" id="val" min="1" value="15"></label>
+  </div>
+  <label style="display:flex;gap:10px;align-items:center;margin:0 0 12px"><input type="checkbox" id="dual" checked> Mostrar al médico las dos opciones: pago mensual y pago anual</label>
+  <div class="qwrap" id="qwrap"><div class="qdoc" id="qdoc"></div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+    <button class="btn" id="dlPdf">Descargar PDF</button><button class="btn" id="dlPng">Descargar PNG</button>
+    <button class="btn alt" id="cp">Copiar texto</button><button class="btn alt" id="cp2">Copiar versión corta para WhatsApp</button></div>
+  <p class="note" id="dlNote">El presupuesto no muestra tus costos ni tu ganancia.</p>
+  <pre class="q" id="quote" hidden></pre></div>
+
+<div class="card"><h2>Lista de precios para médicos</h2>
+  <p class="note" style="margin:-4px 0 12px">Una hoja con todos los servicios y sus precios (instalación, mensual y anual) para que el médico elija. Usa tus precios actuales.</p>
+  <div class="row" style="margin-bottom:12px"><label class="f">Título<input type="text" id="plT" value="Lista de precios 2026"></label><label class="f">Vigente hasta<input type="text" id="plV" value="31 de marzo de 2027"></label></div>
+  <div class="qwrap" id="pwrap"><div class="qdoc" id="pdoc"></div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="plPdf">Descargar lista en PDF</button><button class="btn" id="plPng">Descargar lista en PNG</button></div></div>
+
+<div class="card"><details id="aj"><summary>Ajustes: mis precios y mis costos</summary>
+  <p class="note">Estos valores se guardan en este navegador. Antes de cotizar, revisa los costos de Meta y de los proveedores, porque cambian.</p>
+  <div class="scroll"><table class="set" id="setP"></table></div>
+  <div class="scroll" style="margin-top:14px"><table class="set" id="setR"></table></div>
+  <p class="note">Por cliente de redes se usa lo que sea mayor: el mínimo o las suscripciones divididas entre los clientes que las comparten.</p>
+  <label class="f" style="max-width:220px;margin-top:12px">Valor de mi hora (USD)<input type="number" id="rate" min="0" step="1" value="10"></label>
+  <h3 style="font-size:17px;margin:18px 0 8px">Costos fijos del servicio (se reparten entre tus clientes)</h3>
+  <div class="scroll"><table class="set" id="setF"></table></div>
+  <label class="f" style="max-width:220px;margin-top:12px">Clientes activos<input type="number" id="nCli" min="1" value="5"></label>
+  <h3 style="font-size:17px;margin:18px 0 8px">Métodos de pago y periodos</h3>
+  <div class="scroll"><table class="set" id="setM"></table></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn alt" id="rst">Restaurar valores de ejemplo</button></div>
+</details></div>
+<p class="note">Fuentes de los costos de ejemplo: tarifas por mensaje de WhatsApp para «Resto de Latinoamérica» (Meta / SleekFlow, oct. 2026), Vercel Pro $20/mes (vercel.com/pricing) y números de WhatsApp desde unos $3/mes en proveedores como Zernio o Twilio. Meta solo regala números +1 555 para pruebas.</p>
+</main>
+<div class="toast" id="toast">Copiado</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const DEF={
+ p:{ // precio al médico: [nombre, instalación, mensual, costo instalación, costo mensual]
+  web:['Página web',120,15,0,0],
+  dom:['Dominio propio',0,2,13,1.1],
+  ag:['Agente de WhatsApp',80,40,0,8],
+  num:['Número nuevo',10,8,5,5],
+  p1:['Dashboard nivel 1 · Agenda personal',30,10,0,0],
+  p2:['Dashboard nivel 2 · Consultorio',60,25,0,2],
+  p3:['Dashboard nivel 3 · Clínica / equipo',150,60,0,6],
+  int:['Conexión agente WA ↔ Dashboard',40,15,0,1],
+  rb:['Redes básico (12 posts/mes)',0,120,0,0],
+  rp:['Redes pro (20 posts + reels)',30,220,0,10]},
+ redes:{subs:55,piso:45,cli:1},
+ hrs:{web:8,dom:0.5,ag:6,num:1,p1:2,p2:4,p3:10,int:3,rb:2,rp:3},rate:10,instMode:'calc',instPct:30,
+ msg:{util:0.013,mkt:0.085},
+ fijos:[['Vercel Pro (hosting comercial)',20],['Servidor del agente (VPS)',6],['Base de datos (Supabase)',0],['Herramientas de redes (programador)',0]],
+ per:[['Mensual',1,0],['Trimestral',3,5],['Semestral',6,10],['Anual',12,15]],
+ met:[['Zelle',0,0],['Binance (USDT)',0,0],['Transferencia en Bs (tasa BCV)',0,0],['Efectivo USD',0,0],['PayPal',5.4,0.3],['Zinli',0,0]],
+ nCli:5};
+const PRE=[['Web + agente WA',{web:1,dom:1,ag:1}],['Web + Dashboard',{web:1,dom:1,pan:1}],['Web + Dashboard + agente WA',{web:1,dom:1,ag:1,pan:1,int:1}],['Web + Dashboard + agente WA + redes',{web:1,dom:1,ag:1,pan:1,int:1,red:1}],['Dashboard + agente WA',{ag:1,pan:1,int:1}],['Dashboard solo',{pan:1}],['Agente WA solo',{ag:1}],['Web sola',{web:1,dom:1}],['Web + redes',{web:1,dom:1,red:1}]];
+const KEYS=['web','dom','ag','num','pan','int','red'];
+let S;
+const clone=o=>JSON.parse(JSON.stringify(o));
+try{S=JSON.parse(localStorage.getItem('calc-medicos-v4'))}catch(e){}
+if(!S||!S.p||!S.redes||!S.p.int||!S.hrs)S=clone(DEF);
+const save=()=>{try{localStorage.setItem('calc-medicos-v4',JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const num=id=>Math.max(0,parseFloat($(id).value)||0);
+const usd=(v,d)=>(v<0?'−':'')+'$'+Math.abs(v).toLocaleString('es-VE',{minimumFractionDigits:d??0,maximumFractionDigits:d??0});
+const usd2=v=>usd(v,2);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const instCost=k=>(+S.p[k][3]||0)+(+S.hrs[k]||0)*(+S.rate||0);
+const minInst=k=>Math.ceil(instCost(k)*1.3);
+const instPrice=k=>S.instMode==='calc'?Math.ceil(instCost(k)*(1+Math.max(30,+S.instPct||30)/100)):(+S.p[k][1]||0);
+function fillSelects(){
+  $('per').innerHTML=S.per.map((p,i)=>`<option value="${i}">${esc(p[0])}${p[2]?` (−${p[2]}%)`:''}</option>`).join('');
+  $('met').innerHTML=S.met.map((m,i)=>`<option value="${i}">${esc(m[0])}${m[1]||m[2]?` · ${m[1]}%${m[2]?' + $'+m[2]:''}`:''}</option>`).join('');
+}
+function sel(){const o={};KEYS.forEach(k=>o[k]=$('m_'+k).checked);return o}
+function items(s){
+  const k=[];if(s.web)k.push('web');if(s.dom)k.push('dom');if(s.ag)k.push('ag');if(s.ag&&s.num)k.push('num');
+  if(s.pan)k.push('p'+$('pan_n').value);if(s.int&&s.ag&&s.pan)k.push('int');if(s.red)k.push($('red_n').value==='p'?'rp':'rb');return k}
+function calc(s,pi){
+  const per=S.per[pi??+$('per').value]||S.per[0],met=S.met[+$('met').value]||S.met[0];
+  const d=Math.min(100,per[2]+num('dx'))/100,m=per[1];
+  const lines=items(s).map(k=>{const p=S.p[k],c=instCost(k);return{k,n:p[0],si:instPrice(k),pm:p[2],ci:c,cm:p[4],min:minInst(k)}});
+  let msgs=0,msgN=0;
+  if(s.ag){msgN=num('citas')*num('rpc')+num('avm');msgs=msgN*S.msg.util+num('mkt')*S.msg.mkt;
+    lines.push({k:'msg',n:`Mensajes Meta (${msgN} utilidad + ${num('mkt')} marketing)`,si:0,pm:0,ci:0,cm:msgs})}
+  if(s.red){const R=S.redes,c=Math.max(R.piso,R.subs/Math.max(1,R.cli));
+    lines.push({k:'ia',n:`IA para imágenes y videos (mín. ${usd(R.piso)}/mes)`,si:0,pm:0,ci:0,cm:c})}
+  const sumF=S.fijos.reduce((a,f)=>a+(+f[1]||0),0),share=lines.length?sumF/Math.max(1,S.nCli):0;
+  const inst=+$('inst').value;
+  const setB=lines.reduce((a,l)=>a+l.si,0),dI=$('dI').checked?Math.min(100,num('dIp'))/100:0;
+  const setP=inst===0?0:setB*(1-dI),setC=lines.reduce((a,l)=>a+l.ci,0);
+  const mesP=lines.reduce((a,l)=>a+l.pm,0),mesNet=mesP*(1-d);
+  const mesC=lines.reduce((a,l)=>a+l.cm,0)+share;
+  const sub=(inst===2?setP/2:setP)+mesNet*m;
+  const com=sub*met[1]/100+(sub>0?met[2]:0);
+  const tras=$('tras').checked;
+  const comMes=m?com/m:0;
+  const gan=mesNet-mesC-(tras?0:comMes);
+  return{lines,per,met,d,m,setP,setC,mesP,mesNet,mesC,share,sumF,sub,com,tras,total:tras?sub+com:sub,gan,setB,dI,
+    mar:mesNet>0?gan/mesNet:0,ano:gan*12+(setP-setC),inst};
+}
+function render(){
+  const s=sel(),r=calc(s);
+  $('rMes').innerHTML=usd(r.mesNet,r.mesNet%1?2:0)+' <small>/mes</small>';
+  $('rGlob').textContent=r.lines.length?`Costo global (pago ${r.per[0].toLowerCase()}): ${usd2(r.total)}`+(r.setP?` (incluye instalación ${r.inst===2?'1.ª cuota ':''}${usd(r.inst===2?r.setP/2:r.setP)}${r.dI?`, con ${Math.round(r.dI*100)}% de descuento`:''})`:''):'Elige al menos un módulo';
+  $('rInv').textContent=usd2(r.mesC);$('rGan').textContent=usd2(r.gan);
+  $('rMar').textContent=Math.round(r.mar*100)+'%';
+  $('rGan').classList.toggle('neg',r.gan<0);
+  $('rAno').textContent=`Ganancia del primer año: ${usd(r.ano)} · Costo de instalación (tu tiempo + gastos): ${usd(r.setC)}`;
+  $('des').innerHTML='<tr><th>Concepto</th><th class="n">Cobro</th><th class="n">Costo</th></tr>'+
+   r.lines.map(l=>`<tr><td>${esc(l.n)}</td><td class="n">${l.pm?usd2(l.pm*(1-r.d)):'—'}</td><td class="n">${l.cm?usd2(l.cm):'—'}</td></tr>`).join('')+
+   (r.lines.length?`<tr><td>Parte de costos fijos (${usd(r.sumF)} ÷ ${S.nCli} clientes)</td><td class="n">—</td><td class="n">${usd2(r.share)}</td></tr>`:'')+
+   (!r.tras&&r.com?`<tr><td>Comisión ${esc(r.met[0])} (absorbida, por mes)</td><td class="n">—</td><td class="n">${usd2(r.com/r.m)}</td></tr>`:'')+
+   `<tr class="tot"><td>Total mensual</td><td class="n">${usd2(r.mesNet)}</td><td class="n">${usd2(r.mesC+(!r.tras&&r.m?r.com/r.m:0))}</td></tr>`;
+  $('fijoNote').textContent=`Tus costos fijos del servicio suman ${usd2(r.sumF)}/mes, aunque tengas un solo cliente. Con ${S.nCli} clientes activos, a cada uno le toca ${usd2(r.sumF/Math.max(1,S.nCli))}.`;
+  // comparativa
+  const cur=sel();
+  $('cmp').innerHTML='<tr><th>Paquete</th><th class="n">Instalación</th><th class="n">Mensual</th><th class="n">Mi costo/mes</th><th class="n">Ganancia/mes</th><th class="n">Margen</th><th class="n">1.er año</th></tr>'+
+   PRE.map(([n,o])=>{const x=calc({web:!!o.web,dom:!!o.dom,ag:!!o.ag,num:cur.num&&!!o.ag,pan:!!o.pan,int:!!o.int,red:!!o.red});
+    return`<tr><td>${esc(n)}</td><td class="n">${usd(x.setP)}</td><td class="n">${usd2(x.mesNet)}</td><td class="n">${usd2(x.mesC)}</td><td class="n ${x.gan<0?'neg':'pos'}">${usd2(x.gan)}</td><td class="n">${Math.round(x.mar*100)}%<div class="bar"><i style="width:${Math.max(0,Math.min(100,x.mar*100))}%"></i></div></td><td class="n">${usd(x.ano)}</td></tr>`}).join('');
+  $('quote').textContent=quote(r,false);
+  {const ls=r.lines.filter(l=>l.k!=='msg'&&l.k!=='ia'),m=S.instMode==='calc';
+   $('imC').setAttribute('aria-pressed',String(m));$('imF').setAttribute('aria-pressed',String(!m));$('ipBox').hidden=!m;
+   document.querySelectorAll('#ipc .chip').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===+S.instPct)));
+   const low=ls.filter(l=>l.si<l.min);
+   $('itab').innerHTML='<tr><th>Servicio</th><th class="n">Mi costo</th><th class="n">Mínimo (30%)</th><th class="n">Precio que cobro</th><th class="n">Ganancia</th></tr>'+
+    ls.map(l=>`<tr><td>${esc(l.n)}<br><small class="note">${S.hrs[l.k]??0} h × ${usd(S.rate)}${S.p[l.k][3]?' + '+usd(S.p[l.k][3])+' directo':''}</small></td><td class="n">${usd(l.ci)}</td><td class="n">${usd(l.min)}</td><td class="n ${l.si<l.min?'neg':''}">${usd(l.si)}</td><td class="n">${usd(l.si-l.ci)}${l.ci?` · ${Math.round((l.si-l.ci)/l.ci*100)}%`:''}</td></tr>`).join('')+
+    (ls.length?`<tr class="tot"><td>Total instalación</td><td class="n">${usd(r.setC)}</td><td class="n">${usd(ls.reduce((a,l)=>a+l.min,0))}</td><td class="n">${usd(r.setB)}</td><td class="n">${usd(r.setB-r.setC)}</td></tr>`:'');
+   $('inote').textContent=low.length?`Ojo: ${low.map(l=>l.n).join(', ')} está por debajo del mínimo con 30% de ganancia.`:(r.dI?`Con el descuento de ${Math.round(r.dI*100)}%, cobras ${usd(r.setP)} de instalación: ${r.setP<r.setC?'por debajo de tu costo':'ganancia de '+usd(r.setP-r.setC)}.`:'El costo incluye tus horas de trabajo y los gastos directos, como el primer año del dominio.');}
+  if($('qdoc')){$('qdoc').innerHTML=docHTML(r);$('pdoc').innerHTML=priceHTML();$('pdoc').classList.add('pl');fitDoc()}
+  document.querySelectorAll('#dIc .chip').forEach(b=>b.setAttribute('aria-pressed',String($('dI').checked&&b.dataset.v===String(num('dIp')))));
+  $('intNote').textContent=s.int?'La conexión agente ↔ Dashboard necesita el agente y el Dashboard nivel 2 o 3.':'';
+  const P=k=>S.p[k],f=k=>`${usd(P(k)[1])} + ${usd(P(k)[2])}/mes`;
+  const pk='p'+$('pan_n').value,rk=$('red_n').value==='p'?'rp':'rb';
+  const tx={web:f('web'),dom:`${usd(P('dom')[2])}/mes`,pan:f(pk),ag:f('ag'),int:f('int'),num:f('num'),red:f(rk)};
+  document.querySelectorAll('[data-pr]').forEach(e=>e.textContent=tx[e.dataset.pr]);
+  document.querySelectorAll('#presets .chip').forEach((b,i)=>{const o=PRE[i][1];b.setAttribute('aria-pressed',['web','dom','ag','pan','int','red'].every(k=>!!o[k]===s[k]))});
+}
+function quote(r,short){
+  const cli=$('cli').value.trim()||'Médico',esp=$('esp').value.trim(),hoy=new Date().toLocaleDateString('es-VE');
+  const L=r.lines.filter(l=>l.k!=='msg'&&l.k!=='ia');
+  if(!L.length)return'Elige al menos un módulo.';
+  const inst=r.inst===0?'Bonificada':(r.inst===2?`${usd(r.setP)} en 2 cuotas de ${usd2(r.setP/2)}`:usd(r.setP));
+  const dTxt=r.dI&&r.inst!==0?` (precio normal ${usd(r.setB)}, ${Math.round(r.dI*100)}% de descuento${$('dIm').value.trim()?' · '+$('dIm').value.trim():''})`:'';
+  if(short)return`Hola ${cli}, este es tu presupuesto:\n• ${L.map(l=>l.n).join('\n• ')}\nInstalación: ${inst}\nMensualidad: ${usd2(r.mesNet)}\nPago ${r.per[0].toLowerCase()} por ${r.met[0]}: ${usd2(r.total)}`;
+  let t=`PRESUPUESTO · Servicio digital para tu consultorio\nPara: ${cli}${esp?' · '+esp:''}\nFecha: ${hoy} · Válido por 15 días\n\nINCLUYE\n`;
+  t+=L.map(l=>`• ${l.n}${l.pm?` · ${usd2(l.pm*(1-r.d))}/mes`:''}`).join('\n');
+  if(r.lines.some(l=>l.k==='msg'))t+=`\n• Recordatorios por WhatsApp (mensajes de Meta incluidos hasta ${num('citas')} citas/mes)`;
+  t+=`\n\nINSTALACIÓN (pago único): ${inst}${dTxt}\nMENSUALIDAD: ${usd2(r.mesNet)}${r.d?` (incluye ${Math.round(r.d*100)}% de descuento)`:''}\n\nFORMA DE PAGO\nPeriodo: ${r.per[0]} (${r.m} ${r.m>1?'meses':'mes'})\nMétodo: ${r.met[0]}\n`;
+  if(r.tras&&r.com)t+=`Comisión del método: ${usd2(r.com)}\n`;
+  t+=`TOTAL A PAGAR AHORA: ${usd2(r.total)}\n\nEl dominio queda a tu nombre. Tu cuenta de Meta, tu app y tu número de WhatsApp son tuyos.`;
+  return t;
+}
+function setTables(){
+  $('setP').innerHTML='<tr><th>Módulo</th><th class="n">Instalación fija (cobro)</th><th class="n">Mensual (cobro)</th><th class="n">Gasto directo instalación</th><th class="n">Mis horas instalación</th><th class="n">Mi costo/mes</th></tr>'+
+   Object.entries(S.p).map(([k,p])=>`<tr><td>${esc(p[0])}</td>${[1,2,3].map(i=>`<td class="n"><input type="number" step="0.01" min="0" data-p="${k}" data-i="${i}" value="${p[i]}" aria-label="${esc(p[0])}"></td>`).join('')}<td class="n"><input type="number" step="0.5" min="0" data-h="${k}" value="${S.hrs[k]??0}" aria-label="Horas ${esc(p[0])}"></td><td class="n"><input type="number" step="0.01" min="0" data-p="${k}" data-i="4" value="${p[4]}" aria-label="${esc(p[0])}"></td></tr>`).join('')+
+   `<tr><td>Mensaje de utilidad (Meta)</td><td></td><td></td><td></td><td class="n"><input type="number" step="0.001" min="0" data-m="util" value="${S.msg.util}" aria-label="Costo por mensaje de utilidad"></td></tr><tr><td>Mensaje de marketing (Meta)</td><td></td><td></td><td></td><td class="n"><input type="number" step="0.001" min="0" data-m="mkt" value="${S.msg.mkt}" aria-label="Costo por mensaje de marketing"></td></tr>`;
+  $('setF').innerHTML='<tr><th>Costo fijo</th><th class="n">USD/mes</th></tr>'+S.fijos.map((f,i)=>`<tr><td>${esc(f[0])}</td><td class="n"><input type="number" step="0.01" min="0" data-f="${i}" value="${f[1]}" aria-label="${esc(f[0])}"></td></tr>`).join('');
+  $('setM').innerHTML='<tr><th>Método</th><th class="n">Comisión %</th><th class="n">Fijo $</th></tr>'+S.met.map((m,i)=>`<tr><td>${esc(m[0])}</td><td class="n"><input type="number" step="0.1" min="0" data-mt="${i}" data-i="1" value="${m[1]}" aria-label="Comisión ${esc(m[0])}"></td><td class="n"><input type="number" step="0.01" min="0" data-mt="${i}" data-i="2" value="${m[2]}" aria-label="Fijo ${esc(m[0])}"></td></tr>`).join('')+
+   '<tr><th>Periodo</th><th class="n">Descuento %</th><th></th></tr>'+S.per.map((p,i)=>`<tr><td>${esc(p[0])}</td><td class="n"><input type="number" step="1" min="0" max="100" data-pe="${i}" value="${p[2]}" aria-label="Descuento ${esc(p[0])}"></td><td></td></tr>`).join('');
+  $('nCli').value=S.nCli;$('rate').value=S.rate;
+  $('setR').innerHTML=`<tr><th>Redes: inversión en IA</th><th class="n">USD</th></tr><tr><td>Suscripciones de IA para imágenes y videos (al menos 2 servicios), total/mes</td><td class="n"><input type="number" step="1" min="0" data-r="subs" value="${S.redes.subs}" aria-label="Suscripciones IA"></td></tr><tr><td>Costo mínimo por cliente de redes/mes</td><td class="n"><input type="number" step="1" min="0" data-r="piso" value="${S.redes.piso}" aria-label="Mínimo por cliente"></td></tr><tr><td>Clientes con redes que comparten esas suscripciones</td><td class="n"><input type="number" step="1" min="1" data-r="cli" value="${S.redes.cli}" aria-label="Clientes con redes"></td></tr>`;
+}
+$('presets').innerHTML=PRE.map((p,i)=>`<button class="chip" data-i="${i}" aria-pressed="false">${esc(p[0])}</button>`).join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const o=PRE[+b.dataset.i][1];
+  KEYS.filter(k=>k!=='num').forEach(k=>$('m_'+k).checked=!!o[k]);if(!o.ag)$('m_num').checked=false;if(o.int&&$('pan_n').value==='1')$('pan_n').value='2';render()});
+$('m_int').addEventListener('change',()=>{if($('m_int').checked){$('m_ag').checked=true;$('m_pan').checked=true;if($('pan_n').value==='1')$('pan_n').value='2'}});
+$('m_ag').addEventListener('change',()=>{if(!$('m_ag').checked){$('m_int').checked=false;$('m_num').checked=false}});
+$('m_pan').addEventListener('change',()=>{if(!$('m_pan').checked)$('m_int').checked=false});
+$('m_num').addEventListener('change',()=>{if($('m_num').checked)$('m_ag').checked=true});
+$('pan_n').addEventListener('change',()=>{if($('pan_n').value==='1')$('m_int').checked=false});
+$('imC').addEventListener('click',()=>{S.instMode='calc';save();render()});
+$('imF').addEventListener('click',()=>{S.instMode='fijo';save();render()});
+$('ipc').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.instPct=+b.dataset.v;$('ipct').value=b.dataset.v;save();render()});
+$('ipct').addEventListener('change',()=>{if(num('ipct')<30){$('ipct').value=30;S.instPct=30;save();render();toast('El mínimo es 30%')}});
+$('dIc').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$('dIp').value=b.dataset.v;$('dI').checked=true;render()});
+document.querySelector('main').addEventListener('input',e=>{const t=e.target,v=parseFloat(t.value)||0;
+  if(t.dataset.p){S.p[t.dataset.p][+t.dataset.i]=v;save()}
+  else if(t.dataset.m){S.msg[t.dataset.m]=v;save()}
+  else if(t.dataset.h){S.hrs[t.dataset.h]=v;save()}
+  else if(t.id==='rate'){S.rate=v;save()}
+  else if(t.id==='ipct'){S.instPct=v;save()}
+  else if(t.dataset.r){S.redes[t.dataset.r]=v;save()}
+  else if(t.dataset.f){S.fijos[+t.dataset.f][1]=v;save()}
+  else if(t.dataset.mt){S.met[+t.dataset.mt][+t.dataset.i]=v;save();const a=$('met').value;fillSelects();$('met').value=a;$('per').value=$('per').value}
+  else if(t.dataset.pe){S.per[+t.dataset.pe][2]=v;save();const a=$('per').value,b=$('met').value;fillSelects();$('per').value=a;$('met').value=b}
+  else if(t.id==='nCli'){S.nCli=Math.max(1,v);save()}
+  render()});
+document.querySelector('main').addEventListener('change',render);
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)};
+const copy=async txt=>{try{await navigator.clipboard.writeText(txt);toast('Copiado')}catch(e){toast('No se pudo copiar: selecciona el texto')}};
+$('cp').addEventListener('click',()=>copy($('quote').textContent));
+$('cp2').addEventListener('click',()=>copy(quote(calc(sel()),true)));
+$('rst').addEventListener('click',()=>{S=clone(DEF);save();fillSelects();setTables();render();toast('Valores de ejemplo restaurados')});
+
+const DESC={web:'Sitio profesional con sus consultorios, mapa, botón de WhatsApp y política de privacidad. Hosting y mantenimiento incluidos.',
+ dom:'Dominio .com a nombre del médico, con renovación anual.',
+ ag:'Asistente con IA en WhatsApp: responde, agenda y envía recordatorios a los pacientes.',
+ num:'Número nuevo dedicado al asistente de WhatsApp.',
+ p1:'Agenda personal en panel.sudominio.com, instalable como app (PWA / APK).',
+ p2:'Panel del consultorio: agenda, pacientes y recordatorios, sincronizado entre celular y computadora.',
+ p3:'Panel para clínica o equipo: varios médicos, sedes y roles.',
+ int:'Las citas que agenda el asistente de WhatsApp entran solas al panel, con su estado de confirmación.',
+ rb:'Gestión de redes: 12 publicaciones al mes con imágenes diseñadas con IA.',
+ rp:'Gestión de redes: 20 publicaciones al mes más reels con video generado con IA.'};
+function docHTML(r0){
+  const dual=$('dual').checked,iM=S.per.findIndex(p=>p[1]===1),iA=S.per.findIndex(p=>p[1]===12);
+  const D=dual&&iM>=0&&iA>=0,rM=D?calc(sel(),iM):r0,rA=D?calc(sel(),iA):null,r=rM;
+  const cli=$('cli').value.trim()||'Médico',esp=$('esp').value.trim(),hoy=new Date();
+  const L=r.lines.filter(l=>l.k!=='msg'&&l.k!=='ia');
+  const val=num('val')||15,vence=new Date(hoy.getTime()+val*864e5);
+  const fd=d=>d.toLocaleDateString('es-VE',{day:'2-digit',month:'long',year:'numeric'});
+  const qn=$('qn').value.trim();
+  const rows=L.map(l=>`<tr><td><b>${esc(l.n)}</b><small>${esc(DESC[l.k]||'')}</small></td><td class="n">${r.inst===0?'Bonificada':(l.si?usd(l.si):'—')}</td><td class="n">${l.pm?usd2(l.pm*(1-r.d)):'—'}</td></tr>`).join('');
+  const msgs=r.lines.some(l=>l.k==='msg')?`<tr><td><b>Recordatorios por WhatsApp</b><small>Mensajes de Meta incluidos hasta ${num('citas')} citas al mes.</small></td><td class="n">—</td><td class="n">Incluido</td></tr>`:'';
+  const instRow=r.inst===0?`<tr><td>Instalación</td><td class="n"><span class="disc">Bonificada</span></td></tr>`:
+    (r.dI?`<tr><td>Instalación (precio normal)</td><td class="n" style="text-decoration:line-through;color:#8a93a3">${usd(r.setB)}</td></tr><tr><td>Descuento ${Math.round(r.dI*100)}%${$('dIm').value.trim()?` · ${esc($('dIm').value.trim())}`:''}</td><td class="n">−${usd(r.setB-r.setP)}</td></tr>`:'')+
+    `<tr><td><b>Instalación${r.inst===2?' (2 cuotas)':''}</b></td><td class="n"><b>${usd(r.setP)}</b></td></tr>`;
+  const ahora=r.inst===2?r.setP/2:r.setP;
+  return `<div class="qh"><div class="br">${esc($('brand').value.trim()||'Mi marca')}<small>Web · Agente de WhatsApp · Dashboard · Redes</small></div>
+   <div class="tt"><b>PRESUPUESTO</b><span>${qn?'N.º '+esc(qn)+' · ':''}${fd(hoy)}</span></div></div><div class="gl"></div>
+   <div class="qb"><div class="to"><div><div class="k">Preparado para</div><b>${esc(cli)}</b>${esc(esp)}</div><div style="text-align:right"><div class="k">Válido hasta</div><b>${fd(vence)}</b>${val} días</div></div>
+   <table><tr><th style="text-align:left">Servicio</th><th class="n" style="text-align:right">Instalación</th><th class="n" style="text-align:right">Mensual</th></tr>${rows}${msgs}</table>
+   <div class="sum"><div><div class="to" style="margin:0 0 8px"><div class="k">Condiciones</div></div><ul class="cond">
+     <li>El dominio, la cuenta de Meta, la app y el número de WhatsApp quedan a nombre del médico.</li>
+     <li>${D?`Puedes pagar mes a mes o un año por adelantado; el pago anual tiene ${S.per[iA][2]}% de descuento.`:`Mensualidad en USD, pago ${esc(r.per[0].toLowerCase())}${r.d?` con ${Math.round(r.d*100)}% de descuento ya aplicado`:''}.`}</li>
+     <li>Método de pago: ${esc(r.met[0])}${r.tras&&r.com?' (incluye la comisión del método)':''}.</li>
+     ${r.inst===2?`<li>Instalación en 2 cuotas de ${usd2(r.setP/2)}: la segunda al mes siguiente.</li>`:''}
+     <li>Los mensajes de recordatorio se envían solo a pacientes que aceptan recibirlos.</li></ul></div>
+   <div><table>${instRow}${D?'':`<tr><td>Mensualidad</td><td class="n">${usd2(r.mesNet)}</td></tr><tr><td>Periodo</td><td class="n">${esc(r.per[0])} · ${r.m} ${r.m>1?'meses':'mes'}</td></tr>${r.tras&&r.com?`<tr><td>Comisión ${esc(r.met[0])}</td><td class="n">${usd2(r.com)}</td></tr>`:''}`}</table>
+   ${D?'':`<div class="pay"><span>Total a pagar para iniciar</span><b>${usd2(r.total)}</b><small>${ahora?usd2(ahora)+' de instalación + ':''}${usd2(r.mesNet*r.m)} ${r.m>1?`del periodo ${esc(r.per[0].toLowerCase())} (${r.m} meses)`:'del primer mes'}</small></div>`}</div></div>
+   ${D?`<div class="opts"><div class="op"><span>Opción A · Pago mensual</span><b>${usd2(rM.mesNet)}<i>/mes</i></b><p>Para iniciar: <strong>${usd2(rM.total)}</strong><br>${ahora?usd2(ahora)+' de instalación + ':''}primer mes${rM.tras&&rM.com?' + comisión':''}.<br>Luego ${usd2(rM.mesNet)} cada mes.</p></div>
+   <div class="op best"><span>Opción B · Pago anual · ahorra ${S.per[iA][2]}%</span><b>${usd2(rA.mesNet)}<i>/mes</i></b><p>Para iniciar: <strong>${usd2(rA.total)}</strong><br>${ahora?usd2(ahora)+' de instalación + ':''}12 meses (${usd2(rA.mesNet*12)})${rA.tras&&rA.com?' + comisión':''}.<br>Ahorras ${usd2((rM.mesNet-rA.mesNet)*12)} al año.</p></div></div>`:''}
+   </div>
+   <div class="qf"><span>${esc($('brand').value.trim())}</span><span>${esc($('contact').value.trim())}</span></div>`;
+}
+
+const SD={web:'Sitio con consultorios, mapa, WhatsApp y privacidad. Hosting incluido.',dom:'.com a tu nombre, renovación anual incluida.',ag:'Responde, agenda y envía recordatorios con IA.',num:'Línea dedicada para el asistente.',p1:'Tu agenda en panel.tudominio.com, como app.',p2:'Agenda, pacientes y recordatorios, sincronizado.',p3:'Varios médicos, sedes y roles.',int:'Las citas de WhatsApp entran solas al panel.',rb:'12 publicaciones al mes con imágenes con IA.',rp:'20 publicaciones + reels con video con IA.'};
+const SN={web:'Web',dom:'Dominio',ag:'Agente WA',num:'Número',p1:'Dashboard N1',p2:'Dashboard N2',p3:'Dashboard N3',int:'Conexión WA↔Dashboard',rb:'Redes básico',rp:'Redes pro'};
+const PL_PK=[['Presencia',['web','dom']],['Consultorio inteligente',['web','dom','ag','p2','int']],['Completo',['web','dom','ag','p2','int','rb']]];
+function priceHTML(){
+  const iA=S.per.findIndex(p=>p[1]===12),dA=iA>=0?S.per[iA][2]/100:0;
+  const row=k=>{const p=S.p[k];return`<tr><td><b>${esc(p[0])}</b><small>${esc(SD[k]||'')}</small></td><td class="n">${instPrice(k)?usd(instPrice(k)):'Incluida'}</td><td class="n">${usd2(p[2])}</td><td class="n an">${usd2(p[2]*(1-dA))}</td></tr>`};
+  const grp=(t,ks)=>`<tr><td colspan="4" style="background:#FBF6E6;font-weight:800;color:#0B1F3A;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px">${t}</td></tr>`+ks.map(row).join('');
+  const pk=PL_PK.map(([n,ks],i)=>{const inst=ks.reduce((a,k)=>a+instPrice(k),0),mes=ks.reduce((a,k)=>a+S.p[k][2],0);
+    return`<div class="${i===1?'best':''}"><b>${esc(n)}</b><p>${ks.map(k=>SN[k]).join(' + ')}</p><p style="margin-top:8px">Instalación ${usd(inst)}<br><strong>${usd2(mes)}</strong>/mes · o ${usd2(mes*(1-dA))}/mes anual</p></div>`}).join('');
+  const b=esc($('brand').value.trim()||'Mi marca');
+  return`<div class="qh"><div class="br">${b}<small>Web · Agente de WhatsApp · Dashboard · Redes</small></div><div class="tt"><b>${esc($('plT').value.trim()||'Lista de precios')}</b><span>Precios en USD · vigentes hasta ${esc($('plV').value.trim())}</span></div></div><div class="gl"></div>
+  <div class="qb" style="padding-top:20px">
+  <table><tr><th style="text-align:left">Servicio</th><th class="n" style="text-align:right">Instalación<br>(pago único)</th><th class="n" style="text-align:right">Pago<br>mensual</th><th class="n" style="text-align:right">Pago anual<br>(por mes, −${Math.round(dA*100)}%)</th></tr>
+  ${grp('Presencia en internet',['web','dom'])}${grp('Agente de WhatsApp',['ag','num'])}${grp('Dashboard (panel médico)',['p1','p2','p3','int'])}${grp('Redes sociales',['rb','rp'])}</table>
+  <h5>Paquetes sugeridos</h5><div class="pk">${pk}</div>
+  <h5>Cómo funciona</h5><ul class="cond"><li>Elige los servicios que quieras; cada uno se puede contratar por separado.</li><li>La conexión agente ↔ Dashboard requiere el agente y el Dashboard nivel 2 o 3. El número nuevo solo aplica si no tienes un número libre para el agente.</li><li>Pago mensual, o anual por adelantado con ${Math.round(dA*100)}% de descuento. La instalación se paga una sola vez.</li><li>Métodos de pago: ${S.met.map(m=>esc(m[0])).join(', ')}.</li><li>El dominio, la cuenta de Meta y el número de WhatsApp quedan a tu nombre. Con tu elección te preparo un presupuesto personalizado.</li></ul></div>
+  <div class="qf"><span>${b}</span><span>${esc($('contact').value.trim())}</span></div>`;
+}
+function fitOne(w,d){const k=Math.min(1,($(w).clientWidth-28)/794);$(d).style.transform=`scale(${k})`;$(w).style.height=($(d).offsetHeight*k+28)+'px'}
+function fitDoc(){fitOne('qwrap','qdoc');if($('pdoc'))fitOne('pwrap','pdoc')}
+const fitRO=new ResizeObserver(fitDoc);fitRO.observe($('qwrap'));fitRO.observe($('pwrap'));
+async function snap(id){await document.fonts.ready;const d=$(id||'qdoc'),t=d.style.transform;d.style.transform='none';
+  try{return await html2canvas(d,{scale:2,backgroundColor:'#ffffff',useCORS:true})}finally{d.style.transform=t;fitDoc()}}
+const fname=ext=>`Presupuesto-${($('cli').value.trim()||'medico').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')}.${ext}`;
+let DL=null;
+const WEB_DL={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:'saved'}}};
+if(!(window.claude&&window.claude.use))DL=WEB_DL;
+(async()=>{try{if(window.claude&&claude.use)DL=await claude.use('downloads')}catch(e){}if(!DL){$('dlNote').textContent='Para descargar PDF o PNG, abre la calculadora en claude.ai desde un navegador. El presupuesto no muestra tus costos ni tu ganancia.'}})();
+async function dl(kind,id,name){
+  if(typeof html2canvas==='undefined'){toast('No cargó el generador de imágenes');return}
+  if(!DL){toast('Descarga no disponible en esta vista');return}
+  toast('Generando…');
+  try{const c=await snap(id);let data;
+    if(kind==='png'){data=await new Promise(res=>c.toBlob(res,'image/png'))}
+    else{const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'mm',format:'a4'});const w=210,h=c.height*w/c.width;
+      let W=w,H=h,x=0;if(H>297){W=w*297/H;H=297;x=(210-W)/2}pdf.addImage(c.toDataURL('image/jpeg',0.95),'JPEG',x,0,W,H);data=pdf.output('blob')}
+    await DL.save({filename:name?name+'.'+kind:fname(kind),data});toast('Listo')}
+  catch(e){toast(e&&e.code==='declined'?'Descarga cancelada':'No se pudo descargar'+(e&&e.code?' ('+e.code+')':''))}}
+$('dlPdf').addEventListener('click',()=>dl('pdf'));$('dlPng').addEventListener('click',()=>dl('png'));
+$('plPdf').addEventListener('click',()=>dl('pdf','pdoc','Lista-de-precios'));$('plPng').addEventListener('click',()=>dl('png','pdoc','Lista-de-precios'));
+{const d=new Date();$('qn').value=`P-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-01`}
+try{const b=JSON.parse(localStorage.getItem('calc-medicos-brand')||'null');if(b){$('brand').value=b[0];$('contact').value=b[1]}}catch(e){}
+['brand','contact'].forEach(id=>$(id).addEventListener('input',()=>{try{localStorage.setItem('calc-medicos-brand',JSON.stringify([$('brand').value,$('contact').value]))}catch(e){}}));
+fillSelects();setTables();$('ipct').value=S.instPct;
+['m_web','m_dom','m_ag','m_pan','m_int'].forEach(id=>$(id).checked=true);
+render();
+}
+</script>
+</body></html>
