@@ -1,46 +1,122 @@
-# Calculadora de presupuestos · Servicio digital para médicos
+# ServDigiMed
 
-Herramienta privada para cotizar el paquete digital para médicos:
+**Servicios digitales para médicos:** web con dominio propio, asistente de WhatsApp con IA, panel médico y presencia en redes. Este repositorio reúne las tres piezas que usamos para ofrecer, cotizar y administrar el servicio.
 
-- Web con dominio propio
-- Agente de WhatsApp con IA
-- Dashboard (panel médico)
-- Conexión agente ↔ Dashboard
-- Redes sociales
+## Enlaces
 
-## Qué hace
-- Arma servicios a la carta o paquetes rápidos.
-- Calcula lo siguiente:
-  - Precio al médico, mensual y anual.
-  - Tu inversión mensual: dominio, número, mensajes de Meta, IA de redes y costos fijos repartidos entre clientes.
-  - Tu ganancia y tu margen.
-- Pone precio a la instalación como **costo + % de ganancia (mínimo 30%)** o con precios fijos.
-- Permite un descuento de instalación para primeros clientes.
-- Genera en PDF o PNG un **presupuesto** con las opciones mensual y anual, y una **lista de precios** de una hoja.
+| Pieza | Para quién | Enlace | Acceso |
+|---|---|---|---|
+| **Sitio de clientes** | Médicos interesados | https://servdigimed.morpheus-md.com | Público |
+| **Panel interno** | Nosotros: clientes, agenda, tareas y avisos | https://panel.morpheus-md.com | Privado (login de Vercel) |
+| **Calculadora de presupuestos** | Nosotros: cotizar y armar PDF | https://calculadora-medicos-pearl.vercel.app | Privada (no indexada) |
+| **Canal de Telegram** | Difusión de servicios | https://t.me/servdigimed | Público |
+| **Correo** | Contacto profesional | servdigimed@morpheus-md.com | Zoho Mail |
 
-## Archivos
-| Archivo | Uso |
+La calculadora también vive dentro del panel (`panel.morpheus-md.com/calc`).
+
+## Qué hacemos
+
+Ofrecemos a médicos un paquete digital por módulos:
+
+1. **Página web médica** con dominio propio, hecha a la identidad de la especialidad.
+2. **Asistente de WhatsApp con IA** (Meta Cloud API): agenda citas, responde preguntas frecuentes, envía recordatorios y deriva al consultorio cuando hace falta.
+3. **Panel médico** (basado en PulseDeck), instalable como app, conectado al asistente.
+4. **Conexión asistente ↔ panel**, para que las citas y los avisos aparezcan en el panel.
+5. **Secretaria + avisos** (en estudio): usuario de secretaria y bandeja de avisos al médico.
+6. **Redes** (extra opcional): contenido y manejo de redes. Por ahora, canal de Telegram.
+
+## Cómo encajan las piezas
+
+```mermaid
+flowchart LR
+  A[Sitio de clientes<br/>servdigimed.morpheus-md.com] -->|el médico elige estilo y servicios| B[Contacto<br/>WhatsApp / Telegram]
+  B --> C[Calculadora<br/>cotización y PDF]
+  C --> D[Panel interno<br/>cliente, agenda, tareas]
+  D --> E[Entrega:<br/>web, asistente, panel]
+  T[Canal de Telegram<br/>vía Zapier + bot] -.-> A
+```
+
+## Estructura del repositorio
+
+| Ruta | Qué es |
 |---|---|
-| `index.html` | La calculadora completa, en un solo archivo, sin build |
-| `documentos.html` | Página con todos los PDF: descargar, ver o compartir por WhatsApp (envía el archivo) |
-| `pdf/` | Lista de precios, propuestas (web, Dashboard, agente↔Dashboard), tutorial Etapa 1 y presupuesto de ejemplo |
-| `analisis-mercado.md` | Notas del análisis de mercado para ajustar precios |
-| `vercel.json` | Configuración del despliegue (noindex) |
+| `sitio/` | Sitio de clientes. Servicios, ejemplos de estilos web y de panel, paletas, PDF, preguntas frecuentes y contacto. Sin precios. |
+| `panel/` | Panel interno. App web instalable (PWA) con vista clara y oscura según el sistema. |
+| `panel/calc/` | Copia de la calculadora dentro del panel. |
+| `index.html` | Calculadora de presupuestos (un solo archivo, sin build). |
+| `documentos.html` | Página con todos los PDF: descargar, ver o compartir por WhatsApp. |
+| `pdf/` | Lista de precios interna, presupuesto de ejemplo, propuestas (web, panel, asistente + panel), catálogo y tutorial de la Etapa 1. |
+| `analisis-mercado.md` | Análisis de mercado usado para ajustar precios. |
+| `vercel.json` | Configuración de la calculadora (noindex). |
 
-## Dónde se guardan tus precios
-Los ajustes que cambias en la página se guardan **solo en tu navegador** (localStorage) y no se suben al repo.
+## Sitio de clientes (`sitio/`)
 
-Para cambiar los valores de ejemplo para todos, edita el objeto `DEF` en `index.html`:
-- `p`: precios y costos por módulo
-- `hrs`: horas de instalación
-- `rate`: valor de tu hora
-- `fijos`: costos fijos
-- `met`: métodos de pago
-- `per`: periodos y descuentos
+Página estática en HTML, CSS y JavaScript, sin dependencias. Incluye:
 
-> Si el repo o la URL son públicos, cualquiera puede ver los valores de `DEF`. Mantén el repo privado.
+- Descripción de los servicios, con imágenes de ejemplo.
+- Selector **"Elige tu estilo"**: 6 estilos de web, 3 de panel, 8 paletas y los servicios que le interesan. El resumen se envía por WhatsApp o se copia.
+- Catálogo y propuestas en PDF **sin precios**.
+- Botones de contacto. Se activan al completar el bloque `CONFIG` al final de `index.html`:
 
-## Fuentes de costos de ejemplo (verificar antes de usar)
-- WhatsApp Cloud API, tarifas por mensaje para «Resto de Latinoamérica» (oct. 2026): utilidad ≈ $0,013 y marketing ≈ $0,085. Las respuestas dentro de la ventana de 24 h no pagan plantilla.
-- Vercel Pro: $20/mes por miembro (el plan Hobby no permite uso comercial).
-- Números de WhatsApp: los venden proveedores como Twilio o Zernio (desde ~$3/mes). Meta solo da números +1 555 para pruebas.
+```js
+var CONFIG={
+  whatsapp:"",            // número con código de país, solo dígitos. Ej: "584121234567"
+  telegram:"servdigimed"  // canal sin @
+};
+```
+
+## Panel interno (`panel/`)
+
+Aplicación en JavaScript puro, estilo **Spatial UI** (vidrio, profundidad y movimiento sutil), en negro, plata y dorado.
+
+- **Inicio:** clientes activos, ingreso mensual, tareas de hoy y próximos días.
+- **Clientes:** cada cliente es un proyecto con servicios, avance, pago acordado, dominio y notas.
+- **Agenda:** calendario con reuniones, entregas y cobros.
+- **Tareas:** con fecha, hora, prioridad y repetición (diaria, semanal, mensual).
+- **Avisos:** atrasos, cobros y reuniones. Notificaciones del navegador con el panel abierto.
+- **Calculadora:** integrada en el panel.
+- **Ajustes:** tema (sistema, claro u oscuro), anticipación de recordatorios y respaldo en JSON.
+
+**Datos:** se guardan en el navegador de cada dispositivo (`localStorage`, clave `sdm-panel-v1`). Para pasarlos a otro equipo se usa Exportar e Importar. Las notificaciones con la app cerrada requieren un servidor (propuesta: Supabase).
+
+## Calculadora de presupuestos (`index.html`)
+
+- Arma servicios a la carta o paquetes rápidos.
+- Calcula el precio al médico (mensual y anual), la inversión mensual (dominio, número, mensajes de Meta, IA de redes y costos fijos repartidos), la ganancia y el margen.
+- Fija el precio de instalación como costo + % de ganancia (mínimo 30%) o con precios fijos, y permite un descuento a primeros clientes.
+- Genera en PDF o PNG un **presupuesto** con opciones mensual y anual, y una **lista de precios** de una hoja.
+
+Los ajustes se guardan solo en tu navegador (`localStorage`). Para cambiar los valores base, edita el objeto `DEF` en `index.html` (`p`, `hrs`, `rate`, `fijos`, `met`, `per`).
+
+## Canal de Telegram
+
+El canal público `t.me/servdigimed` se alimenta con el bot **@ServDigiMedBot**, conectado a **Zapier** (acciones: enviar mensaje, foto y encuesta). El token del bot vive solo en Zapier; nunca va en el repositorio ni en el chat.
+
+## Despliegue
+
+Cada pieza es un proyecto de Vercel distinto, creado desde este mismo repositorio con una carpeta raíz propia:
+
+| Proyecto de Vercel | Carpeta raíz | Dominio |
+|---|---|---|
+| `servdigimed-sitio` | `sitio` | `servdigimed.morpheus-md.com` |
+| `servdigimed-panel` | `panel` | `panel.morpheus-md.com` |
+| `calculadora-medicos` | `/` (raíz) | `calculadora-medicos-pearl.vercel.app` |
+
+- Los proyectos no están conectados a Git: cada actualización se publica con un nuevo despliegue apuntando al último commit.
+- El DNS de `morpheus-md.com` está en Cloudflare, con registros CNAME en modo "solo DNS".
+
+## Reglas del proyecto
+
+- **Sin precios en lo que ve el médico:** sitio, catálogo y propuestas no los muestran. Los precios viven solo en la calculadora y en los PDF internos.
+- **Datos personales:** sin teléfonos, direcciones ni documentos en capturas o ejemplos.
+- **Secretos:** claves, tokens y códigos nunca se guardan en el repositorio.
+- **Dominio propio** recomendado para cada médico.
+
+## Pendiente
+
+- [ ] Completar `whatsapp` en el sitio de clientes.
+- [ ] Publicar los primeros 5 posts del canal de Telegram.
+- [ ] Revisión de Meta de la cuenta de WhatsApp Business y puesta en marcha del asistente de prueba.
+- [ ] Decidir si se agrega el módulo **Secretaria + avisos** a la calculadora, al catálogo y a los PDF.
+- [ ] Sincronizar el panel entre dispositivos y enviar avisos con la app cerrada (Supabase).
+- [ ] Validar precios con 3 a 5 médicos y definir la promoción para clientes fundadores.
