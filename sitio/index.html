@@ -167,7 +167,7 @@ footer .wrap{display:grid;gap:10px}
    <article class="card"><div class="ico" aria-hidden="true">📅</div><h3>Panel médico (Dashboard)</h3><p>Tu agenda, tareas y prioridades en un solo lugar. Se instala en el teléfono como app y se ve bien en computador.</p><ul><li>Día, semana y mes</li><li>Modo claro y oscuro</li><li>Acceso para tu secretaria o equipo</li></ul></article>
    <article class="card"><div class="ico" aria-hidden="true">🔗</div><h3>Conexión asistente + panel</h3><p>Las citas que agenda el asistente aparecen en tu panel. Si surge un imprevisto, avisas una vez y los pacientes reciben el mensaje.</p><ul><li>Una sola agenda para todo</li><li>Bandeja de conversaciones para la secretaria</li><li>Avisos al médico en su WhatsApp</li></ul></article>
   </div>
-  <article class="card extra" style="margin-top:18px"><div class="ico" aria-hidden="true">📣</div><h3>Redes sociales <span class="badge">EXTRA</span></h3><p>Contenido y manejo de Instagram para tu consulta: publicaciones con identidad visual coherente con tu web. Se contrata aparte, cuando lo necesites.</p></article>
+  <article class="card extra" style="margin-top:18px"><div class="ico" aria-hidden="true">📣</div><h3>Redes sociales <span class="badge">EXTRA</span></h3><p>Contenido y manejo de tus redes para tu consulta: publicaciones con identidad visual coherente con tu web. Se contrata aparte, cuando lo necesites.</p></article>
  </div>
 </section>
 
@@ -305,7 +305,7 @@ footer .wrap{display:grid;gap:10px}
   <details><summary>¿El asistente da consejos médicos?</summary><p>No. Informa sobre servicios, horarios y citas. Ante una consulta clínica, deriva a ti o a tu equipo.</p></details>
   <details><summary>¿Puedo usar mi número actual de WhatsApp?</summary><p>Depende de cómo esté configurado tu número y de los requisitos de WhatsApp. Lo revisamos contigo en la primera conversación y te decimos la mejor opción.</p></details>
   <details><summary>¿Puedo contratar solo la web o solo el asistente?</summary><p>Sí. Cada servicio funciona por separado y se puede ampliar después.</p></details>
-  <details><summary>¿Y las redes sociales?</summary><p>Son un servicio extra opcional. Primero ordenamos tu base digital y luego, si quieres, te ayudamos con tu Instagram.</p></details>
+  <details><summary>¿Y las redes sociales?</summary><p>Son un servicio extra opcional. Primero ordenamos tu base digital y luego, si quieres, te ayudamos con tus redes.</p></details>
  </div>
 </section>
 
@@ -316,7 +316,7 @@ footer .wrap{display:grid;gap:10px}
   <p class="sub" id="ctc-msg">Cuéntanos tu especialidad y qué te gustaría resolver primero.</p>
   <div class="cta">
    <a class="btn gold" id="wa-main" href="#contacto" data-wa>Escribir por WhatsApp</a>
-   <a class="btn line" id="ig-main" href="#contacto" hidden>Instagram</a>
+   <a class="btn line" id="ig-main" href="https://t.me/servdigimed" target="_blank" rel="noopener">Canal de Telegram</a>
   </div>
  </div>
 </section>
@@ -334,7 +334,7 @@ footer .wrap{display:grid;gap:10px}
 /* ===== Configuración: completa estos datos y el sitio activa los botones ===== */
 var CONFIG={
   whatsapp:"",   /* número con código de país, solo dígitos. Ej: "584121234567" */
-  instagram:""   /* usuario sin @. Ej: "servdigimed" */
+  telegram:"servdigimed"   /* canal sin @ */
 };
 /* ============================================================================= */
 var PALETTES=[
@@ -389,7 +389,7 @@ function setLinks(){
   });
   if(!ok){$("#ctc-msg").textContent="Estamos terminando de abrir nuestros canales de contacto. Mientras tanto, copia tu selección y revisa los documentos."}
   var ig=$("#ig-main");
-  if(CONFIG.instagram){ig.hidden=false;ig.href="https://instagram.com/"+CONFIG.instagram;ig.target="_blank";ig.rel="noopener"}
+  if(CONFIG.telegram){ig.hidden=false;ig.href="https://t.me/"+CONFIG.telegram;ig.target="_blank";ig.rel="noopener"}
 }
 $("#copy").addEventListener("click",function(){
   var t=summaryText(),b=this;

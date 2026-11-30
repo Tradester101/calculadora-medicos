@@ -30,8 +30,8 @@ function seed(){
   var t=tod();
   return {v:1,clients:[{id:'interno',interno:true,name:'ServDigiMed (interno)',spec:'Negocio propio',status:'activo',services:{},notes:'Tareas del propio negocio: sitio, redes, WhatsApp y precios.',created:t}],
     tasks:[
-      {id:uid(),title:'Poner WhatsApp e Instagram en el sitio (bloque CONFIG)',client:'interno',due:addD(t,1),rep:'',done:false,pri:'alta'},
-      {id:uid(),title:'Crear el Instagram de ServDigiMed con servdigimed@morpheus-md.com',client:'interno',due:t,rep:'',done:false,pri:'alta'},
+      {id:uid(),title:'Poner el número de WhatsApp en el sitio (bloque CONFIG)',client:'interno',due:addD(t,1),rep:'',done:false,pri:'alta'},
+      {id:uid(),title:'Publicar los 5 primeros posts en el canal de Telegram t.me/servdigimed',client:'interno',due:t,rep:'',done:false,pri:'alta'},
       {id:uid(),title:'Seguir la revisión de Meta de la cuenta de WhatsApp (WAgent101)',client:'interno',due:addD(t,3),rep:'',done:false},
       {id:uid(),title:'Entrevistar a 3–5 médicos para validar precios',client:'interno',due:addD(t,7),rep:'',done:false},
       {id:uid(),title:'Decidir la promo para clientes fundadores',client:'interno',due:addD(t,7),rep:'',done:false},
