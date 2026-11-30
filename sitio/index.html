@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ServDigiMed · Web, asistente de WhatsApp y panel para médicos</title>
+<meta name="description" content="Paquete digital para médicos: página web con dominio propio, asistente de WhatsApp que agenda y recuerda citas, panel médico y redes sociales opcionales.">
+<meta property="og:title" content="ServDigiMed · Tu consultorio, digital y en orden">
+<meta property="og:description" content="Web con dominio propio, asistente de WhatsApp y panel médico. Elige tu estilo y paleta.">
+<meta property="og:image" content="img/web-anestesia.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1F3A'/%3E%3Cpath d='M32 14v36M14 32h36' stroke='%23C9A227' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F3A;--navy2:#13305A;--gold:#C9A227;--gold2:#E5C96A;--ink:#0A0A0A;--mut:#5A6578;--bg:#FAF8F3;--card:#fff;--line:#E6E2D8;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,31,58,.96);backdrop-filter:blur(8px);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px;text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--navy2);display:grid;place-items:center}
+.logo i:before{content:"";width:14px;height:14px;background:linear-gradient(var(--gold),var(--gold)) center/4px 100% no-repeat,linear-gradient(var(--gold),var(--gold)) center/100% 4px no-repeat}
+nav{display:none;gap:22px;font-size:14px;font-weight:500}
+nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:700 15px Figtree,sans-serif;padding:13px 22px;border-radius:999px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.line{background:transparent;border:2px solid currentColor}
+header .btn{padding:9px 16px;font-size:13px}
+@media(min-width:860px){nav{display:flex}}
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#1d4a85 0%,transparent 60%),var(--navy);color:#fff;padding:56px 0 64px;overflow:hidden}
+.hero .wrap{display:grid;gap:36px;align-items:center;grid-template-columns:minmax(0,1fr)}
+.hero .wrap>*{min-width:0}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);border:1px solid rgba(229,201,106,.45);padding:6px 12px;border-radius:999px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.05;font-weight:800;margin:16px 0}
+h1 em{font-style:normal;color:var(--gold2)}
+.hero p.lead{font-size:18px;opacity:.9;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-img{position:relative}
+.hero-img .main{width:100%;height:auto;border-radius:16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.12)}
+.hero-img .phone{position:absolute;right:10px;bottom:-30px;width:24%;max-width:150px;height:auto;border-radius:16px;box-shadow:0 20px 40px -10px rgba(0,0,0,.6);border:3px solid #0A0A0A}
+.hero-img{padding-bottom:30px}
+@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+section{padding:68px 0}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#9A7B12}
+h2{font-size:clamp(26px,4vw,38px);line-height:1.12;font-weight:800;margin:8px 0 12px;color:var(--navy)}
+.sub{color:var(--mut);max-width:42em;font-size:17px}
+.grid{display:grid;gap:18px;margin-top:34px}
+@media(min-width:720px){.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.card h3{font-size:19px;color:var(--navy);margin:10px 0 6px}
+.card p,.card li{color:var(--mut);font-size:15px}
+.card ul{padding-left:18px;margin-top:8px}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font-size:21px}
+.card.extra{border:2px dashed var(--gold);background:#FFFBEA}
+.badge{font-size:11px;font-weight:800;letter-spacing:.1em;background:var(--gold);color:var(--ink);padding:3px 9px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.dark{background:var(--navy);color:#fff}
+.dark h2{color:#fff}.dark .sub{color:#C5D0E2}.dark .kicker{color:var(--gold2)}
+.phones{display:grid;gap:22px;margin-top:34px}
+@media(min-width:720px){.phones{grid-template-columns:repeat(3,1fr)}}
+.phones figure{text-align:center}
+.phones img{margin:0 auto;border-radius:22px;box-shadow:0 24px 50px -18px rgba(0,0,0,.7);max-height:520px;width:auto;max-width:100%;height:auto}
+figcaption{margin-top:14px;font-size:14px;color:#C5D0E2}
+figcaption b{display:block;color:#fff;font-size:16px;margin-bottom:2px}
+.shot{border-radius:14px;border:1px solid var(--line);box-shadow:0 20px 40px -22px rgba(11,31,58,.5);background:#fff}
+.two{display:grid;gap:28px;align-items:center;margin-top:34px}
+@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
+.checks{list-style:none;margin-top:14px}
+.checks li{padding-left:28px;position:relative;margin:9px 0;color:var(--mut)}
+.checks li:before{content:"✓";position:absolute;left:0;color:#fff;background:var(--gold);width:19px;height:19px;border-radius:50%;font-size:12px;font-weight:800;display:grid;place-items:center;top:3px}
+.dark .checks li{color:#C5D0E2}
+/* selector */
+.steps{counter-reset:s}
+.pick{margin-top:38px}
+.pick h3{font-size:20px;color:var(--navy);display:flex;align-items:center;gap:10px}
+.pick h3:before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--gold2);font-size:15px;display:grid;place-items:center;flex:none}
+.opts{display:grid;gap:14px;margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.opt{background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0;transition:.15s}
+.opt:hover{border-color:#B9C3D6}
+.opt[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,39,.22)}
+.opt img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.opt span{display:block;padding:11px 14px;font-weight:700;font-size:15px;color:var(--navy)}
+.opt small{display:block;padding:0 14px 12px;color:var(--mut);font-size:13px;font-weight:400;margin-top:-6px}
+.pal{padding:12px}
+.pal .chips{display:flex;height:46px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.pal .chips i{flex:1}.pal .chips i:first-child{flex:2}
+.pal span{padding:10px 2px 0}
+.mini{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mini label{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer;font-size:14px}
+.mini input{accent-color:var(--navy);width:17px;height:17px}
+.mini label:has(input:checked){border-color:var(--gold);background:#FFFBEA}
+.summary{margin-top:38px;background:var(--navy);color:#fff;border-radius:22px;padding:26px;display:grid;gap:18px}
+@media(min-width:800px){.summary{grid-template-columns:1.2fr 1fr;align-items:center}}
+.summary h3{font-size:22px;color:#fff}
+.summary dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:12px;font-size:15px}
+.summary dt{color:var(--gold2);font-weight:700}
+.summary .acts{display:flex;flex-wrap:wrap;gap:10px}
+.note{font-size:13px;color:#C5D0E2;margin-top:10px}
+/* docs */
+.doc{display:flex;flex-direction:column;gap:6px}
+.doc .pg{font-size:12px;font-weight:700;color:#9A7B12;letter-spacing:.08em;text-transform:uppercase}
+.doc .btn{margin-top:auto;align-self:flex-start;padding:10px 18px;font-size:14px}
+/* steps */
+.how{counter-reset:h;display:grid;gap:14px;margin-top:30px}
+@media(min-width:720px){.how{grid-template-columns:repeat(3,1fr)}}
+.how div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;position:relative}
+.how div:before{counter-increment:h;content:counter(h);position:absolute;top:-14px;left:18px;width:30px;height:30px;border-radius:50%;background:var(--gold);font-weight:800;display:grid;place-items:center}
+.how b{display:block;margin-top:8px;color:var(--navy)}
+.how p{font-size:14px;color:var(--mut);margin-top:4px}
+.fund{background:linear-gradient(135deg,#FFF6D6,#FFFBEA);border:2px solid var(--gold);border-radius:22px;padding:28px;display:grid;gap:10px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:10px}
+summary{font-weight:700;cursor:pointer;color:var(--navy)}
+details p{color:var(--mut);margin-top:8px;font-size:15px}
+footer{background:var(--navy);color:#C5D0E2;padding:40px 0;font-size:14px}
+footer .wrap{display:grid;gap:10px}
+.ctc{text-align:center}
+.ctc .sub{margin:0 auto}
+.ctc .cta{justify-content:center}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="ServDigiMed, inicio"><i></i>ServDigiMed</a>
+  <nav aria-label="Principal">
+   <a href="#servicios">Servicios</a><a href="#agente">Asistente</a><a href="#panel">Panel</a><a href="#estilos">Elige tu estilo</a><a href="#documentos">Documentos</a><a href="#faq">Preguntas</a>
+  </nav>
+  <a class="btn gold" href="#contacto" data-wa>Hablemos</a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <span class="tag">Para médicos y consultorios</span>
+   <h1>Tu consultorio, <em>digital y en orden.</em></h1>
+   <p class="lead">Página web con tu propio dominio, un asistente de WhatsApp que agenda y recuerda citas por ti, y un panel para manejar tu agenda y a tu equipo. Tú eliges cómo se ve.</p>
+   <div class="cta">
+    <a class="btn gold" href="#estilos">Elegir mi estilo</a>
+    <a class="btn line" href="pdf/Catalogo-Servicios-Medicos.pdf" download>Descargar catálogo (PDF)</a>
+   </div>
+  </div>
+  <div class="hero-img">
+   <img class="main" src="img/web-anestesia.webp" alt="Ejemplo de página web de un médico anestesiólogo" width="1100" height="687" fetchpriority="high">
+   <img class="phone" src="img/chat-agenda.webp" alt="Conversación de WhatsApp con el asistente agendando una cita" width="520" height="1162" loading="lazy">
+  </div>
+ </div>
+</section>
+
+<section id="servicios">
+ <div class="wrap">
+  <span class="kicker">Qué ofrecemos</span>
+  <h2>Cuatro servicios que se complementan</h2>
+  <p class="sub">Puedes contratar uno solo o combinarlos. Cada pieza funciona sola y mejor junta.</p>
+  <div class="grid g2">
+   <article class="card"><div class="ico" aria-hidden="true">🌐</div><h3>Página web con dominio propio</h3><p>Una web a medida de tu especialidad, rápida en el teléfono, con tus servicios, sedes y botón directo a WhatsApp.</p><ul><li>Dominio propio (tunombre.com) que es tuyo</li><li>Diseño por especialidad y paleta a tu gusto</li><li>Lista para aparecer en Google</li></ul></article>
+   <article class="card"><div class="ico" aria-hidden="true">💬</div><h3>Asistente de WhatsApp</h3><p>Responde a tus pacientes a cualquier hora, agenda, confirma y recuerda citas. Cuando algo necesita a una persona, te avisa.</p><ul><li>Agenda y reprograma citas</li><li>Recordatorios automáticos</li><li>No da diagnósticos: deriva a ti o a tu secretaria</li></ul></article>
+   <article class="card"><div class="ico" aria-hidden="true">📅</div><h3>Panel médico (Dashboard)</h3><p>Tu agenda, tareas y prioridades en un solo lugar. Se instala en el teléfono como app y se ve bien en computador.</p><ul><li>Día, semana y mes</li><li>Modo claro y oscuro</li><li>Acceso para tu secretaria o equipo</li></ul></article>
+   <article class="card"><div class="ico" aria-hidden="true">🔗</div><h3>Conexión asistente + panel</h3><p>Las citas que agenda el asistente aparecen en tu panel. Si surge un imprevisto, avisas una vez y los pacientes reciben el mensaje.</p><ul><li>Una sola agenda para todo</li><li>Bandeja de conversaciones para la secretaria</li><li>Avisos al médico en su WhatsApp</li></ul></article>
+  </div>
+  <article class="card extra" style="margin-top:18px"><div class="ico" aria-hidden="true">📣</div><h3>Redes sociales <span class="badge">EXTRA</span></h3><p>Contenido y manejo de Instagram para tu consulta: publicaciones con identidad visual coherente con tu web. Se contrata aparte, cuando lo necesites.</p></article>
+ </div>
+</section>
+
+<section id="agente" class="dark">
+ <div class="wrap">
+  <span class="kicker">Asistente de WhatsApp</span>
+  <h2>Así conversa con tus pacientes</h2>
+  <p class="sub">Conversaciones de ejemplo con datos ficticios. El tono se ajusta al de tu consultorio.</p>
+  <div class="phones">
+   <figure><img src="img/chat-agenda.webp" alt="Paciente agenda una cita por WhatsApp" loading="lazy" width="520" height="1162"><figcaption><b>Agenda una cita</b>Ofrece horarios libres y confirma al instante.</figcaption></figure>
+   <figure><img src="img/chat-recordatorio.webp" alt="Recordatorio de cita por WhatsApp" loading="lazy" width="520" height="1162"><figcaption><b>Recuerda y confirma</b>Menos ausencias, sin que nadie llame.</figcaption></figure>
+   <figure><img src="img/chat-derivar.webp" alt="El asistente deriva una consulta a una persona" loading="lazy" width="520" height="1162"><figcaption><b>Sabe cuándo pasar el caso</b>Deriva a ti o a tu secretaria, sin dar consejos médicos.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section id="panel">
+ <div class="wrap">
+  <span class="kicker">Panel y conexión</span>
+  <h2>Todo conectado, también para tu secretaria</h2>
+  <div class="two">
+   <div>
+    <p class="sub">Las conversaciones y las citas llegan al panel. Tu secretaria ve quién agendó, confirmó o canceló, toma una conversación cuando hace falta y devuelve el control al asistente.</p>
+    <ul class="checks">
+     <li>Bandeja de conversaciones con filtros por estado</li>
+     <li>Cuando la secretaria escribe, el asistente se pausa en ese chat</li>
+     <li>Imprevistos del día: retraso, correr agenda, cancelar un bloque</li>
+     <li>Tú recibes un resumen y avisos en tu WhatsApp personal</li>
+    </ul>
+   </div>
+   <img class="shot" src="img/chat-conexion.webp" alt="Esquema de conexión entre el asistente de WhatsApp y el panel" loading="lazy" width="1100" height="557">
+  </div>
+  <div class="two">
+   <img class="shot" src="img/bandeja-secretaria.webp" alt="Bandeja de conversaciones de la secretaria en el panel (datos ficticios)" loading="lazy" width="1100" height="656">
+   <div class="phones" style="margin:0;grid-template-columns:1fr"><figure><img src="img/avisos-medico.webp" alt="Avisos al médico por WhatsApp" loading="lazy" width="520" height="1162" style="max-height:440px;box-shadow:0 20px 40px -18px rgba(11,31,58,.5)"><figcaption style="color:var(--mut)"><b style="color:var(--navy)">Avisos al médico</b>Resumen diario y alertas que requieren tu atención.</figcaption></figure></div>
+  </div>
+ </div>
+</section>
+
+<section id="estilos" style="background:#F2EEE3">
+ <div class="wrap steps">
+  <span class="kicker">Elige tu estilo</span>
+  <h2>Arma tu paquete a tu gusto</h2>
+  <p class="sub">Toca las opciones que más te gusten. Al final puedes enviarnos tu selección y partimos de ahí. No es definitivo: se ajusta contigo.</p>
+
+  <div class="pick"><h3>Estilo de tu página web</h3>
+   <div class="opts" id="o-web">
+    <button class="opt" aria-pressed="false" data-v="Cardiología · marfil, azul y dorado"><img src="img/web-cardio.webp" alt="Estilo web claro con marfil, azul marino y dorado" loading="lazy"><span>Clásico elegante</span><small>Marfil, azul y dorado</small></button>
+    <button class="opt" aria-pressed="false" data-v="Dermatología · negro y vino"><img src="img/web-dermato.webp" alt="Estilo web negro con acentos vino" loading="lazy"><span>Editorial oscuro</span><small>Negro y vino, muy visual</small></button>
+    <button class="opt" aria-pressed="false" data-v="Ginecología · verde profundo"><img src="img/web-gineco.webp" alt="Estilo web verde profundo y crema" loading="lazy"><span>Cálido y cercano</span><small>Verde profundo y crema</small></button>
+    <button class="opt" aria-pressed="false" data-v="Pediátrico · azul vivo"><img src="img/web-pediatrico.webp" alt="Estilo web azul vivo y crema" loading="lazy"><span>Fresco y amable</span><small>Azul vivo, ideal pediatría</small></button>
+    <button class="opt" aria-pressed="false" data-v="Traumatología · naranja y carbón"><img src="img/web-trauma.webp" alt="Estilo web carbón con naranja" loading="lazy"><span>Dinámico y deportivo</span><small>Carbón y naranja</small></button>
+    <button class="opt" aria-pressed="false" data-v="Anestesiología · verde menta y blanco"><img src="img/web-anestesia.webp" alt="Estilo web verde menta con foto del médico" loading="lazy"><span>Limpio con foto</span><small>Menta y blanco, foto protagonista</small></button>
+   </div>
+  </div>
+
+  <div class="pick"><h3>Estilo de tu panel (Dashboard)</h3>
+   <div class="opts" id="o-dash">
+    <button class="opt" aria-pressed="false" data-v="Panel claro (día)"><img src="img/dash-claro.webp" alt="Panel en modo claro, vista del día" loading="lazy"><span>Claro · Día</span><small>Prioridades y bloques horarios</small></button>
+    <button class="opt" aria-pressed="false" data-v="Panel oscuro"><img src="img/dash-oscuro.webp" alt="Panel en modo oscuro" loading="lazy"><span>Oscuro</span><small>Cómodo para guardias y de noche</small></button>
+    <button class="opt" aria-pressed="false" data-v="Panel vista semana"><img src="img/dash-semana.webp" alt="Panel con vista semanal" loading="lazy"><span>Vista semana</span><small>Toda tu semana de un vistazo</small></button>
+   </div>
+   <p class="note" style="color:var(--mut)">En el teléfono el panel se instala como app y mantiene el estilo que elijas.</p>
+  </div>
+
+  <div class="pick"><h3>Paleta de colores</h3>
+   <div class="opts" id="o-pal" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div>
+  </div>
+
+  <div class="pick"><h3>¿Qué te interesa?</h3>
+   <div class="mini" id="o-svc">
+    <label><input type="checkbox" value="Página web con dominio propio"> Página web</label>
+    <label><input type="checkbox" value="Asistente de WhatsApp"> Asistente de WhatsApp</label>
+    <label><input type="checkbox" value="Panel médico"> Panel médico</label>
+    <label><input type="checkbox" value="Usuario para secretaria y avisos al médico"> Secretaria + avisos</label>
+    <label><input type="checkbox" value="Redes sociales (extra)"> Redes sociales (extra)</label>
+   </div>
+  </div>
+
+  <div class="summary" aria-live="polite">
+   <div>
+    <h3>Tu selección</h3>
+    <dl id="sum"></dl>
+    <p class="note">Sin compromiso. Los clientes fundadores tienen condiciones especiales.</p>
+   </div>
+   <div class="acts">
+    <a class="btn gold" id="send" href="#contacto" data-wa-sel>Enviar mi selección</a>
+    <button class="btn line" id="copy" type="button">Copiar resumen</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="documentos">
+ <div class="wrap">
+  <span class="kicker">Documentos</span>
+  <h2>Descarga la información completa</h2>
+  <p class="sub">Para revisar con calma o compartir con tu equipo.</p>
+  <div class="grid g2">
+   <article class="card doc"><span class="pg">13 páginas</span><h3>Catálogo de servicios</h3><p>Todo lo que ofrecemos, con imágenes y conversaciones de ejemplo.</p><a class="btn navy" href="pdf/Catalogo-Servicios-Medicos.pdf" download>Descargar PDF</a></article>
+   <article class="card doc"><span class="pg">11 páginas</span><h3>Propuesta: página web médica</h3><p>Diseños por especialidad, secciones y cómo trabajamos tu web.</p><a class="btn navy" href="pdf/Propuesta-Pagina-Web-Medica.pdf" download>Descargar PDF</a></article>
+   <article class="card doc"><span class="pg">11 páginas</span><h3>Propuesta: panel médico</h3><p>Agenda, tareas, recordatorios y acceso desde el teléfono.</p><a class="btn navy" href="pdf/Propuesta-Panel-Medico.pdf" download>Descargar PDF</a></article>
+   <article class="card doc"><span class="pg">6 páginas</span><h3>Propuesta: asistente + panel</h3><p>Cómo se conectan el asistente de WhatsApp y el panel.</p><a class="btn navy" href="pdf/Propuesta-Agente-Panel.pdf" download>Descargar PDF</a></article>
+  </div>
+ </div>
+</section>
+
+<section style="background:#fff">
+ <div class="wrap">
+  <span class="kicker">Cómo trabajamos</span>
+  <h2>De la idea a tu consultorio funcionando</h2>
+  <div class="how">
+   <div><b>Conversamos</b><p>Entendemos tu especialidad, sedes y cómo atiendes hoy.</p></div>
+   <div><b>Eliges tu estilo</b><p>Web, panel y paleta, con las opciones de esta página.</p></div>
+   <div><b>Dominio y diseño</b><p>Registramos tu dominio a tu nombre y armamos tu web.</p></div>
+   <div><b>Configuramos el asistente</b><p>Horarios, servicios, mensajes y reglas de derivación.</p></div>
+   <div><b>Lo revisas contigo</b><p>Pruebas todo antes de que lo vea cualquier paciente.</p></div>
+   <div><b>Entrega y acompañamiento</b><p>Te enseñamos a usarlo y ajustamos lo que haga falta.</p></div>
+  </div>
+  <div class="fund" style="margin-top:34px">
+   <span class="kicker">Clientes fundadores</span>
+   <h2 style="margin:0">Condiciones especiales para los primeros médicos</h2>
+   <p class="sub">Estamos abriendo cupos para los primeros consultorios. Escríbenos y te contamos las condiciones.</p>
+   <div><a class="btn navy" href="#contacto" data-wa>Quiero ser cliente fundador</a></div>
+  </div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="wrap">
+  <span class="kicker">Preguntas frecuentes</span>
+  <h2>Lo que suelen preguntar</h2>
+  <details><summary>¿El dominio queda a mi nombre?</summary><p>Sí. Recomendamos que el dominio propio (tunombre.com) esté a tu nombre; te acompañamos en el registro.</p></details>
+  <details><summary>¿El asistente reemplaza a mi secretaria?</summary><p>No. Se encarga de lo repetitivo (agendar, confirmar, recordar) y pasa a una persona lo que necesita criterio. Tu secretaria puede ver y tomar cualquier conversación.</p></details>
+  <details><summary>¿El asistente da consejos médicos?</summary><p>No. Informa sobre servicios, horarios y citas. Ante una consulta clínica, deriva a ti o a tu equipo.</p></details>
+  <details><summary>¿Puedo usar mi número actual de WhatsApp?</summary><p>Depende de cómo esté configurado tu número y de los requisitos de WhatsApp. Lo revisamos contigo en la primera conversación y te decimos la mejor opción.</p></details>
+  <details><summary>¿Puedo contratar solo la web o solo el asistente?</summary><p>Sí. Cada servicio funciona por separado y se puede ampliar después.</p></details>
+  <details><summary>¿Y las redes sociales?</summary><p>Son un servicio extra opcional. Primero ordenamos tu base digital y luego, si quieres, te ayudamos con tu Instagram.</p></details>
+ </div>
+</section>
+
+<section id="contacto" class="dark">
+ <div class="wrap ctc">
+  <span class="kicker">Contacto</span>
+  <h2>Hablemos de tu consultorio</h2>
+  <p class="sub" id="ctc-msg">Cuéntanos tu especialidad y qué te gustaría resolver primero.</p>
+  <div class="cta">
+   <a class="btn gold" id="wa-main" href="#contacto" data-wa>Escribir por WhatsApp</a>
+   <a class="btn line" id="ig-main" href="#contacto" hidden>Instagram</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <b style="color:#fff">ServDigiMed</b>
+  <span>Servicios digitales para médicos: web, asistente de WhatsApp, panel y redes.</span>
+  <span>Las conversaciones y datos de pacientes que se muestran en esta página son ficticios.</span>
+ </div>
+</footer>
+
+<script>
+/* ===== Configuración: completa estos datos y el sitio activa los botones ===== */
+var CONFIG={
+  whatsapp:"",   /* número con código de país, solo dígitos. Ej: "584121234567" */
+  instagram:""   /* usuario sin @. Ej: "servdigimed" */
+};
+/* ============================================================================= */
+var PALETTES=[
+ ["Azul clínico","#1F5FBF","#0B1F3A","#E8F0FB"],
+ ["Verde salud","#1F7A5C","#0F3D2E","#E6F4EE"],
+ ["Vino y marfil","#7A1F3D","#2B0F1A","#F8EFE8"],
+ ["Grafito y oro","#2B2F36","#C9A227","#F3F1EC"],
+ ["Turquesa fresco","#0E9AA7","#0B3B40","#E3F6F7"],
+ ["Lavanda suave","#6B5BD2","#2A2357","#EEEBFB"],
+ ["Coral cálido","#E8684A","#3A1D16","#FDEEE9"],
+ ["Negro y dorado","#0A0A0A","#E5C96A","#1A1A1A"]
+];
+var sel={web:"",dash:"",pal:"",svc:[]};
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var palBox=$("#o-pal");
+PALETTES.forEach(function(p){
+  var b=document.createElement("button");b.className="opt pal";b.type="button";b.setAttribute("aria-pressed","false");b.dataset.v=p[0];
+  b.innerHTML='<div class="chips" aria-hidden="true"><i style="background:'+p[1]+'"></i><i style="background:'+p[2]+'"></i><i style="background:'+p[3]+'"></i></div><span>'+p[0]+'</span>';
+  palBox.appendChild(b);
+});
+function wire(id,key){
+  $$("#"+id+" .opt").forEach(function(b){
+    b.addEventListener("click",function(){
+      var on=b.getAttribute("aria-pressed")==="true";
+      $$("#"+id+" .opt").forEach(function(x){x.setAttribute("aria-pressed","false")});
+      if(!on){b.setAttribute("aria-pressed","true");sel[key]=b.dataset.v}else{sel[key]=""}
+      render();
+    });
+  });
+}
+wire("o-web","web");wire("o-dash","dash");wire("o-pal","pal");
+$$("#o-svc input").forEach(function(i){i.addEventListener("change",function(){sel.svc=$$("#o-svc input:checked").map(function(x){return x.value});render()})});
+function summaryText(){
+  var l=["Hola, quiero información de ServDigiMed. Mi selección:"];
+  l.push("• Web: "+(sel.web||"aún no elijo"));
+  l.push("• Panel: "+(sel.dash||"aún no elijo"));
+  l.push("• Paleta: "+(sel.pal||"aún no elijo"));
+  l.push("• Servicios: "+(sel.svc.length?sel.svc.join(", "):"por definir"));
+  return l.join("\n");
+}
+function render(){
+  var rows=[["Web",sel.web],["Panel",sel.dash],["Paleta",sel.pal],["Servicios",sel.svc.join(", ")]];
+  $("#sum").innerHTML=rows.map(function(r){return "<dt>"+r[0]+"</dt><dd>"+(r[1]?r[1].replace(/&/g,"&amp;").replace(/</g,"&lt;"):"<span style='opacity:.6'>sin elegir</span>")+"</dd>"}).join("");
+  setLinks();
+}
+function waLink(text){return "https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(text)}
+function setLinks(){
+  var ok=/^\d{8,15}$/.test(CONFIG.whatsapp);
+  $$("[data-wa]").forEach(function(a){a.href=ok?waLink("Hola, quiero información de ServDigiMed."):"#contacto"});
+  $$("[data-wa-sel]").forEach(function(a){
+    if(ok){a.href=waLink(summaryText());a.target="_blank";a.rel="noopener"}else{a.href="#contacto";a.removeAttribute("target")}
+  });
+  if(!ok){$("#ctc-msg").textContent="Estamos terminando de abrir nuestros canales de contacto. Mientras tanto, copia tu selección y revisa los documentos."}
+  var ig=$("#ig-main");
+  if(CONFIG.instagram){ig.hidden=false;ig.href="https://instagram.com/"+CONFIG.instagram;ig.target="_blank";ig.rel="noopener"}
+}
+$("#copy").addEventListener("click",function(){
+  var t=summaryText(),b=this;
+  function done(){var o=b.textContent;b.textContent="¡Copiado!";setTimeout(function(){b.textContent=o},1600)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){prompt("Copia tu selección:",t)})}else{prompt("Copia tu selección:",t)}
+});
+render();
+</script>
+</body>
+</html>
