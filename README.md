@@ -8,7 +8,7 @@
 |---|---|---|---|
 | **Sitio de clientes** | Médicos interesados | https://servdigimed.morpheus-md.com | Público |
 | **Panel interno** | Nosotros: clientes, agenda, tareas y avisos | https://panel.morpheus-md.com | Privado (login de Vercel) |
-| **Calculadora de presupuestos** | Nosotros: cotizar y armar PDF | https://calculadora-medicos-pearl.vercel.app | Privada (no indexada) |
+| **Calculadora de presupuestos** | Nosotros: cotizar y armar PDF | https://calc.morpheus-md.com | Privada (no indexada) |
 | **Canal de Telegram** | Difusión de servicios | https://t.me/servdigimed | Público |
 | **Correo** | Contacto profesional | servdigimed@morpheus-md.com | Zoho Mail |
 
@@ -100,7 +100,7 @@ Cada pieza es un proyecto de Vercel distinto, creado desde este mismo repositori
 |---|---|---|
 | `servdigimed-sitio` | `sitio` | `servdigimed.morpheus-md.com` |
 | `servdigimed-panel` | `panel` | `panel.morpheus-md.com` |
-| `calculadora-medicos` | `/` (raíz) | `calculadora-medicos-pearl.vercel.app` |
+| `calculadora-medicos` | `/` (raíz) | `calc.morpheus-md.com` (alterno: `calculadora-medicos-pearl.vercel.app`) |
 
 - Los proyectos no están conectados a Git: cada actualización se publica con un nuevo despliegue apuntando al último commit.
 - El DNS de `morpheus-md.com` está en Cloudflare, con registros CNAME en modo "solo DNS".
