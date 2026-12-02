@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Calculadora de redes y videos</title>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Herramienta privada, mismo estilo que la calculadora de médicos. Todo en USD; la tasa BCV se escribe a mano. */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--panel:light-dark(#fff,#0f1a3a);--ink:light-dark(#0b1430,#e8ecf7);--mut:light-dark(#5a6482,#9aa6c6);--line:light-dark(#dde2ee,#22305a);--ox:#0b1f4b;--mag:#e0115f;--ok:light-dark(#0f7a4a,#4fd59a);--sel:light-dark(#e6ebf7,#16244d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Red Hat Text',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Red Hat Display',sans-serif;line-height:1.08;margin:0}
+.top{background:var(--ox);color:#fff;padding:26px max(5vw,16px) 22px}
+.top h1{font-size:clamp(28px,4vw,40px);font-weight:800;text-wrap:balance}
+.top p{margin:6px 0 0;color:#c4cde6;max-width:70ch}.top a{color:#fff;font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:22px max(3vw,14px) 60px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.res{position:static!important}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.card h2{font-size:20px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:10px 14px;font:600 14px 'Red Hat Text';cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:light-dark(#0b1f4b,#2c52b8);color:#fff;border-color:light-dark(#0b1f4b,#2c52b8)}
+.plans{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.pl{display:flex;flex-direction:column;gap:3px;text-align:left;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;padding:12px 14px;min-height:96px;cursor:pointer;font:inherit}
+.pl b{font:700 16px 'Red Hat Display'}.pl small{color:var(--mut);font-size:13px}.pl em{font-style:normal;font-size:13px;font-weight:600;margin-top:auto}
+.pl[aria-pressed=true]{border-color:light-dark(#0b1f4b,#6f8fe8);background:var(--sel);box-shadow:inset 0 0 0 1px light-dark(#0b1f4b,#6f8fe8)}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.pc:first-of-type{border-top:0}.pc small{display:block;color:var(--mut);font-size:13px}
+.stp{display:flex;align-items:center;gap:6px}
+.stp button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 20px 'Red Hat Display';cursor:pointer}
+.stp output{min-width:32px;text-align:center;font-weight:700}
+input[type=number],select{font:16px 'Red Hat Text';color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;min-height:44px;width:100%;text-align:right}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--ox)}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut);font-weight:600}
+label.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.res{position:sticky;top:14px}
+.big{background:var(--ox);color:#fff;border-radius:16px;padding:20px;margin-bottom:16px}
+.big .k{font-size:13px;color:#c4cde6}
+.big .v{font:800 clamp(34px,5vw,52px)/1 'Red Hat Display';white-space:nowrap}
+.big .v small{font-size:16px;font-weight:600;color:#c4cde6}
+.big .bs{font:700 20px 'Red Hat Display';margin-top:6px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.trio>div{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px}
+.trio .v{font:800 clamp(18px,2.4vw,24px)/1.1 'Red Hat Display'}
+.gain .v{color:#ff6fa3}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-weight:600;color:var(--mut);font-size:13px;padding:6px 8px;border-bottom:1.5px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700;border-bottom:0}
+.neg{color:var(--mag)}.pos{color:var(--ok)}
+.btn{background:var(--mag);color:#fff;border:0;border-radius:12px;padding:12px 18px;font:700 15px 'Red Hat Text';cursor:pointer;min-height:44px}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+pre.q{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:14px;font:14px/1.55 'Red Hat Text';margin:12px 0}
+.note{font-size:13px;color:var(--mut)}
+.warn{border-left:3px solid var(--mag);background:var(--sel);padding:8px 12px;border-radius:8px;font-size:14px;margin-top:10px}
+details summary{cursor:pointer;font:700 18px 'Red Hat Display';padding:4px 0;min-height:44px;display:flex;align-items:center}
+.set td input{min-height:38px;padding:6px 8px;max-width:96px}
+.scroll{overflow-x:auto}
+</style></head><body>
+<header class="top"><h1>Calculadora de redes y videos</h1>
+<p>Solo para ti. Elige el plan o las piezas y verás el precio de la clínica, tu costo y tu ganancia. Todo en USD; la tasa BCV la escribes tú. <a href="/">← Calculadora de médicos</a></p></header>
+<main class="wrap"><div class="grid">
+<section>
+  <div class="card"><h2>1. Cómo se cobra</h2>
+    <div class="chips" id="modo" role="group" aria-label="Modo">
+      <button class="chip" data-v="plan" aria-pressed="true">Plan por cantidad</button>
+      <button class="chip" data-v="pieza" aria-pressed="false">Por pieza</button></div>
+    <div id="boxPlan" style="margin-top:14px"><div class="plans" id="plans"></div></div>
+    <div id="boxPieza" style="margin-top:6px" hidden><div id="pcs"></div>
+      <p class="note">La base mensual (calendario, aprobaciones y reporte) se suma sola en el modo por pieza.</p></div>
+  </div>
+  <div class="card"><h2>2. Extras y periodo</h2>
+    <label class="chk"><input type="checkbox" id="web"> Web con dominio propio (instalación única + mensual)</label>
+    <div class="chips" id="per" role="group" aria-label="Periodo" style="margin-top:8px">
+      <button class="chip" data-v="m" aria-pressed="true">Mensual</button>
+      <button class="chip" data-v="a" aria-pressed="false">Anual (12 meses por adelantado)</button></div>
+  </div>
+  <div class="card"><h2>3. Pago y tasa</h2>
+    <div class="chips" id="pago" role="group" aria-label="Moneda de pago">
+      <button class="chip" data-v="usd" aria-pressed="true">Paga en dólares</button>
+      <button class="chip" data-v="bs" aria-pressed="false">Paga en bolívares</button></div>
+    <div class="row" style="margin-top:12px">
+      <label class="f">Tasa BCV (Bs por $)<input type="number" id="bcv" min="0" step="0.01" inputmode="decimal" placeholder="Escríbela"></label>
+      <label class="f">Tasa paralela (opcional)<input type="number" id="par" min="0" step="0.01" inputmode="decimal" placeholder="Para ver la brecha"></label></div>
+    <p class="note">Cobra en bolívares a la tasa BCV del día del pago y ajusta en cada cobro. No tengo la tasa de hoy: revísala en el BCV.</p>
+    <div id="gap"></div>
+  </div>
+  <details class="card set"><summary>Ajustes: precios, horas y costos</summary>
+    <div class="row" style="margin:10px 0">
+      <label class="f">Tu hora (USD)<input type="number" data-g="hora" min="0" step="0.5"></label>
+      <label class="f">Horas fijas al mes<input type="number" data-g="admin" min="0" step="0.5"></label>
+      <label class="f">Herramientas por cliente/mes<input type="number" data-g="tools" min="0" step="1"></label>
+      <label class="f">Descuento pago en $ mensual (%)<input type="number" data-g="dm" min="0" max="30" step="1"></label>
+      <label class="f">Descuento pago en $ anual (%)<input type="number" data-g="da" min="0" max="30" step="1"></label>
+      <label class="f">Descuento anual pagando en Bs (%)<input type="number" data-g="dab" min="0" max="30" step="1"></label></div>
+    <div class="scroll"><table><thead><tr><th>Plan</th><th class="n">Videos/mes</th><th class="n">Horas/video</th><th class="n">Precio</th></tr></thead><tbody id="sPlan"></tbody></table></div>
+    <div class="scroll"><table><thead><tr><th>Pieza</th><th class="n">Horas</th><th class="n">Herram.</th><th class="n">Precio</th></tr></thead><tbody id="sPz"></tbody></table></div>
+    <div class="scroll"><table><thead><tr><th>Web</th><th class="n">Costo</th><th class="n">Precio</th></tr></thead><tbody id="sWeb"></tbody></table></div>
+    <p class="note">El costo de un plan es horas × tu hora + herramientas. Los descuentos de dólares aplican a lo recurrente, no a la instalación de la web. Precios de herramientas vistos el 2 dic 2026: ElevenLabs Creator $22, Vercel Pro $20, Supabase Pro $25 al mes, repartidos entre 3 clientes.</p>
+    <button class="btn alt" id="reset" type="button">Volver a valores iniciales</button>
+  </details>
+</section>
+<aside class="res">
+  <div class="big" aria-live="polite">
+    <div class="k" id="rK">Precio para la clínica</div>
+    <div class="v" id="rP">$0</div>
+    <div class="bs" id="rBs"></div>
+    <div class="k" id="rEq" style="margin-top:6px"></div>
+    <div class="trio">
+      <div><div class="k">Mi costo</div><div class="v" id="rC">$0</div></div>
+      <div class="gain"><div class="k">Mi ganancia</div><div class="v" id="rG">$0</div></div>
+      <div><div class="k">Margen</div><div class="v" id="rM">0%</div></div></div>
+  </div>
+  <div class="card"><h2>Detalle</h2><div class="scroll"><table><tbody id="det"></tbody></table></div></div>
+  <div class="card"><h2>Cotización para la clínica</h2>
+    <pre class="q" id="q"></pre>
+    <button class="btn" id="copy" type="button">Copiar texto</button> <span class="note" id="ok" role="status"></span>
+    <p class="note">El texto no incluye costos ni ganancia.</p></div>
+</aside></div></main>
+<script>
+{
+const DEF={g:{hora:12,admin:4,tools:19,dm:5,da:10,dab:0},
+ plans:[["A","3 videos por semana",13,1.0,300],["B","5 videos por semana",22,1.0,450],["C","1 video por día",30,0.85,500],["D","2 videos por día",60,0.75,820]],
+ pz:[["cir","Video de cirugía o servicio",1.5,2,30,"30 a 60 s, material de la clínica"],["post","Post de una imagen",0.5,1,10,""],["car","Carrusel de 5 a 8 láminas",1.5,1,25,""],["evt","Video de evento u operativo",3,2,50,"60 a 90 s"],["paq","Paquete operativo",6,4,100,"1 video, 1 carrusel y 3 posts"]],
+ base:[4,19,90],web:{setC:144,setP:190,mC:28,mP:40}};
+const $=id=>document.getElementById(id);const clone=o=>JSON.parse(JSON.stringify(o));
+let S;try{S=JSON.parse(localStorage.getItem('calc-redes-v1'))}catch(e){}
+if(!S||!S.cfg)S={cfg:clone(DEF),modo:'plan',plan:'B',n:{cir:8,post:0,car:0,evt:0,paq:1},web:false,per:'m',pago:'usd',bcv:'',par:''};
+const save=()=>{try{localStorage.setItem('calc-redes-v1',JSON.stringify(S))}catch(e){}};
+const num=v=>{v=parseFloat(String(v).replace(',','.'));return isFinite(v)&&v>0?v:0};
+const $$=(x,d=0)=>'$'+x.toLocaleString('es',{minimumFractionDigits:d,maximumFractionDigits:d});
+const Bs=x=>'Bs '+x.toLocaleString('es',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){
+ const c=S.cfg,H=c.g.hora,items=[];let rp=0,rc=0;
+ if(S.modo==='plan'){const p=c.plans.find(x=>x[0]===S.plan)||c.plans[0];
+  const cost=(p[2]*p[3]+c.g.admin)*H+c.g.tools;rp=p[4];rc=cost;items.push([p[1]+' ('+p[2]+' videos al mes)',p[4],cost]);}
+ else{c.pz.forEach(z=>{const n=S.n[z[0]]||0;if(!n)return;const cost=z[2]*H+z[3];rp+=z[4]*n;rc+=cost*n;items.push([n+' × '+z[1].toLowerCase(),z[4]*n,cost*n])});
+  const b=c.base;const bc=b[0]*H+b[1];rp+=b[2];rc+=bc;items.push(['Base mensual de gestión',b[2],bc]);}
+ let setP=0,setC=0;
+ if(S.web){const w=c.web;rp+=w.mP;rc+=w.mC;items.push(['Web: mantenimiento y hospedaje',w.mP,w.mC]);setP=w.setP;setC=w.setC;}
+ const m=S.per==='a'?12:1,gross=rp*m;
+ const dp=S.pago==='usd'?(S.per==='a'?c.g.da:c.g.dm):(S.per==='a'?c.g.dab:0);
+ const net=gross*(1-dp/100),total=net+setP,cost=rc*m+setC;
+ return{items,rp,rc,m,gross,dp,net,setP,setC,total,cost,gan:total-cost};
+}
+function render(){
+ const r=calc(),c=S.cfg,bcv=num(S.bcv),par=num(S.par);
+ $('rK').textContent='Precio para la clínica · '+(S.per==='a'?'12 meses':'por mes')+(S.pago==='usd'?' · pago en $':' · pago en Bs');
+ $('rP').innerHTML=$$(r.total)+'<small> USD</small>';
+ $('rBs').textContent=S.pago==='bs'?(bcv?Bs(r.total*bcv)+' a la tasa BCV de '+bcv:'Escribe la tasa BCV para ver el monto en bolívares'):(bcv?'Referencia: '+Bs(r.total*bcv)+' a tasa BCV':'');
+ $('rEq').textContent=S.per==='a'?'Equivale a '+$$(r.net/12,0)+' al mes'+(r.setP?' más la instalación de la web':''):(r.setP?'Incluye instalación única de la web: '+$$(r.setP):'');
+ $('rC').textContent=$$(r.cost);$('rG').textContent=$$(r.gan);$('rG').parentNode.classList.toggle('neg',r.gan<0);
+ $('rM').textContent=(r.total?Math.round(r.gan/r.total*100):0)+'%';
+ let h='<tr><th>Concepto</th><th class="n">Precio/mes</th><th class="n">Costo/mes</th></tr>';
+ r.items.forEach(i=>h+=`<tr><td>${i[0]}</td><td class="n">${$$(i[1])}</td><td class="n">${$$(i[2])}</td></tr>`);
+ if(S.web)h+=`<tr><td>Web: instalación única</td><td class="n">${$$(r.setP)}</td><td class="n">${$$(r.setC)}</td></tr>`;
+ if(r.m===12)h+=`<tr><td>Recurrente × 12</td><td class="n">${$$(r.gross)}</td><td class="n">${$$(r.rc*12)}</td></tr>`;
+ if(r.dp)h+=`<tr><td>Descuento ${r.dp}% ${S.pago==='usd'?'por pago en dólares':'anual'}</td><td class="n neg">−${$$(r.gross-r.net)}</td><td></td></tr>`;
+ h+=`<tr class="tot"><td>Total</td><td class="n">${$$(r.total)}</td><td class="n">${$$(r.cost)}</td></tr>`;$('det').innerHTML=h;
+ // brecha
+ let g='';
+ if(S.pago==='bs'&&bcv&&par){const gap=(par/bcv-1)*100,real=r.total*bcv/par;
+  g=`<div class="warn">Si pasas esos bolívares a dólares a la paralela recibes <b>${$$(real,2)}</b>, no ${$$(r.total,2)}. La brecha es de ${gap.toFixed(1)}%.${gap>5?' Sube el precio en bolívares en ese porcentaje o cobra en divisas.':''}</div>`;
+  if(real<r.cost)g+=`<div class="warn neg">Ojo: a esa tasa recibirías menos que tu costo (${$$(r.cost)}).</div>`;}
+ else if(par&&bcv&&par<bcv)g='<div class="warn">La paralela es menor que el BCV: revisa las tasas.</div>';
+ $('gap').innerHTML=g;
+ // cotizacion
+ const L=['Cotización de redes y videos','',];
+ r.items.forEach(i=>L.push('• '+i[0]));
+ if(S.web)L.push('• Web con dominio propio (instalación '+$$(r.setP)+')');
+ L.push('');
+ L.push(S.per==='a'?'Plan anual, 12 meses por adelantado: '+$$(r.total)+' USD'+(r.dp?' (incluye '+r.dp+'% de descuento)':''):'Mensual: '+$$(r.total)+' USD'+(r.dp?' (incluye '+r.dp+'% de descuento por pago en dólares)':''));
+ if(S.pago==='bs')L.push(bcv?'Pago en bolívares: '+Bs(r.total*bcv)+' (tasa BCV del día de pago: '+bcv+')':'Pago en bolívares a la tasa BCV del día del pago.');
+ L.push('');L.push('Incluye una ronda de cambios por pieza. Cada video de cirugía requiere autorización escrita del paciente y aprobación del médico. Validez: 30 días.');
+ $('q').textContent=L.join('\n');
+ // chips
+ document.querySelectorAll('#modo .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.modo));
+ document.querySelectorAll('#per .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.per));
+ document.querySelectorAll('#pago .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.pago));
+ $('boxPlan').hidden=S.modo!=='plan';$('boxPieza').hidden=S.modo!=='pieza';
+ document.querySelectorAll('.pl').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.plan));
+ $('web').checked=S.web;save();
+}
+function build(){
+ const c=S.cfg;
+ $('plans').innerHTML=c.plans.map(p=>`<button class="pl" data-k="${p[0]}" aria-pressed="false"><b>${p[1]}</b><small>${p[2]} videos al mes</small><em>${$$(p[4])} /mes</em></button>`).join('');
+ $('pcs').innerHTML=c.pz.map(z=>`<div class="pc"><div><b>${z[1]}</b> · ${$$(z[4])}<small>${z[5]||''}</small></div><div class="stp"><button data-k="${z[0]}" data-d="-1" aria-label="Menos ${z[1]}">−</button><output id="n_${z[0]}">${S.n[z[0]]||0}</output><button data-k="${z[0]}" data-d="1" aria-label="Más ${z[1]}">+</button></div></div>`).join('');
+ document.querySelectorAll('[data-g]').forEach(i=>i.value=c.g[i.dataset.g]);
+ $('sPlan').innerHTML=c.plans.map((p,i)=>`<tr><td>${p[0]}. ${p[1]}</td><td class="n"><input type="number" data-p="${i}:2" value="${p[2]}" aria-label="Videos plan ${p[0]}"></td><td class="n"><input type="number" step=".05" data-p="${i}:3" value="${p[3]}" aria-label="Horas por video plan ${p[0]}"></td><td class="n"><input type="number" data-p="${i}:4" value="${p[4]}" aria-label="Precio plan ${p[0]}"></td></tr>`).join('');
+ $('sPz').innerHTML=c.pz.map((z,i)=>`<tr><td>${z[1]}</td><td class="n"><input type="number" step=".25" data-z="${i}:2" value="${z[2]}" aria-label="Horas ${z[1]}"></td><td class="n"><input type="number" data-z="${i}:3" value="${z[3]}" aria-label="Herramientas ${z[1]}"></td><td class="n"><input type="number" data-z="${i}:4" value="${z[4]}" aria-label="Precio ${z[1]}"></td></tr>`).join('')
+  +`<tr><td>Base mensual</td><td class="n"><input type="number" step=".5" data-b="0" value="${c.base[0]}" aria-label="Horas base"></td><td class="n"><input type="number" data-b="1" value="${c.base[1]}" aria-label="Herramientas base"></td><td class="n"><input type="number" data-b="2" value="${c.base[2]}" aria-label="Precio base"></td></tr>`;
+ const w=c.web;$('sWeb').innerHTML=`<tr><td>Instalación única</td><td class="n"><input type="number" data-w="setC" value="${w.setC}" aria-label="Costo instalación"></td><td class="n"><input type="number" data-w="setP" value="${w.setP}" aria-label="Precio instalación"></td></tr><tr><td>Mensual (dominio, hospedaje, cambios)</td><td class="n"><input type="number" data-w="mC" value="${w.mC}" aria-label="Costo mensual web"></td><td class="n"><input type="number" data-w="mP" value="${w.mP}" aria-label="Precio mensual web"></td></tr>`;
+ $('bcv').value=S.bcv;$('par').value=S.par;
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.closest('#modo')){S.modo=t.dataset.v}else if(t.closest('#per')){S.per=t.dataset.v}else if(t.closest('#pago')){S.pago=t.dataset.v}
+ else if(t.classList.contains('pl')){S.plan=t.dataset.k}
+ else if(t.dataset.d){const k=t.dataset.k;S.n[k]=Math.max(0,Math.min(99,(S.n[k]||0)+ +t.dataset.d));$('n_'+k).textContent=S.n[k]}
+ else if(t.id==='reset'){S.cfg=clone(DEF);build()}
+ else if(t.id==='copy'){const x=$('q').textContent;(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(()=>{$('ok').textContent='Copiado'},()=>{$('ok').textContent='Selecciona el texto y cópialo'});setTimeout(()=>$('ok').textContent='',2500);return}
+ render();
+});
+document.addEventListener('input',e=>{
+ const i=e.target,c=S.cfg;
+ if(i.id==='web'){S.web=i.checked}else if(i.id==='bcv'){S.bcv=i.value}else if(i.id==='par'){S.par=i.value}
+ else if(i.dataset.g){c.g[i.dataset.g]=num(i.value)}
+ else if(i.dataset.p){const[a,b]=i.dataset.p.split(':');c.plans[a][b]=num(i.value);document.querySelectorAll('.pl em')[a].textContent=$$(c.plans[a][4])+' /mes'}
+ else if(i.dataset.z){const[a,b]=i.dataset.z.split(':');c.pz[a][b]=num(i.value)}
+ else if(i.dataset.b!==undefined){c.base[i.dataset.b]=num(i.value)}
+ else if(i.dataset.w){c.web[i.dataset.w]=num(i.value)}
+ render();
+});
+build();render();
+}
+</script></body></html>
