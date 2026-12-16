@@ -23,7 +23,8 @@ Ofrecemos a médicos un paquete digital por módulos:
 3. **Panel médico** (basado en PulseDeck), instalable como app, conectado al asistente.
 4. **Conexión asistente ↔ panel**, para que las citas y los avisos aparezcan en el panel.
 5. **Secretaria + avisos** (en estudio): usuario de secretaria y bandeja de avisos al médico.
-6. **Redes** (extra opcional): contenido y manejo de redes. Por ahora, canal de Telegram.
+6. **Historias médicas digitales:** historia de cada paciente, informes médicos, reposos y récipes en la web o app del médico. Solo en el sitio de clientes por ahora; el panel y la calculadora todavía no lo listan.
+7. **Redes** (extra opcional): contenido y manejo de redes. Por ahora, canal de Telegram.
 
 ## Cómo encajan las piezas
 
