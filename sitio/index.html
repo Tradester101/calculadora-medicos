@@ -7,8 +7,9 @@
 <meta name="description" content="Paquete digital para médicos: página web con dominio propio, panel médico, historias médicas digitales y redes sociales opcionales. Asistente de WhatsApp próximamente (beta).">
 <meta property="og:title" content="ServDigiMed · Tu consultorio, digital y en orden">
 <meta property="og:description" content="Web con dominio propio, panel médico e historias médicas digitales. Asistente de WhatsApp próximamente. Elige tu estilo y paleta.">
-<meta property="og:image" content="img/web-anestesia.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1F3A'/%3E%3Cpath d='M32 14v36M14 32h36' stroke='%23C9A227' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:image" content="https://servdigimed.morpheus-md.com/img/logo-servdigimed-og.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,8 +25,7 @@ a{color:inherit}
 header{position:sticky;top:0;z-index:20;background:rgba(11,31,58,.96);backdrop-filter:blur(8px);color:#fff}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px;text-decoration:none}
-.logo i{width:30px;height:30px;border-radius:9px;background:var(--navy2);display:grid;place-items:center}
-.logo i:before{content:"";width:14px;height:14px;background:linear-gradient(var(--gold),var(--gold)) center/4px 100% no-repeat,linear-gradient(var(--gold),var(--gold)) center/100% 4px no-repeat}
+.logo img{width:36px;height:36px;border-radius:9px}
 nav{display:none;gap:22px;font-size:14px;font-weight:500}
 nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;color:var(--gold2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:700 15px Figtree,sans-serif;padding:13px 22px;border-radius:999px;text-decoration:none;transition:transform .15s}
@@ -131,7 +131,7 @@ footer .wrap{display:grid;gap:10px}
 <body>
 <header>
  <div class="wrap">
-  <a class="logo" href="#top" aria-label="ServDigiMed, inicio"><i></i>ServDigiMed</a>
+  <a class="logo" href="#top" aria-label="ServDigiMed, inicio"><img src="img/logo-sdm-marca.png" alt="" width="36" height="36">ServDigiMed</a>
   <nav aria-label="Principal">
    <a href="#servicios">Servicios</a><a href="#agente">Asistente</a><a href="#panel">Panel</a><a href="#estilos">Elige tu estilo</a><a href="#documentos">Documentos</a><a href="#faq">Preguntas</a>
   </nav>
@@ -329,7 +329,7 @@ footer .wrap{display:grid;gap:10px}
 
 <footer>
  <div class="wrap">
-  <b style="color:#fff">ServDigiMed</b>
+  <img src="img/logo-servdigimed.png" alt="ServDigiMed, servicios digitales" width="140" height="140" loading="lazy" style="border-radius:14px">
   <span>Servicios digitales para médicos: web, panel, historias médicas y redes. Asistente de WhatsApp próximamente.</span>
   <span>Las conversaciones y datos de pacientes que se muestran en esta página son ficticios.</span>
  </div>
