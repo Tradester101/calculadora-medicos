@@ -13,7 +13,7 @@ for n, f in [("R", "Regular"), ("M", "Medium"), ("SB", "SemiBold"), ("B", "Bold"
     pdfmetrics.registerFont(TTFont(n, f"{FONTS}/Inter-{f}.ttf"))
 addMapping("R", 0, 0, "R"); addMapping("R", 1, 0, "B"); addMapping("R", 0, 1, "R"); addMapping("R", 1, 1, "B")
 
-NAVY = HexColor("#0B1F3A"); NAVY2 = HexColor("#13305A"); GOLD = HexColor("#C9A227"); GOLD2 = HexColor("#E5C96A")
+NAVY = HexColor("#0E1729"); NAVY2 = HexColor("#16233F"); GOLD = HexColor("#C9A227"); GOLD2 = HexColor("#E5C96A")
 INK = HexColor("#0A0A0A"); MUT = HexColor("#5A6578"); BG = HexColor("#FAF8F3"); LINE = HexColor("#E6E2D8")
 KICK = HexColor("#9A7B12"); SOFT = HexColor("#C5D0E2"); CREAM = HexColor("#FFFBEA"); GRAY = HexColor("#D9DEE6"); LG = HexColor("#EEF1F5")
 W, H = landscape(A4)
