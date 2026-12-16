@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ServDigiMed · Web, asistente de WhatsApp y panel para médicos</title>
-<meta name="description" content="Paquete digital para médicos: página web con dominio propio, asistente de WhatsApp que agenda y recuerda citas, panel médico y redes sociales opcionales.">
+<title>ServDigiMed · Web y panel para médicos</title>
+<meta name="description" content="Paquete digital para médicos: página web con dominio propio, panel médico y redes sociales opcionales. Asistente de WhatsApp próximamente (beta).">
 <meta property="og:title" content="ServDigiMed · Tu consultorio, digital y en orden">
-<meta property="og:description" content="Web con dominio propio, asistente de WhatsApp y panel médico. Elige tu estilo y paleta.">
+<meta property="og:description" content="Web con dominio propio y panel médico. Asistente de WhatsApp próximamente. Elige tu estilo y paleta.">
 <meta property="og:image" content="img/web-anestesia.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1F3A'/%3E%3Cpath d='M32 14v36M14 32h36' stroke='%23C9A227' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,6 +61,8 @@ h2{font-size:clamp(26px,4vw,38px);line-height:1.12;font-weight:800;margin:8px 0 
 .ico{width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font-size:21px}
 .card.extra{border:2px dashed var(--gold);background:#FFFBEA}
 .badge{font-size:11px;font-weight:800;letter-spacing:.1em;background:var(--gold);color:var(--ink);padding:3px 9px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.badge.soon{background:transparent;border:1px solid var(--gold);color:#7A5F0B}.dark .badge.soon{color:var(--gold2)}
+.mini label:has(input:disabled){opacity:.6;cursor:not-allowed;background:#F4F1E8}
 .dark{background:var(--navy);color:#fff}
 .dark h2{color:#fff}.dark .sub{color:#C5D0E2}.dark .kicker{color:var(--gold2)}
 .phones{display:grid;gap:22px;margin-top:34px}
@@ -143,7 +145,7 @@ footer .wrap{display:grid;gap:10px}
   <div>
    <span class="tag">Para médicos y consultorios</span>
    <h1>Tu consultorio, <em>digital y en orden.</em></h1>
-   <p class="lead">Página web con tu propio dominio, un asistente de WhatsApp que agenda y recuerda citas por ti, y un panel para manejar tu agenda y a tu equipo. Tú eliges cómo se ve.</p>
+   <p class="lead">Página web con tu propio dominio y un panel para manejar tu agenda y a tu equipo. El asistente de WhatsApp que agenda y recuerda citas llegará pronto. Tú eliges cómo se ve.</p>
    <div class="cta">
     <a class="btn gold" href="#estilos">Elegir mi estilo</a>
     <a class="btn line" href="pdf/Catalogo-Servicios-Medicos.pdf" download>Descargar catálogo (PDF)</a>
@@ -159,13 +161,13 @@ footer .wrap{display:grid;gap:10px}
 <section id="servicios">
  <div class="wrap">
   <span class="kicker">Qué ofrecemos</span>
-  <h2>Cuatro servicios que se complementan</h2>
+  <h2>Servicios que se complementan</h2>
   <p class="sub">Puedes contratar uno solo o combinarlos. Cada pieza funciona sola y mejor junta.</p>
   <div class="grid g2">
    <article class="card"><div class="ico" aria-hidden="true">🌐</div><h3>Página web con dominio propio</h3><p>Una web a medida de tu especialidad, rápida en el teléfono, con tus servicios, sedes y botón directo a WhatsApp.</p><ul><li>Dominio propio (tunombre.com) que es tuyo</li><li>Diseño por especialidad y paleta a tu gusto</li><li>Lista para aparecer en Google</li></ul></article>
-   <article class="card"><div class="ico" aria-hidden="true">💬</div><h3>Asistente de WhatsApp</h3><p>Responde a tus pacientes a cualquier hora, agenda, confirma y recuerda citas. Cuando algo necesita a una persona, te avisa.</p><ul><li>Agenda y reprograma citas</li><li>Recordatorios automáticos</li><li>No da diagnósticos: deriva a ti o a tu secretaria</li></ul></article>
+   <article class="card"><div class="ico" aria-hidden="true">💬</div><h3>Asistente de WhatsApp <span class="badge soon">PRÓXIMAMENTE · BETA</span></h3><p><b>Aún no se ofrece.</b> Estamos probándolo; así funcionará. Responde a tus pacientes a cualquier hora, agenda, confirma y recuerda citas. Cuando algo necesita a una persona, te avisa.</p><ul><li>Agenda y reprograma citas</li><li>Recordatorios automáticos</li><li>No da diagnósticos: deriva a ti o a tu secretaria</li></ul></article>
    <article class="card"><div class="ico" aria-hidden="true">📅</div><h3>Panel médico (Dashboard)</h3><p>Tu agenda, tareas y prioridades en un solo lugar. Se instala en el teléfono como app y se ve bien en computador.</p><ul><li>Día, semana y mes</li><li>Modo claro y oscuro</li><li>Acceso para tu secretaria o equipo</li></ul></article>
-   <article class="card"><div class="ico" aria-hidden="true">🔗</div><h3>Conexión asistente + panel</h3><p>Las citas que agenda el asistente aparecen en tu panel. Si surge un imprevisto, avisas una vez y los pacientes reciben el mensaje.</p><ul><li>Una sola agenda para todo</li><li>Bandeja de conversaciones para la secretaria</li><li>Avisos al médico en su WhatsApp</li></ul></article>
+   <article class="card"><div class="ico" aria-hidden="true">🔗</div><h3>Conexión asistente + panel <span class="badge soon">PRÓXIMAMENTE · BETA</span></h3><p><b>Disponible cuando salga el asistente.</b> Las citas que agenda el asistente aparecen en tu panel. Si surge un imprevisto, avisas una vez y los pacientes reciben el mensaje.</p><ul><li>Una sola agenda para todo</li><li>Bandeja de conversaciones para la secretaria</li><li>Avisos al médico en su WhatsApp</li></ul></article>
   </div>
   <article class="card extra" style="margin-top:18px"><div class="ico" aria-hidden="true">📣</div><h3>Redes sociales <span class="badge">EXTRA</span></h3><p>Contenido y manejo de tus redes para tu consulta: publicaciones con identidad visual coherente con tu web. Se contrata aparte, cuando lo necesites.</p></article>
  </div>
@@ -173,9 +175,9 @@ footer .wrap{display:grid;gap:10px}
 
 <section id="agente" class="dark">
  <div class="wrap">
-  <span class="kicker">Asistente de WhatsApp</span>
-  <h2>Así conversa con tus pacientes</h2>
-  <p class="sub">Conversaciones de ejemplo con datos ficticios. El tono se ajusta al de tu consultorio.</p>
+  <span class="kicker">Asistente de WhatsApp · Próximamente (beta)</span>
+  <h2>Así conversará con tus pacientes</h2>
+  <p class="sub">Aún no está disponible: estamos en fase beta. Estas son conversaciones de ejemplo con datos ficticios de cómo funcionará.</p>
   <div class="phones">
    <figure><img src="img/chat-agenda.webp" alt="Paciente agenda una cita por WhatsApp" loading="lazy" width="520" height="1162"><figcaption><b>Agenda una cita</b>Ofrece horarios libres y confirma al instante.</figcaption></figure>
    <figure><img src="img/chat-recordatorio.webp" alt="Recordatorio de cita por WhatsApp" loading="lazy" width="520" height="1162"><figcaption><b>Recuerda y confirma</b>Menos ausencias, sin que nadie llame.</figcaption></figure>
@@ -186,7 +188,7 @@ footer .wrap{display:grid;gap:10px}
 
 <section id="panel">
  <div class="wrap">
-  <span class="kicker">Panel y conexión</span>
+  <span class="kicker">Panel y conexión · la conexión con WhatsApp llega con el asistente</span>
   <h2>Todo conectado, también para tu secretaria</h2>
   <div class="two">
    <div>
@@ -240,7 +242,7 @@ footer .wrap{display:grid;gap:10px}
   <div class="pick"><h3>¿Qué te interesa?</h3>
    <div class="mini" id="o-svc">
     <label><input type="checkbox" value="Página web con dominio propio"> Página web</label>
-    <label><input type="checkbox" value="Asistente de WhatsApp"> Asistente de WhatsApp</label>
+    <label title="Aún no disponible"><input type="checkbox" value="Asistente de WhatsApp" disabled> Asistente de WhatsApp (próximamente)</label>
     <label><input type="checkbox" value="Panel médico"> Panel médico</label>
     <label><input type="checkbox" value="Usuario para secretaria y avisos al médico"> Secretaria + avisos</label>
     <label><input type="checkbox" value="Redes sociales (extra)"> Redes sociales (extra)</label>
@@ -270,7 +272,7 @@ footer .wrap{display:grid;gap:10px}
    <article class="card doc"><span class="pg">13 páginas</span><h3>Catálogo de servicios</h3><p>Todo lo que ofrecemos, con imágenes y conversaciones de ejemplo.</p><a class="btn navy" href="pdf/Catalogo-Servicios-Medicos.pdf" download>Descargar PDF</a></article>
    <article class="card doc"><span class="pg">11 páginas</span><h3>Propuesta: página web médica</h3><p>Diseños por especialidad, secciones y cómo trabajamos tu web.</p><a class="btn navy" href="pdf/Propuesta-Pagina-Web-Medica.pdf" download>Descargar PDF</a></article>
    <article class="card doc"><span class="pg">11 páginas</span><h3>Propuesta: panel médico</h3><p>Agenda, tareas, recordatorios y acceso desde el teléfono.</p><a class="btn navy" href="pdf/Propuesta-Panel-Medico.pdf" download>Descargar PDF</a></article>
-   <article class="card doc"><span class="pg">6 páginas</span><h3>Propuesta: asistente + panel</h3><p>Cómo se conectan el asistente de WhatsApp y el panel.</p><a class="btn navy" href="pdf/Propuesta-Agente-Panel.pdf" download>Descargar PDF</a></article>
+   <article class="card doc"><span class="pg">6 páginas</span><h3>Propuesta: asistente + panel</h3><p><b>Próximamente.</b> Cómo se conectarán el asistente de WhatsApp y el panel.</p><a class="btn navy" href="pdf/Propuesta-Agente-Panel.pdf" download>Descargar PDF</a></article>
   </div>
  </div>
 </section>
@@ -283,7 +285,7 @@ footer .wrap{display:grid;gap:10px}
    <div><b>Conversamos</b><p>Entendemos tu especialidad, sedes y cómo atiendes hoy.</p></div>
    <div><b>Eliges tu estilo</b><p>Web, panel y paleta, con las opciones de esta página.</p></div>
    <div><b>Dominio y diseño</b><p>Registramos tu dominio a tu nombre y armamos tu web.</p></div>
-   <div><b>Configuramos el asistente</b><p>Horarios, servicios, mensajes y reglas de derivación.</p></div>
+   <div><b>Configuramos tu web y panel</b><p>Horarios, servicios, mensajes y reglas de derivación.</p></div>
    <div><b>Lo revisas contigo</b><p>Pruebas todo antes de que lo vea cualquier paciente.</p></div>
    <div><b>Entrega y acompañamiento</b><p>Te enseñamos a usarlo y ajustamos lo que haga falta.</p></div>
   </div>
@@ -301,10 +303,11 @@ footer .wrap{display:grid;gap:10px}
   <span class="kicker">Preguntas frecuentes</span>
   <h2>Lo que suelen preguntar</h2>
   <details><summary>¿El dominio queda a mi nombre?</summary><p>Sí. Recomendamos que el dominio propio (tunombre.com) esté a tu nombre; te acompañamos en el registro.</p></details>
-  <details><summary>¿El asistente reemplaza a mi secretaria?</summary><p>No. Se encarga de lo repetitivo (agendar, confirmar, recordar) y pasa a una persona lo que necesita criterio. Tu secretaria puede ver y tomar cualquier conversación.</p></details>
-  <details><summary>¿El asistente da consejos médicos?</summary><p>No. Informa sobre servicios, horarios y citas. Ante una consulta clínica, deriva a ti o a tu equipo.</p></details>
-  <details><summary>¿Puedo usar mi número actual de WhatsApp?</summary><p>Depende de cómo esté configurado tu número y de los requisitos de WhatsApp. Lo revisamos contigo en la primera conversación y te decimos la mejor opción.</p></details>
-  <details><summary>¿Puedo contratar solo la web o solo el asistente?</summary><p>Sí. Cada servicio funciona por separado y se puede ampliar después.</p></details>
+  <details><summary>¿Ya puedo contratar el asistente de WhatsApp?</summary><p>Todavía no. Está en fase beta y llegará próximamente. Si te interesa, escríbenos y te avisamos cuando abramos cupos.</p></details>
+  <details><summary>Cuando esté listo, ¿el asistente reemplazará a mi secretaria?</summary><p>No. Se encarga de lo repetitivo (agendar, confirmar, recordar) y pasa a una persona lo que necesita criterio. Tu secretaria puede ver y tomar cualquier conversación.</p></details>
+  <details><summary>Cuando esté listo, ¿el asistente dará consejos médicos?</summary><p>No. Informará sobre servicios, horarios y citas. Ante una consulta clínica, deriva a ti o a tu equipo.</p></details>
+  <details><summary>Cuando esté listo, ¿podré usar mi número actual de WhatsApp?</summary><p>Depende de cómo esté configurado tu número y de los requisitos de WhatsApp. Lo revisamos contigo en la primera conversación y te decimos la mejor opción.</p></details>
+  <details><summary>¿Puedo contratar solo la web o solo el panel?</summary><p>Sí. Cada servicio funciona por separado y se puede ampliar después.</p></details>
   <details><summary>¿Y las redes sociales?</summary><p>Son un servicio extra opcional. Primero ordenamos tu base digital y luego, si quieres, te ayudamos con tus redes.</p></details>
  </div>
 </section>
@@ -325,7 +328,7 @@ footer .wrap{display:grid;gap:10px}
 <footer>
  <div class="wrap">
   <b style="color:#fff">ServDigiMed</b>
-  <span>Servicios digitales para médicos: web, asistente de WhatsApp, panel y redes.</span>
+  <span>Servicios digitales para médicos: web, panel y redes. Asistente de WhatsApp próximamente.</span>
   <span>Las conversaciones y datos de pacientes que se muestran en esta página son ficticios.</span>
  </div>
 </footer>
