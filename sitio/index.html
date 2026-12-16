@@ -34,6 +34,8 @@ nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;color:var(--gold2)}
 .btn.navy{background:var(--navy);color:#fff}
 .btn.line{background:transparent;border:2px solid currentColor}
 header .btn{padding:9px 16px;font-size:13px}
+.hacts{display:flex;gap:8px;align-items:center}header .btn.line{border-width:1.5px;padding:7.5px 14px}
+@media(max-width:560px){.hide-sm{display:none}}
 @media(min-width:860px){nav{display:flex}}
 .hero{background:radial-gradient(1200px 500px at 85% -10%,#1d4a85 0%,transparent 60%),var(--navy);color:#fff;padding:56px 0 64px;overflow:hidden}
 .hero .wrap{display:grid;gap:36px;align-items:center;grid-template-columns:minmax(0,1fr)}
@@ -133,9 +135,9 @@ footer .wrap{display:grid;gap:10px}
  <div class="wrap">
   <a class="logo" href="#top" aria-label="ServDigiMed, inicio"><img src="img/logo-sdm-marca.png" alt="" width="36" height="36">ServDigiMed</a>
   <nav aria-label="Principal">
-   <a href="#servicios">Servicios</a><a href="#agente">Asistente</a><a href="#panel">Panel</a><a href="#estilos">Elige tu estilo</a><a href="#documentos">Documentos</a><a href="#faq">Preguntas</a>
+   <a href="#servicios">Servicios</a><a href="#estilos">Arma tu paquete</a><a href="#documentos">Documentos</a><a href="#proximamente">Próximamente</a><a href="#faq">Preguntas</a>
   </nav>
-  <a class="btn gold" href="#contacto" data-wa>Hablemos</a>
+  <div class="hacts"><a class="btn gold" href="#estilos">Arma tu paquete</a><a class="btn line hide-sm" href="#contacto" data-wa>Hablemos</a></div>
  </div>
 </header>
 
@@ -147,7 +149,7 @@ footer .wrap{display:grid;gap:10px}
    <h1>Tu consultorio, <em>digital y en orden.</em></h1>
    <p class="lead">Página web con tu propio dominio, un panel para manejar tu agenda y a tu equipo, y las historias de tus pacientes contigo a donde vayas. El asistente de WhatsApp que agenda y recuerda citas llegará pronto. Tú eliges cómo se ve.</p>
    <div class="cta">
-    <a class="btn gold" href="#estilos">Elegir mi estilo</a>
+    <a class="btn gold" href="#estilos">Arma tu paquete</a>
     <a class="btn line" href="pdf/Catalogo-Servicios-Medicos.pdf" download>Descargar catálogo (PDF)</a>
    </div>
   </div>
@@ -163,50 +165,12 @@ footer .wrap{display:grid;gap:10px}
   <span class="kicker">Qué ofrecemos</span>
   <h2>Servicios que se complementan</h2>
   <p class="sub">Puedes contratar uno solo o combinarlos. Cada pieza funciona sola y mejor junta.</p>
-  <div class="grid g2">
+  <div class="grid g3">
    <article class="card"><div class="ico" aria-hidden="true">🌐</div><h3>Página web con dominio propio</h3><p>Una web a medida de tu especialidad, rápida en el teléfono, con tus servicios, sedes y botón directo a WhatsApp.</p><ul><li>Dominio propio (tunombre.com) que es tuyo</li><li>Diseño por especialidad y paleta a tu gusto</li><li>Lista para aparecer en Google</li></ul></article>
-   <article class="card"><div class="ico" aria-hidden="true">💬</div><h3>Asistente de WhatsApp <span class="badge soon">PRÓXIMAMENTE · BETA</span></h3><p><b>Aún no se ofrece.</b> Estamos probándolo; así funcionará. Responde a tus pacientes a cualquier hora, agenda, confirma y recuerda citas. Cuando algo necesita a una persona, te avisa.</p><ul><li>Agenda y reprograma citas</li><li>Recordatorios automáticos</li><li>No da diagnósticos: deriva a ti o a tu secretaria</li></ul></article>
    <article class="card"><div class="ico" aria-hidden="true">📅</div><h3>Panel médico (Dashboard)</h3><p>Tu agenda, tareas y prioridades en un solo lugar. Se instala en el teléfono como app y se ve bien en computador.</p><ul><li>Día, semana y mes</li><li>Modo claro y oscuro</li><li>Acceso para tu secretaria o equipo</li></ul></article>
-   <article class="card"><div class="ico" aria-hidden="true">🔗</div><h3>Conexión asistente + panel <span class="badge soon">PRÓXIMAMENTE · BETA</span></h3><p><b>Disponible cuando salga el asistente.</b> Las citas que agenda el asistente aparecen en tu panel. Si surge un imprevisto, avisas una vez y los pacientes reciben el mensaje.</p><ul><li>Una sola agenda para todo</li><li>Bandeja de conversaciones para la secretaria</li><li>Avisos al médico en su WhatsApp</li></ul></article>
-   <article class="card" style="grid-column:1/-1"><div class="ico" aria-hidden="true">📋</div><h3>Historias médicas digitales</h3><p>La historia de cada paciente, tus informes médicos, reposos y récipes, guardados en tu web o app. Los tienes contigo a donde vayas: en el consultorio, en otra sede o desde el teléfono.</p><ul><li>Historia de cada paciente, ordenada y a mano</li><li>Informes médicos, reposos y récipes en un solo lugar</li><li>Desde el teléfono o el computador</li></ul></article>
+   <article class="card"><div class="ico" aria-hidden="true">📋</div><h3>Historias médicas digitales</h3><p>La historia de cada paciente, tus informes médicos, reposos y récipes, guardados en tu web o app. Los tienes contigo a donde vayas: en el consultorio, en otra sede o desde el teléfono.</p><ul><li>Historia de cada paciente, ordenada y a mano</li><li>Informes médicos, reposos y récipes en un solo lugar</li><li>Desde el teléfono o el computador</li></ul></article>
   </div>
   <article class="card extra" style="margin-top:18px"><div class="ico" aria-hidden="true">📣</div><h3>Redes sociales <span class="badge">EXTRA</span></h3><p>Contenido y manejo de tus redes para tu consulta: publicaciones con identidad visual coherente con tu web. Se contrata aparte, cuando lo necesites.</p></article>
- </div>
-</section>
-
-<section id="agente" class="dark">
- <div class="wrap">
-  <span class="kicker">Asistente de WhatsApp · Próximamente (beta)</span>
-  <h2>Así conversará con tus pacientes</h2>
-  <p class="sub">Aún no está disponible: estamos en fase beta. Estas son conversaciones de ejemplo con datos ficticios de cómo funcionará.</p>
-  <div class="phones">
-   <figure><img src="img/chat-agenda.webp" alt="Paciente agenda una cita por WhatsApp" loading="lazy" width="520" height="1162"><figcaption><b>Agenda una cita</b>Ofrece horarios libres y confirma al instante.</figcaption></figure>
-   <figure><img src="img/chat-recordatorio.webp" alt="Recordatorio de cita por WhatsApp" loading="lazy" width="520" height="1162"><figcaption><b>Recuerda y confirma</b>Menos ausencias, sin que nadie llame.</figcaption></figure>
-   <figure><img src="img/chat-derivar.webp" alt="El asistente deriva una consulta a una persona" loading="lazy" width="520" height="1162"><figcaption><b>Sabe cuándo pasar el caso</b>Deriva a ti o a tu secretaria, sin dar consejos médicos.</figcaption></figure>
-  </div>
- </div>
-</section>
-
-<section id="panel">
- <div class="wrap">
-  <span class="kicker">Panel y conexión · la conexión con WhatsApp llega con el asistente</span>
-  <h2>Todo conectado, también para tu secretaria</h2>
-  <div class="two">
-   <div>
-    <p class="sub">Las conversaciones y las citas llegan al panel. Tu secretaria ve quién agendó, confirmó o canceló, toma una conversación cuando hace falta y devuelve el control al asistente.</p>
-    <ul class="checks">
-     <li>Bandeja de conversaciones con filtros por estado</li>
-     <li>Cuando la secretaria escribe, el asistente se pausa en ese chat</li>
-     <li>Imprevistos del día: retraso, correr agenda, cancelar un bloque</li>
-     <li>Tú recibes un resumen y avisos en tu WhatsApp personal</li>
-    </ul>
-   </div>
-   <img class="shot" src="img/chat-conexion.webp" alt="Esquema de conexión entre el asistente de WhatsApp y el panel" loading="lazy" width="1100" height="557">
-  </div>
-  <div class="two">
-   <img class="shot" src="img/bandeja-secretaria.webp" alt="Bandeja de conversaciones de la secretaria en el panel (datos ficticios)" loading="lazy" width="1100" height="656">
-   <div class="phones" style="margin:0;grid-template-columns:1fr"><figure><img src="img/avisos-medico.webp" alt="Avisos al médico por WhatsApp" loading="lazy" width="520" height="1162" style="max-height:440px;box-shadow:0 20px 40px -18px rgba(11,31,58,.5)"><figcaption style="color:var(--mut)"><b style="color:var(--navy)">Avisos al médico</b>Resumen diario y alertas que requieren tu atención.</figcaption></figure></div>
-  </div>
  </div>
 </section>
 
@@ -243,7 +207,6 @@ footer .wrap{display:grid;gap:10px}
   <div class="pick"><h3>¿Qué te interesa?</h3>
    <div class="mini" id="o-svc">
     <label><input type="checkbox" value="Página web con dominio propio"> Página web</label>
-    <label title="Aún no disponible"><input type="checkbox" value="Asistente de WhatsApp" disabled> Asistente de WhatsApp (próximamente)</label>
     <label><input type="checkbox" value="Panel médico"> Panel médico</label>
     <label><input type="checkbox" value="Historias médicas digitales"> Historias médicas</label>
     <label><input type="checkbox" value="Usuario para secretaria y avisos al médico"> Secretaria + avisos</label>
@@ -270,11 +233,61 @@ footer .wrap{display:grid;gap:10px}
   <span class="kicker">Documentos</span>
   <h2>Descarga la información completa</h2>
   <p class="sub">Para revisar con calma o compartir con tu equipo.</p>
-  <div class="grid g2">
+  <div class="grid g3">
    <article class="card doc"><span class="pg">13 páginas</span><h3>Catálogo de servicios</h3><p>Todo lo que ofrecemos, con imágenes y conversaciones de ejemplo.</p><a class="btn navy" href="pdf/Catalogo-Servicios-Medicos.pdf" download>Descargar PDF</a></article>
    <article class="card doc"><span class="pg">11 páginas</span><h3>Propuesta: página web médica</h3><p>Diseños por especialidad, secciones y cómo trabajamos tu web.</p><a class="btn navy" href="pdf/Propuesta-Pagina-Web-Medica.pdf" download>Descargar PDF</a></article>
    <article class="card doc"><span class="pg">11 páginas</span><h3>Propuesta: panel médico</h3><p>Agenda, tareas, recordatorios y acceso desde el teléfono.</p><a class="btn navy" href="pdf/Propuesta-Panel-Medico.pdf" download>Descargar PDF</a></article>
+  </div>
+ </div>
+</section>
+
+<section id="proximamente" style="background:#fff">
+ <div class="wrap">
+  <span class="kicker">Próximamente · beta</span>
+  <h2>Lo que viene</h2>
+  <p class="sub">Estos servicios aún no se ofrecen. Los estamos probando y te avisamos cuando abramos cupos.</p>
+  <div class="grid g2">
+   <article class="card"><div class="ico" aria-hidden="true">💬</div><h3>Asistente de WhatsApp <span class="badge soon">PRÓXIMAMENTE · BETA</span></h3><p><b>Aún no se ofrece.</b> Estamos probándolo; así funcionará. Responde a tus pacientes a cualquier hora, agenda, confirma y recuerda citas. Cuando algo necesita a una persona, te avisa.</p><ul><li>Agenda y reprograma citas</li><li>Recordatorios automáticos</li><li>No da diagnósticos: deriva a ti o a tu secretaria</li></ul></article>
+   <article class="card"><div class="ico" aria-hidden="true">🔗</div><h3>Conexión asistente + panel <span class="badge soon">PRÓXIMAMENTE · BETA</span></h3><p><b>Disponible cuando salga el asistente.</b> Las citas que agenda el asistente aparecen en tu panel. Si surge un imprevisto, avisas una vez y los pacientes reciben el mensaje.</p><ul><li>Una sola agenda para todo</li><li>Bandeja de conversaciones para la secretaria</li><li>Avisos al médico en su WhatsApp</li></ul></article>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
    <article class="card doc"><span class="pg">6 páginas</span><h3>Propuesta: asistente + panel</h3><p><b>Próximamente.</b> Cómo se conectarán el asistente de WhatsApp y el panel.</p><a class="btn navy" href="pdf/Propuesta-Agente-Panel.pdf" download>Descargar PDF</a></article>
+  </div>
+ </div>
+</section>
+
+<section id="agente" class="dark">
+ <div class="wrap">
+  <span class="kicker">Asistente de WhatsApp · Próximamente (beta)</span>
+  <h2>Así conversará con tus pacientes</h2>
+  <p class="sub">Aún no está disponible: estamos en fase beta. Estas son conversaciones de ejemplo con datos ficticios de cómo funcionará.</p>
+  <div class="phones">
+   <figure><img src="img/chat-agenda.webp" alt="Paciente agenda una cita por WhatsApp" loading="lazy" width="520" height="1162"><figcaption><b>Agenda una cita</b>Ofrece horarios libres y confirma al instante.</figcaption></figure>
+   <figure><img src="img/chat-recordatorio.webp" alt="Recordatorio de cita por WhatsApp" loading="lazy" width="520" height="1162"><figcaption><b>Recuerda y confirma</b>Menos ausencias, sin que nadie llame.</figcaption></figure>
+   <figure><img src="img/chat-derivar.webp" alt="El asistente deriva una consulta a una persona" loading="lazy" width="520" height="1162"><figcaption><b>Sabe cuándo pasar el caso</b>Deriva a ti o a tu secretaria, sin dar consejos médicos.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section id="panel">
+ <div class="wrap">
+  <span class="kicker">Panel y conexión · la conexión con WhatsApp llega con el asistente</span>
+  <h2>Todo conectado, también para tu secretaria</h2>
+  <div class="two">
+   <div>
+    <p class="sub">Las conversaciones y las citas llegan al panel. Tu secretaria ve quién agendó, confirmó o canceló, toma una conversación cuando hace falta y devuelve el control al asistente.</p>
+    <ul class="checks">
+     <li>Bandeja de conversaciones con filtros por estado</li>
+     <li>Cuando la secretaria escribe, el asistente se pausa en ese chat</li>
+     <li>Imprevistos del día: retraso, correr agenda, cancelar un bloque</li>
+     <li>Tú recibes un resumen y avisos en tu WhatsApp personal</li>
+    </ul>
+   </div>
+   <img class="shot" src="img/chat-conexion.webp" alt="Esquema de conexión entre el asistente de WhatsApp y el panel" loading="lazy" width="1100" height="557">
+  </div>
+  <div class="two">
+   <img class="shot" src="img/bandeja-secretaria.webp" alt="Bandeja de conversaciones de la secretaria en el panel (datos ficticios)" loading="lazy" width="1100" height="656">
+   <div class="phones" style="margin:0;grid-template-columns:1fr"><figure><img src="img/avisos-medico.webp" alt="Avisos al médico por WhatsApp" loading="lazy" width="520" height="1162" style="max-height:440px;box-shadow:0 20px 40px -18px rgba(11,31,58,.5)"><figcaption style="color:var(--mut)"><b style="color:var(--navy)">Avisos al médico</b>Resumen diario y alertas que requieren tu atención.</figcaption></figure></div>
   </div>
  </div>
 </section>
