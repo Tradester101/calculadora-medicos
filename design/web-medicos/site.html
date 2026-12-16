@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Consultorio [NOMBRE DEL MÉDICO]</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<!-- Plantilla ServDigiMed. Control por hash: #doc=<especialidad>&theme=<grafito|pastel|prestige|salvia|editorial|clinico> -->
+<style>
+[data-theme=grafito]{--bg:#F3F1EC;--surface:#FFFFFF;--tint:#EAE7DE;--ink:#1E2126;--mut:#5C626B;--accent:#C9A227;--aink:#1B1405;--deep:#2B2F36;--line:#E2DED3;--r:14px;--head:"Figtree",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif}
+[data-theme=pastel]{--bg:#FBF6F8;--surface:#FFFFFF;--tint:#EFE9FB;--ink:#2A2433;--mut:#6B6275;--accent:#7B5FD0;--aink:#FFFFFF;--deep:#3B2F63;--line:#E7DFF3;--r:24px;--head:"Figtree",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif}
+[data-theme=prestige]{--bg:#0A1426;--surface:#101E36;--tint:#16284A;--ink:#F4F1E8;--mut:#A9B3C4;--accent:#E5C96A;--aink:#0A0A0A;--deep:#060D1A;--line:#1F3050;--r:10px;--head:"Playfair Display",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif}
+[data-theme=salvia]{--bg:#F4F7F2;--surface:#FFFFFF;--tint:#E3EDE3;--ink:#1F2D25;--mut:#54665B;--accent:#4F7F5C;--aink:#FFFFFF;--deep:#2E4B38;--line:#D5E0D4;--r:20px;--head:"Figtree",system-ui,sans-serif;--body:"Noto Sans",system-ui,sans-serif}
+[data-theme=editorial]{--bg:#FFFFFF;--surface:#FFFFFF;--tint:#F3F3F3;--ink:#0A0A0A;--mut:#5A5A5A;--accent:#7A1F3D;--aink:#FFFFFF;--deep:#0A0A0A;--line:#E5E5E5;--r:2px;--head:"Playfair Display",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif}
+[data-theme=clinico]{--bg:#F5FAFA;--surface:#FFFFFF;--tint:#E6F4F3;--ink:#0B2530;--mut:#3C5560;--accent:#0E7C86;--aink:#FFFFFF;--deep:#0B3B4A;--line:#D6E7E6;--r:20px;--head:"Figtree",system-ui,sans-serif;--body:"Noto Sans",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0;letter-spacing:-.01em;text-wrap:balance}
+a{color:inherit} :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:var(--deep);color:#fff}
+.hero{padding:56px 20px 64px}
+.hero p{max-width:34em;opacity:.9}
+h1{font-size:clamp(32px,6vw,54px);margin:14px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid currentColor;padding:5px 12px;border-radius:999px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font:700 15px var(--body);text-decoration:none;background:var(--accent);color:var(--aink);margin:8px 8px 0 0}
+.btn.wa{background:#128C4A;color:#fff}
+section{padding:52px 0}
+h2{font-size:clamp(24px,4vw,36px);margin-bottom:18px}
+.g{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.c{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.c p{color:var(--mut);margin:6px 0 0;font-size:15px}
+.alt{background:var(--tint)}
+.ph{outline:2px dashed var(--accent);outline-offset:2px} /* marcador visible: dato por completar */
+footer{background:var(--deep);color:#C5D0E2;padding:28px 0;font-size:14px}
+</style></head>
+<body>
+<header><div class="w hero">
+ <span class="tag" id="esp">[ESPECIALIDAD]</span>
+ <h1>[NOMBRE DEL MÉDICO]</h1>
+ <p>[Frase de presentación: qué hace y para quién. Sin promesas clínicas.]</p>
+ <a class="btn wa ph" href="#" id="wa">Habla con el asistente por WhatsApp</a>
+ <a class="btn" href="#consultorios">Cómo llegar</a>
+</div></header>
+<main>
+<section><div class="w"><h2>Servicios</h2><div class="g">
+ <div class="c ph"><h3>[Servicio 1]</h3><p>[Descripción breve]</p></div>
+ <div class="c ph"><h3>[Servicio 2]</h3><p>[Descripción breve]</p></div>
+ <div class="c ph"><h3>[Servicio 3]</h3><p>[Descripción breve]</p></div>
+</div></div></section>
+<section class="alt" id="consultorios"><div class="w"><h2>Consultorios</h2><div class="g">
+ <div class="c ph"><h3>[Nombre del consultorio]</h3><p>[Dirección] · [Horario] · [Teléfono]</p>
+  <a class="btn" href="#" data-map>Cómo llegar</a></div>
+</div></div></section>
+</main>
+<footer><div class="w">© [Año] [NOMBRE DEL MÉDICO] · <a href="/privacidad">Política de privacidad</a></div></footer>
+<script>
+// hash: #doc=cardiologia&theme=salvia ; tema inválido o ausente → grafito
+var h=new URLSearchParams(location.hash.slice(1)),T=["grafito", "pastel", "prestige", "salvia", "editorial", "clinico"];
+var t=T.indexOf(h.get("theme"))<0?"grafito":h.get("theme");
+document.documentElement.dataset.theme=t;
+if(h.get("doc"))document.getElementById("esp").textContent=h.get("doc");
+</script>
+</body></html>
