@@ -110,7 +110,10 @@ figcaption b{display:block;color:#fff;font-size:16px;margin-bottom:2px}
 /* docs */
 .doc{display:flex;flex-direction:column;gap:6px}
 .doc .pg{font-size:12px;font-weight:700;color:#9A7B12;letter-spacing:.08em;text-transform:uppercase}
-.doc .btn{margin-top:auto;align-self:flex-start;padding:10px 18px;font-size:14px}
+.doc .btn{padding:10px 18px;font-size:14px}
+.doc .dacts{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:6px}
+.doc .thumb{display:block;margin-bottom:8px}.doc .thumb img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);box-shadow:0 10px 22px -14px rgba(11,31,58,.45);transition:transform .15s}.doc .thumb:hover img{transform:translateY(-2px)}
+@media(min-width:1000px){.docs4{grid-template-columns:repeat(4,1fr)}}
 /* steps */
 .how{counter-reset:h;display:grid;gap:14px;margin-top:30px}
 @media(min-width:720px){.how{grid-template-columns:repeat(3,1fr)}}
@@ -233,10 +236,11 @@ footer .wrap{display:grid;gap:10px}
   <span class="kicker">Documentos</span>
   <h2>Descarga la información completa</h2>
   <p class="sub">Para revisar con calma o compartir con tu equipo.</p>
-  <div class="grid g3">
-   <article class="card doc"><span class="pg">13 páginas</span><h3>Catálogo de servicios</h3><p>Todo lo que ofrecemos, con imágenes y conversaciones de ejemplo.</p><a class="btn navy" href="pdf/Catalogo-Servicios-Medicos.pdf" download>Descargar PDF</a></article>
-   <article class="card doc"><span class="pg">11 páginas</span><h3>Propuesta: página web médica</h3><p>Diseños por especialidad, secciones y cómo trabajamos tu web.</p><a class="btn navy" href="pdf/Propuesta-Pagina-Web-Medica.pdf" download>Descargar PDF</a></article>
-   <article class="card doc"><span class="pg">11 páginas</span><h3>Propuesta: panel médico</h3><p>Agenda, tareas, recordatorios y acceso desde el teléfono.</p><a class="btn navy" href="pdf/Propuesta-Panel-Medico.pdf" download>Descargar PDF</a></article>
+  <div class="grid g2 docs4">
+   <article class="card doc"><a class="thumb" href="pdf/Catalogo-Servicios-Medicos.pdf" target="_blank" rel="noopener" aria-label="Ver Catálogo de servicios"><img src="img/pdf/Catalogo-Servicios-Medicos.webp" alt="Portada del PDF Catálogo de servicios" loading="lazy" width="640" height="453"></a><span class="pg">13 páginas</span><h3>Catálogo de servicios</h3><p>Todo lo que ofrecemos, con imágenes y conversaciones de ejemplo.</p><div class="dacts"><a class="btn navy" href="pdf/Catalogo-Servicios-Medicos.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="btn line" href="pdf/Catalogo-Servicios-Medicos.pdf" download>Descargar</a></div></article>
+   <article class="card doc"><a class="thumb" href="pdf/Propuesta-Pagina-Web-Medica.pdf" target="_blank" rel="noopener" aria-label="Ver Propuesta: página web médica"><img src="img/pdf/Propuesta-Pagina-Web-Medica.webp" alt="Portada del PDF Propuesta: página web médica" loading="lazy" width="640" height="453"></a><span class="pg">11 páginas</span><h3>Propuesta: página web médica</h3><p>Diseños por especialidad, secciones y cómo trabajamos tu web.</p><div class="dacts"><a class="btn navy" href="pdf/Propuesta-Pagina-Web-Medica.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="btn line" href="pdf/Propuesta-Pagina-Web-Medica.pdf" download>Descargar</a></div></article>
+   <article class="card doc"><a class="thumb" href="pdf/Propuesta-Panel-Medico.pdf" target="_blank" rel="noopener" aria-label="Ver Propuesta: panel médico"><img src="img/pdf/Propuesta-Panel-Medico.webp" alt="Portada del PDF Propuesta: panel médico" loading="lazy" width="640" height="453"></a><span class="pg">11 páginas</span><h3>Propuesta: panel médico</h3><p>Agenda, tareas, recordatorios y acceso desde el teléfono.</p><div class="dacts"><a class="btn navy" href="pdf/Propuesta-Panel-Medico.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="btn line" href="pdf/Propuesta-Panel-Medico.pdf" download>Descargar</a></div></article>
+   <article class="card doc"><a class="thumb" href="pdf/Propuesta-Historias-Medicas.pdf" target="_blank" rel="noopener" aria-label="Ver Propuesta: historias médicas"><img src="img/pdf/Propuesta-Historias-Medicas.webp" alt="Portada del PDF Propuesta: historias médicas" loading="lazy" width="640" height="453"></a><span class="pg">7 páginas</span><h3>Propuesta: historias médicas</h3><p>Historias, informes, reposos y récipes en tu web o app, con pantallas de ejemplo.</p><div class="dacts"><a class="btn navy" href="pdf/Propuesta-Historias-Medicas.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="btn line" href="pdf/Propuesta-Historias-Medicas.pdf" download>Descargar</a></div></article>
   </div>
  </div>
 </section>
@@ -251,7 +255,7 @@ footer .wrap{display:grid;gap:10px}
    <article class="card"><div class="ico" aria-hidden="true">🔗</div><h3>Conexión asistente + panel <span class="badge soon">PRÓXIMAMENTE · BETA</span></h3><p><b>Disponible cuando salga el asistente.</b> Las citas que agenda el asistente aparecen en tu panel. Si surge un imprevisto, avisas una vez y los pacientes reciben el mensaje.</p><ul><li>Una sola agenda para todo</li><li>Bandeja de conversaciones para la secretaria</li><li>Avisos al médico en su WhatsApp</li></ul></article>
   </div>
   <div class="grid g2" style="margin-top:18px">
-   <article class="card doc"><span class="pg">6 páginas</span><h3>Propuesta: asistente + panel</h3><p><b>Próximamente.</b> Cómo se conectarán el asistente de WhatsApp y el panel.</p><a class="btn navy" href="pdf/Propuesta-Agente-Panel.pdf" download>Descargar PDF</a></article>
+   <article class="card doc"><a class="thumb" href="pdf/Propuesta-Agente-Panel.pdf" target="_blank" rel="noopener" aria-label="Ver Propuesta: asistente + panel"><img src="img/pdf/Propuesta-Agente-Panel.webp" alt="Portada del PDF Propuesta: asistente + panel" loading="lazy" width="640" height="453"></a><span class="pg">6 páginas</span><h3>Propuesta: asistente + panel</h3><p><b>Próximamente.</b> Cómo se conectarán el asistente de WhatsApp y el panel.</p><div class="dacts"><a class="btn navy" href="pdf/Propuesta-Agente-Panel.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="btn line" href="pdf/Propuesta-Agente-Panel.pdf" download>Descargar</a></div></article>
   </div>
  </div>
 </section>
