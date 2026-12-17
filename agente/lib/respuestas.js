@@ -7,7 +7,7 @@ export const CANAL = "https://t.me/servdigimed";
 
 const url = (texto, ancla) => ({ text: texto, url: `${SITIO}/${ancla}` });
 const btn = (texto, data) => ({ text: texto, callback_data: data });
-export const FORMULARIO = `${SITIO}/solicitud.html?origen=bot`;
+export const FORMULARIO = `${SITIO}/solicitud?origen=bot`;
 const app = (texto) => ({ text: texto, web_app: { url: FORMULARIO } });
 const BOTON_SOLICITUD = app("📝 Enviar mi solicitud");
 
