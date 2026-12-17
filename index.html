@@ -126,23 +126,26 @@ details summary{cursor:pointer;font:700 18px 'Red Hat Display';padding:4px 0;min
   <div class="card"><h2>Servicios a la carta</h2>
     <p class="note" style="margin:-4px 0 12px">Toca cada servicio que quiere el médico. También puedes partir de un paquete y ajustar.</p>
     <div class="svc" id="svc">
-      <label class="sv"><input type="checkbox" id="m_web"><span><b>Página web</b><small>Diseño, hosting y mantenimiento</small><em data-pr="web"></em></span></label>
-      <label class="sv"><input type="checkbox" id="m_dom"><span><b>Dominio propio</b><small>.com a nombre del médico</small><em data-pr="dom"></em></span></label>
-      <label class="sv"><input type="checkbox" id="m_pan"><span><b>Dashboard (panel médico)</b><small>panel.dominio.com · PWA / APK</small><em data-pr="pan"></em></span></label>
-      <label class="sv"><input type="checkbox" id="m_ag"><span><b>Agente de WhatsApp</b><small>Agenda, responde y recuerda citas</small><em data-pr="ag"></em></span></label>
-      <label class="sv hl"><input type="checkbox" id="m_int"><span><b>Agente WA ↔ Dashboard</b><small>Las citas de WhatsApp entran solas al panel</small><em data-pr="int"></em></span></label>
+      <label class="sv"><input type="checkbox" id="m_web"><span><b>Página web con dominio propio</b><small>Diseño, dominio .com a su nombre, hosting y cambios pequeños</small><em data-pr="web"></em></span></label>
+      <label class="sv"><input type="checkbox" id="m_pan"><span><b>Panel médico</b><small>Agenda y tareas · desde el nivel 2, secretaria y avisos</small><em data-pr="pan"></em></span></label>
+      <label class="sv"><input type="checkbox" id="m_hc"><span><b>Historias médicas digitales</b><small>Historia, informes, reposos y récipes con su membrete</small><em data-pr="hc"></em></span></label>
+      <label class="sv"><input type="checkbox" id="m_red"><span><b>Redes sociales (extra)</b><small>Posts, imágenes y videos con IA</small><em data-pr="red"></em></span></label>
+    </div>
+    <details id="soon" style="margin-top:12px"><summary style="font-size:15px">Próximamente (no se ofrece aún)</summary>
+    <div class="svc" style="margin-top:8px">
+      <label class="sv"><input type="checkbox" id="m_ag"><span><b>Asistente de WhatsApp</b><small>Agenda, responde y recuerda citas</small><em data-pr="ag"></em></span></label>
+      <label class="sv hl"><input type="checkbox" id="m_int"><span><b>Asistente ↔ panel</b><small>Las citas de WhatsApp entran solas al panel</small><em data-pr="int"></em></span></label>
       <label class="sv"><input type="checkbox" id="m_num"><span><b>Número nuevo de pago</b><small>Si no tiene un número libre</small><em data-pr="num"></em></span></label>
-      <label class="sv"><input type="checkbox" id="m_red"><span><b>Redes sociales</b><small>Posts, imágenes y videos con IA</small><em data-pr="red"></em></span></label>
     </div>
     <div class="row" style="margin-top:14px">
-      <label class="f">Nivel del Dashboard<select id="pan_n"><option value="1">Nivel 1 · Agenda personal</option><option value="2" selected>Nivel 2 · Consultorio</option><option value="3">Nivel 3 · Clínica / equipo</option></select></label>
+      <label class="f">Nivel del panel<select id="pan_n"><option value="1">Nivel 1 · Personal (agenda y tareas)</option><option value="2" selected>Nivel 2 · Consultorio (secretaria y avisos)</option><option value="3">Nivel 3 · Clínica / equipo</option></select></label>
       <label class="f">Plan de redes<select id="red_n"><option value="b">Básico · 12 posts/mes</option><option value="p">Pro · 20 posts + reels</option></select></label>
     </div>
     <p class="note" id="intNote" style="margin:10px 0 0"></p>
     <h3 style="font-size:16px;margin:16px 0 8px">Paquetes rápidos</h3><div class="chips" id="presets"></div>
   </div>
 
-  <div class="card"><h2>Uso del agente (mensajes de Meta)</h2>
+  <div class="card" id="agCard"><h2>Uso del asistente (mensajes de Meta)</h2>
     <div class="row">
       <label class="f">Citas al mes<input type="number" id="citas" min="0" value="60"></label>
       <label class="f">Recordatorios por cita<input type="number" id="rpc" min="0" value="2"></label>
@@ -175,7 +178,11 @@ details summary{cursor:pointer;font:700 18px 'Red Hat Display';padding:4px 0;min
       <label class="f">Descuento %<input type="number" id="dIp" min="0" max="100" value="20"></label>
       <label class="f">Motivo (sale en el presupuesto)<input type="text" id="dIm" value="Cliente fundador"></label>
     </div>
-    <div class="chips" id="dIc" style="margin-top:10px"><button class="chip" data-v="10">10%</button><button class="chip" data-v="15">15%</button><button class="chip" data-v="20">20%</button><button class="chip" data-v="30">30%</button><button class="chip" data-v="50">50%</button></div></div>
+    <div class="chips" id="dIc" style="margin-top:10px"><button class="chip" data-v="10">10%</button><button class="chip" data-v="15">15%</button><button class="chip" data-v="20">20%</button><button class="chip" data-v="30">30%</button><button class="chip" data-v="50">50%</button></div>
+    <label style="display:flex;gap:10px;align-items:center;margin-top:12px"><input type="checkbox" id="fm"> Primer mes gratis</label>
+    <label style="display:flex;gap:10px;align-items:center;margin-top:8px"><input type="checkbox" id="fz"> Precio mensual congelado por 12 meses</label>
+    <div class="chips" style="margin-top:12px"><button class="chip" id="fund">Cliente fundador: 30% + primer mes gratis + precio congelado</button></div>
+    <p class="note" style="margin:8px 0 0">Oferta de fundadores propuesta: 5 cupos hasta el 31 de enero de 2027.</p></div>
 </section>
 
 <aside class="res">
@@ -199,8 +206,8 @@ details summary{cursor:pointer;font:700 18px 'Red Hat Display';padding:4px 0;min
 
 <div class="card"><h2>Presupuesto para el médico</h2>
   <div class="row" style="margin-bottom:12px">
-    <label class="f">Mi marca<input type="text" id="brand" value="Servicio Digital Médico"></label>
-    <label class="f">Mi contacto (WhatsApp / correo)<input type="text" id="contact" value="+58 000 000 0000 · correo@ejemplo.com"></label>
+    <label class="f">Mi marca<input type="text" id="brand" value="ServDigiMed"></label>
+    <label class="f">Mi contacto (WhatsApp / correo)<input type="text" id="contact" value="servdigimed@morpheus-md.com · t.me/servdigimed"></label>
     <label class="f">N.º de presupuesto<input type="text" id="qn" value=""></label>
     <label class="f">Válido por (días)<input type="number" id="val" min="1" value="15"></label>
   </div>
@@ -223,7 +230,7 @@ details summary{cursor:pointer;font:700 18px 'Red Hat Display';padding:4px 0;min
   <div class="scroll"><table class="set" id="setP"></table></div>
   <div class="scroll" style="margin-top:14px"><table class="set" id="setR"></table></div>
   <p class="note">Por cliente de redes se usa lo que sea mayor: el mínimo o las suscripciones divididas entre los clientes que las comparten.</p>
-  <label class="f" style="max-width:220px;margin-top:12px">Valor de mi hora (USD)<input type="number" id="rate" min="0" step="1" value="10"></label>
+  <label class="f" style="max-width:220px;margin-top:12px">Valor de mi hora (USD)<input type="number" id="rate" min="0" step="1" value="12"></label>
   <h3 style="font-size:17px;margin:18px 0 8px">Costos fijos del servicio (se reparten entre tus clientes)</h3>
   <div class="scroll"><table class="set" id="setF"></table></div>
   <label class="f" style="max-width:220px;margin-top:12px">Clientes activos<input type="number" id="nCli" min="1" value="5"></label>
@@ -240,30 +247,32 @@ details summary{cursor:pointer;font:700 18px 'Red Hat Display';padding:4px 0;min
 {
 const DEF={
  p:{ // precio al médico: [nombre, instalación, mensual, costo instalación, costo mensual]
-  web:['Página web',250,20,0,0],
-  dom:['Dominio propio',25,2,13,1.1],
-  ag:['Agente de WhatsApp',140,59,0,8],
-  num:['Número nuevo',20,8,5,5],
-  p1:['Dashboard nivel 1 · Agenda personal',30,12,0,0],
-  p2:['Dashboard nivel 2 · Consultorio',60,30,0,2],
-  p3:['Dashboard nivel 3 · Clínica / equipo',150,75,0,6],
-  int:['Conexión agente WA ↔ Dashboard',50,15,0,1],
-  rb:['Redes básico (12 posts/mes)',50,160,0,0],
-  rp:['Redes pro (20 posts + reels)',80,280,0,10]},
+  web:['Página web con dominio propio',250,15,13,1.1],
+  p1:['Panel médico nivel 1 · Personal',30,12,0,0],
+  p2:['Panel médico nivel 2 · Consultorio + secretaria',60,25,0,2],
+  p3:['Panel médico nivel 3 · Clínica / equipo',150,75,0,6],
+  hc:['Historias médicas digitales',90,25,0,1],
+  rb:['Redes básico (12 posts/mes)',50,180,0,0],
+  rp:['Redes pro (20 posts + reels)',80,300,0,10],
+  ag:['Asistente de WhatsApp (próximamente)',140,59,0,8],
+  num:['Número nuevo (próximamente)',20,8,5,5],
+  int:['Conexión asistente ↔ panel (próximamente)',50,15,0,1]},
+ pk:[['Consultorio digital',['web','pan','hc'],50,10],['Consultorio + redes',['web','pan','hc','red'],60,25]],
  redes:{subs:55,piso:45,cli:1},
- hrs:{web:8,dom:0.5,ag:6,num:1,p1:2,p2:4,p3:10,int:3,rb:2,rp:3},rate:10,instMode:'fijo',instPct:30,
+ hrs:{web:8.5,p1:2,p2:4,p3:10,hc:6,rb:2,rp:3,ag:6,num:1,int:3},rate:12,instMode:'fijo',instPct:30,
  msg:{util:0.013,mkt:0.085},
  fijos:[['Vercel Pro (hosting comercial)',20],['Servidor del agente (VPS)',6],['Base de datos (Supabase)',0],['Herramientas de redes (programador)',0]],
- per:[['Mensual',1,0],['Trimestral',3,5],['Semestral',6,10],['Anual',12,15]],
+ per:[['Mensual',1,0],['Trimestral',3,3],['Semestral',6,6],['Anual',12,10]],
  met:[['Zelle',0,0],['Binance (USDT)',0,0],['Transferencia en Bs (tasa BCV)',0,0],['Efectivo USD',0,0],['PayPal',5.4,0.3],['Zinli',0,0]],
  nCli:5};
-const PRE=[['Web + agente WA',{web:1,dom:1,ag:1}],['Web + Dashboard',{web:1,dom:1,pan:1}],['Web + Dashboard + agente WA',{web:1,dom:1,ag:1,pan:1,int:1}],['Web + Dashboard + agente WA + redes',{web:1,dom:1,ag:1,pan:1,int:1,red:1}],['Dashboard + agente WA',{ag:1,pan:1,int:1}],['Dashboard solo',{pan:1}],['Agente WA solo',{ag:1}],['Web sola',{web:1,dom:1}],['Web + redes',{web:1,dom:1,red:1}]];
-const KEYS=['web','dom','ag','num','pan','int','red'];
+const PRE=[['Presencia (web)',{web:1}],['Consultorio digital',{web:1,pan:1,hc:1,lvl:'2'}],['Consultorio + redes',{web:1,pan:1,hc:1,red:1,lvl:'2'}],['Web + panel',{web:1,pan:1}],['Historias médicas solas',{hc:1}],['Panel solo',{pan:1}],['Web + redes',{web:1,red:1}]];
+const KEYS=['web','pan','hc','red','ag','int','num'];
 let S;
 const clone=o=>JSON.parse(JSON.stringify(o));
-try{S=JSON.parse(localStorage.getItem('calc-medicos-v5'))}catch(e){}
-if(!S||!S.p||!S.redes||!S.p.int||!S.hrs)S=clone(DEF);
-const save=()=>{try{localStorage.setItem('calc-medicos-v5',JSON.stringify(S))}catch(e){}};
+try{S=JSON.parse(localStorage.getItem('calc-medicos-v6'))}catch(e){}
+if(!S||!S.p||!S.redes||!S.p.int||!S.p.hc||!S.hrs||!S.pk){S=clone(DEF);
+  try{const o=JSON.parse(localStorage.getItem('calc-medicos-v5'));if(o){['met','fijos','nCli','msg','redes'].forEach(k=>{if(o[k]!=null)S[k]=o[k]})}}catch(e){}}
+const save=()=>{try{localStorage.setItem('calc-medicos-v6',JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 const num=id=>Math.max(0,parseFloat($(id).value)||0);
 const usd=(v,d)=>(v<0?'−':'')+'$'+Math.abs(v).toLocaleString('es-VE',{minimumFractionDigits:d??0,maximumFractionDigits:d??0});
@@ -279,12 +288,14 @@ function fillSelects(){
 }
 function sel(){const o={};KEYS.forEach(k=>o[k]=$('m_'+k).checked);return o}
 function items(s){
-  const k=[];if(s.web)k.push('web');if(s.dom)k.push('dom');if(s.ag)k.push('ag');if(s.ag&&s.num)k.push('num');
-  if(s.pan)k.push('p'+$('pan_n').value);if(s.int&&s.ag&&s.pan)k.push('int');if(s.red)k.push($('red_n').value==='p'?'rp':'rb');return k}
+  const k=[],lv=s.lvl||$('pan_n').value;if(s.web)k.push('web');if(s.pan)k.push('p'+lv);if(s.hc)k.push('hc');if(s.red)k.push($('red_n').value==='p'?'rp':'rb');
+  if(s.ag)k.push('ag');if(s.ag&&s.num)k.push('num');if(s.int&&s.ag&&s.pan&&lv!=='1')k.push('int');return k}
+function pack(s){let b=null;(S.pk||[]).forEach(p=>{if(p[1].every(k=>s[k])&&(!b||p[1].length>b[1].length))b=p});return b}
 function calc(s,pi){
   const per=S.per[pi??+$('per').value]||S.per[0],met=S.met[+$('met').value]||S.met[0];
   const d=Math.min(100,per[2]+num('dx'))/100,m=per[1];
   const lines=items(s).map(k=>{const p=S.p[k],c=instCost(k);return{k,n:p[0],si:instPrice(k),pm:p[2],ci:c,cm:p[4],min:minInst(k)}});
+  const pq=pack(s);if(pq&&(+pq[2]||+pq[3]))lines.push({k:'pk',n:`Descuento paquete ${pq[0]}`,si:-(+pq[2]||0),pm:-(+pq[3]||0),ci:0,cm:0,min:0});
   let msgs=0,msgN=0;
   if(s.ag){msgN=num('citas')*num('rpc')+num('avm');msgs=msgN*S.msg.util+num('mkt')*S.msg.mkt;
     lines.push({k:'msg',n:`Mensajes Meta (${msgN} utilidad + ${num('mkt')} marketing)`,si:0,pm:0,ci:0,cm:msgs})}
@@ -296,18 +307,19 @@ function calc(s,pi){
   const setP=inst===0?0:setB*(1-dI),setC=lines.reduce((a,l)=>a+l.ci,0);
   const mesP=lines.reduce((a,l)=>a+l.pm,0),mesNet=mesP*(1-d);
   const mesC=lines.reduce((a,l)=>a+l.cm,0)+share;
-  const sub=(inst===2?setP/2:setP)+mesNet*m;
+  const fm=$('fm').checked,free=fm?mesNet:0;
+  const sub=(inst===2?setP/2:setP)+mesNet*m-free;
   const com=sub*met[1]/100+(sub>0?met[2]:0);
   const tras=$('tras').checked;
   const comMes=m?com/m:0;
   const gan=mesNet-mesC-(tras?0:comMes);
-  return{lines,per,met,d,m,setP,setC,mesP,mesNet,mesC,share,sumF,sub,com,tras,total:tras?sub+com:sub,gan,setB,dI,
-    mar:mesNet>0?gan/mesNet:0,ano:gan*12+(setP-setC),inst};
+  return{lines,per,met,d,m,setP,setC,mesP,mesNet,mesC,share,sumF,sub,com,tras,total:tras?sub+com:sub,gan,setB,dI,fm,free,fz:$('fz').checked,
+    mar:mesNet>0?gan/mesNet:0,ano:gan*12-free+(setP-setC),inst};
 }
 function render(){
   const s=sel(),r=calc(s);
   $('rMes').innerHTML=usd(r.mesNet,r.mesNet%1?2:0)+' <small>/mes</small>';
-  $('rGlob').textContent=r.lines.length?`Costo global (pago ${r.per[0].toLowerCase()}): ${usd2(r.total)}`+(r.setP?` (incluye instalación ${r.inst===2?'1.ª cuota ':''}${usd(r.inst===2?r.setP/2:r.setP)}${r.dI?`, con ${Math.round(r.dI*100)}% de descuento`:''})`:''):'Elige al menos un módulo';
+  $('rGlob').textContent=r.lines.length?`Costo global (pago ${r.per[0].toLowerCase()}): ${usd2(r.total)}`+(r.setP?` (incluye instalación ${r.inst===2?'1.ª cuota ':''}${usd(r.inst===2?r.setP/2:r.setP)}${r.dI?`, con ${Math.round(r.dI*100)}% de descuento`:''})`:'')+(r.fm?' · primer mes gratis':''):'Elige al menos un módulo';
   $('rInv').textContent=usd2(r.mesC);$('rGan').textContent=usd2(r.gan);
   $('rMar').textContent=Math.round(r.mar*100)+'%';
   $('rGan').classList.toggle('neg',r.gan<0);
@@ -321,45 +333,50 @@ function render(){
   // comparativa
   const cur=sel();
   $('cmp').innerHTML='<tr><th>Paquete</th><th class="n">Instalación</th><th class="n">Mensual</th><th class="n">Mi costo/mes</th><th class="n">Ganancia/mes</th><th class="n">Margen</th><th class="n">1.er año</th></tr>'+
-   PRE.map(([n,o])=>{const x=calc({web:!!o.web,dom:!!o.dom,ag:!!o.ag,num:cur.num&&!!o.ag,pan:!!o.pan,int:!!o.int,red:!!o.red});
+   PRE.map(([n,o])=>{const x=calc({web:!!o.web,pan:!!o.pan,hc:!!o.hc,red:!!o.red,ag:!!o.ag,num:cur.num&&!!o.ag,int:!!o.int,lvl:o.lvl});
     return`<tr><td>${esc(n)}</td><td class="n">${usd(x.setP)}</td><td class="n">${usd2(x.mesNet)}</td><td class="n">${usd2(x.mesC)}</td><td class="n ${x.gan<0?'neg':'pos'}">${usd2(x.gan)}</td><td class="n">${Math.round(x.mar*100)}%<div class="bar"><i style="width:${Math.max(0,Math.min(100,x.mar*100))}%"></i></div></td><td class="n">${usd(x.ano)}</td></tr>`}).join('');
   $('quote').textContent=quote(r,false);
-  {const ls=r.lines.filter(l=>l.k!=='msg'&&l.k!=='ia'),m=S.instMode==='calc';
+  {const ls=r.lines.filter(l=>l.k!=='msg'&&l.k!=='ia'&&l.k!=='pk'),pkl=r.lines.find(l=>l.k==='pk'),m=S.instMode==='calc';
    $('imC').setAttribute('aria-pressed',String(m));$('imF').setAttribute('aria-pressed',String(!m));$('ipBox').hidden=!m;
    document.querySelectorAll('#ipc .chip').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===+S.instPct)));
    const low=ls.filter(l=>l.si<l.min);
    $('itab').innerHTML='<tr><th>Servicio</th><th class="n">Mi costo</th><th class="n">Mínimo (30%)</th><th class="n">Precio que cobro</th><th class="n">Ganancia</th></tr>'+
     ls.map(l=>`<tr><td>${esc(l.n)}<br><small class="note">${S.hrs[l.k]??0} h × ${usd(S.rate)}${S.p[l.k][3]?' + '+usd(S.p[l.k][3])+' directo':''}</small></td><td class="n">${usd(l.ci)}</td><td class="n">${usd(l.min)}</td><td class="n ${l.si<l.min?'neg':''}">${usd(l.si)}</td><td class="n">${usd(l.si-l.ci)}${l.ci?` · ${Math.round((l.si-l.ci)/l.ci*100)}%`:''}</td></tr>`).join('')+
+    (pkl?`<tr><td>${esc(pkl.n)}</td><td class="n">—</td><td class="n">—</td><td class="n">${usd(pkl.si)}</td><td class="n">${usd(pkl.si)}</td></tr>`:'')+
     (ls.length?`<tr class="tot"><td>Total instalación</td><td class="n">${usd(r.setC)}</td><td class="n">${usd(ls.reduce((a,l)=>a+l.min,0))}</td><td class="n">${usd(r.setB)}</td><td class="n">${usd(r.setB-r.setC)}</td></tr>`:'');
    $('inote').textContent=low.length?`Ojo: ${low.map(l=>l.n).join(', ')} está por debajo del mínimo con 30% de ganancia.`:(r.dI?`Con el descuento de ${Math.round(r.dI*100)}%, cobras ${usd(r.setP)} de instalación: ${r.setP<r.setC?'por debajo de tu costo':'ganancia de '+usd(r.setP-r.setC)}.`:'El costo incluye tus horas de trabajo y los gastos directos, como el primer año del dominio.');}
   if($('qdoc')){$('qdoc').innerHTML=docHTML(r);$('pdoc').innerHTML=priceHTML();$('pdoc').classList.add('pl');fitDoc()}
   document.querySelectorAll('#dIc .chip').forEach(b=>b.setAttribute('aria-pressed',String($('dI').checked&&b.dataset.v===String(num('dIp')))));
-  $('intNote').textContent=s.int?'La conexión agente ↔ Dashboard necesita el agente y el Dashboard nivel 2 o 3.':'';
+  $('intNote').textContent=(s.int?'La conexión asistente ↔ panel necesita el asistente y el panel nivel 2 o 3. ':'')+(s.ag||s.int||s.num?'El asistente de WhatsApp todavía no se ofrece: úsalo solo para cálculos internos.':'');
+  $('agCard').hidden=!s.ag;if((s.ag||s.int||s.num)&&!$('soon').open)$('soon').open=true;
   const P=k=>S.p[k],f=k=>`${usd(P(k)[1])} + ${usd(P(k)[2])}/mes`;
   const pk='p'+$('pan_n').value,rk=$('red_n').value==='p'?'rp':'rb';
-  const tx={web:f('web'),dom:`${usd(P('dom')[2])}/mes`,pan:f(pk),ag:f('ag'),int:f('int'),num:f('num'),red:f(rk)};
+  const tx={web:f('web'),pan:f(pk),hc:f('hc'),ag:f('ag'),int:f('int'),num:f('num'),red:f(rk)};
   document.querySelectorAll('[data-pr]').forEach(e=>e.textContent=tx[e.dataset.pr]);
-  document.querySelectorAll('#presets .chip').forEach((b,i)=>{const o=PRE[i][1];b.setAttribute('aria-pressed',['web','dom','ag','pan','int','red'].every(k=>!!o[k]===s[k]))});
+  document.querySelectorAll('#presets .chip').forEach((b,i)=>{const o=PRE[i][1];b.setAttribute('aria-pressed',String(['web','pan','hc','red','ag','int'].every(k=>!!o[k]===s[k])&&(!o.lvl||o.lvl===$('pan_n').value)))});
+  $('fund').setAttribute('aria-pressed',String($('dI').checked&&num('dIp')===30&&$('fm').checked&&$('fz').checked));
 }
 function quote(r,short){
   const cli=$('cli').value.trim()||'Médico',esp=$('esp').value.trim(),hoy=new Date().toLocaleDateString('es-VE');
   const L=r.lines.filter(l=>l.k!=='msg'&&l.k!=='ia');
   if(!L.length)return'Elige al menos un módulo.';
+  const hasAg=r.lines.some(l=>l.k==='ag');
   const inst=r.inst===0?'Bonificada':(r.inst===2?`${usd(r.setP)} en 2 cuotas de ${usd2(r.setP/2)}`:usd(r.setP));
   const dTxt=r.dI&&r.inst!==0?` (precio normal ${usd(r.setB)}, ${Math.round(r.dI*100)}% de descuento${$('dIm').value.trim()?' · '+$('dIm').value.trim():''})`:'';
-  if(short)return`Hola ${cli}, este es tu presupuesto:\n• ${L.map(l=>l.n).join('\n• ')}\nInstalación: ${inst}\nMensualidad: ${usd2(r.mesNet)}\nPago ${r.per[0].toLowerCase()} por ${r.met[0]}: ${usd2(r.total)}`;
+  if(short)return`Hola ${cli}, este es tu presupuesto:\n• ${L.map(l=>l.n).join('\n• ')}\nInstalación: ${inst}\nMensualidad: ${usd2(r.mesNet)}${r.fm?' (primer mes gratis)':''}\nPago ${r.per[0].toLowerCase()} por ${r.met[0]}: ${usd2(r.total)}`;
   let t=`PRESUPUESTO · Servicio digital para tu consultorio\nPara: ${cli}${esp?' · '+esp:''}\nFecha: ${hoy} · Válido por 15 días\n\nINCLUYE\n`;
   t+=L.map(l=>`• ${l.n}${l.pm?` · ${usd2(l.pm*(1-r.d))}/mes`:''}`).join('\n');
   if(r.lines.some(l=>l.k==='msg'))t+=`\n• Recordatorios por WhatsApp (mensajes de Meta incluidos hasta ${num('citas')} citas/mes)`;
-  t+=`\n\nINSTALACIÓN (pago único): ${inst}${dTxt}\nMENSUALIDAD: ${usd2(r.mesNet)}${r.d?` (incluye ${Math.round(r.d*100)}% de descuento)`:''}\n\nFORMA DE PAGO\nPeriodo: ${r.per[0]} (${r.m} ${r.m>1?'meses':'mes'})\nMétodo: ${r.met[0]}\n`;
+  t+=`\n\nINSTALACIÓN (pago único): ${inst}${dTxt}\nMENSUALIDAD: ${usd2(r.mesNet)}${r.d?` (incluye ${Math.round(r.d*100)}% de descuento)`:''}${r.fm?' · primer mes gratis':''}${r.fz?' · precio congelado 12 meses':''}\n\nFORMA DE PAGO\nPeriodo: ${r.per[0]} (${r.m} ${r.m>1?'meses':'mes'})\nMétodo: ${r.met[0]}\n`;
   if(r.tras&&r.com)t+=`Comisión del método: ${usd2(r.com)}\n`;
-  t+=`TOTAL A PAGAR AHORA: ${usd2(r.total)}\n\nEl dominio queda a tu nombre. Tu cuenta de Meta, tu app y tu número de WhatsApp son tuyos.`;
+  t+=`TOTAL A PAGAR AHORA: ${usd2(r.total)}\n\nEl dominio queda a tu nombre y los datos de tus pacientes son tuyos.${hasAg?' Tu cuenta de Meta y tu número de WhatsApp también.':''}`;
   return t;
 }
 function setTables(){
   $('setP').innerHTML='<tr><th>Módulo</th><th class="n">Instalación fija (cobro)</th><th class="n">Mensual (cobro)</th><th class="n">Gasto directo instalación</th><th class="n">Mis horas instalación</th><th class="n">Mi costo/mes</th></tr>'+
    Object.entries(S.p).map(([k,p])=>`<tr><td>${esc(p[0])}</td>${[1,2,3].map(i=>`<td class="n"><input type="number" step="0.01" min="0" data-p="${k}" data-i="${i}" value="${p[i]}" aria-label="${esc(p[0])}"></td>`).join('')}<td class="n"><input type="number" step="0.5" min="0" data-h="${k}" value="${S.hrs[k]??0}" aria-label="Horas ${esc(p[0])}"></td><td class="n"><input type="number" step="0.01" min="0" data-p="${k}" data-i="4" value="${p[4]}" aria-label="${esc(p[0])}"></td></tr>`).join('')+
    `<tr><td>Mensaje de utilidad (Meta)</td><td></td><td></td><td></td><td class="n"><input type="number" step="0.001" min="0" data-m="util" value="${S.msg.util}" aria-label="Costo por mensaje de utilidad"></td></tr><tr><td>Mensaje de marketing (Meta)</td><td></td><td></td><td></td><td class="n"><input type="number" step="0.001" min="0" data-m="mkt" value="${S.msg.mkt}" aria-label="Costo por mensaje de marketing"></td></tr>`;
+  $('setP').innerHTML+=S.pk.map((q,i)=>`<tr><td>Descuento paquete ${esc(q[0])} (${q[1].join(' + ')})</td>${[2,3].map(j=>`<td class="n"><input type="number" step="1" min="0" data-pk="${i}" data-i="${j}" value="${q[j]}" aria-label="Descuento ${esc(q[0])}"></td>`).join('')}<td></td><td></td><td></td></tr>`).join('');
   $('setF').innerHTML='<tr><th>Costo fijo</th><th class="n">USD/mes</th></tr>'+S.fijos.map((f,i)=>`<tr><td>${esc(f[0])}</td><td class="n"><input type="number" step="0.01" min="0" data-f="${i}" value="${f[1]}" aria-label="${esc(f[0])}"></td></tr>`).join('');
   $('setM').innerHTML='<tr><th>Método</th><th class="n">Comisión %</th><th class="n">Fijo $</th></tr>'+S.met.map((m,i)=>`<tr><td>${esc(m[0])}</td><td class="n"><input type="number" step="0.1" min="0" data-mt="${i}" data-i="1" value="${m[1]}" aria-label="Comisión ${esc(m[0])}"></td><td class="n"><input type="number" step="0.01" min="0" data-mt="${i}" data-i="2" value="${m[2]}" aria-label="Fijo ${esc(m[0])}"></td></tr>`).join('')+
    '<tr><th>Periodo</th><th class="n">Descuento %</th><th></th></tr>'+S.per.map((p,i)=>`<tr><td>${esc(p[0])}</td><td class="n"><input type="number" step="1" min="0" max="100" data-pe="${i}" value="${p[2]}" aria-label="Descuento ${esc(p[0])}"></td><td></td></tr>`).join('');
@@ -368,7 +385,8 @@ function setTables(){
 }
 $('presets').innerHTML=PRE.map((p,i)=>`<button class="chip" data-i="${i}" aria-pressed="false">${esc(p[0])}</button>`).join('');
 $('presets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const o=PRE[+b.dataset.i][1];
-  KEYS.filter(k=>k!=='num').forEach(k=>$('m_'+k).checked=!!o[k]);if(!o.ag)$('m_num').checked=false;if(o.int&&$('pan_n').value==='1')$('pan_n').value='2';render()});
+  KEYS.filter(k=>k!=='num').forEach(k=>$('m_'+k).checked=!!o[k]);if(!o.ag)$('m_num').checked=false;if(o.lvl)$('pan_n').value=o.lvl;if(o.int&&$('pan_n').value==='1')$('pan_n').value='2';render()});
+$('fund').addEventListener('click',()=>{$('dI').checked=true;$('dIp').value=30;$('dIm').value='Cliente fundador';$('fm').checked=true;$('fz').checked=true;render()});
 $('m_int').addEventListener('change',()=>{if($('m_int').checked){$('m_ag').checked=true;$('m_pan').checked=true;if($('pan_n').value==='1')$('pan_n').value='2'}});
 $('m_ag').addEventListener('change',()=>{if(!$('m_ag').checked){$('m_int').checked=false;$('m_num').checked=false}});
 $('m_pan').addEventListener('change',()=>{if(!$('m_pan').checked)$('m_int').checked=false});
@@ -381,6 +399,7 @@ $('ipct').addEventListener('change',()=>{if(num('ipct')<30){$('ipct').value=30;S
 $('dIc').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$('dIp').value=b.dataset.v;$('dI').checked=true;render()});
 document.querySelector('main').addEventListener('input',e=>{const t=e.target,v=parseFloat(t.value)||0;
   if(t.dataset.p){S.p[t.dataset.p][+t.dataset.i]=v;save()}
+  else if(t.dataset.pk){S.pk[+t.dataset.pk][+t.dataset.i]=v;save()}
   else if(t.dataset.m){S.msg[t.dataset.m]=v;save()}
   else if(t.dataset.h){S.hrs[t.dataset.h]=v;save()}
   else if(t.id==='rate'){S.rate=v;save()}
@@ -398,16 +417,17 @@ $('cp').addEventListener('click',()=>copy($('quote').textContent));
 $('cp2').addEventListener('click',()=>copy(quote(calc(sel()),true)));
 $('rst').addEventListener('click',()=>{S=clone(DEF);save();fillSelects();setTables();render();toast('Valores de ejemplo restaurados')});
 
-const DESC={web:'Sitio profesional con sus consultorios, mapa, botón de WhatsApp y política de privacidad. Hosting y mantenimiento incluidos.',
- dom:'Dominio .com a nombre del médico, con renovación anual.',
+const DESC={web:'Sitio profesional con sus consultorios, mapa, botón de WhatsApp y política de privacidad. Incluye dominio .com a su nombre, hosting y cambios pequeños.',
+ p1:'Agenda y tareas en panel.sudominio.com, instalable como app.',
+ p2:'Panel del consultorio: agenda, tareas y prioridades, con usuario para la secretaria y avisos al médico.',
+ p3:'Panel para clínica o equipo: varios médicos, sedes y roles.',
+ hc:'Historia de cada paciente, informes médicos, reposos y récipes con su membrete, en su web o app.',
  ag:'Asistente con IA en WhatsApp: responde, agenda y envía recordatorios a los pacientes.',
  num:'Número nuevo dedicado al asistente de WhatsApp.',
- p1:'Agenda personal en panel.sudominio.com, instalable como app (PWA / APK).',
- p2:'Panel del consultorio: agenda, pacientes y recordatorios, sincronizado entre celular y computadora.',
- p3:'Panel para clínica o equipo: varios médicos, sedes y roles.',
  int:'Las citas que agenda el asistente de WhatsApp entran solas al panel, con su estado de confirmación.',
  rb:'Gestión de redes: 12 publicaciones al mes con imágenes diseñadas con IA.',
- rp:'Gestión de redes: 20 publicaciones al mes más reels con video generado con IA.'};
+ rp:'Gestión de redes: 20 publicaciones al mes más reels con video generado con IA.',
+ pk:'Precio especial por contratar el paquete.'};
 function docHTML(r0){
   const dual=$('dual').checked,iM=S.per.findIndex(p=>p[1]===1),iA=S.per.findIndex(p=>p[1]===12);
   const D=dual&&iM>=0&&iA>=0,rM=D?calc(sel(),iM):r0,rA=D?calc(sel(),iA):null,r=rM;
@@ -417,45 +437,48 @@ function docHTML(r0){
   const fd=d=>d.toLocaleDateString('es-VE',{day:'2-digit',month:'long',year:'numeric'});
   const qn=$('qn').value.trim();
   const rows=L.map(l=>`<tr><td><b>${esc(l.n)}</b><small>${esc(DESC[l.k]||'')}</small></td><td class="n">${r.inst===0?'Bonificada':(l.si?usd(l.si):'—')}</td><td class="n">${l.pm?usd2(l.pm*(1-r.d)):'—'}</td></tr>`).join('');
+  const hasAg=r.lines.some(l=>l.k==='ag');
   const msgs=r.lines.some(l=>l.k==='msg')?`<tr><td><b>Recordatorios por WhatsApp</b><small>Mensajes de Meta incluidos hasta ${num('citas')} citas al mes.</small></td><td class="n">—</td><td class="n">Incluido</td></tr>`:'';
   const instRow=r.inst===0?`<tr><td>Instalación</td><td class="n"><span class="disc">Bonificada</span></td></tr>`:
     (r.dI?`<tr><td>Instalación (precio normal)</td><td class="n" style="text-decoration:line-through;color:#8a93a3">${usd(r.setB)}</td></tr><tr><td>Descuento ${Math.round(r.dI*100)}%${$('dIm').value.trim()?` · ${esc($('dIm').value.trim())}`:''}</td><td class="n">−${usd(r.setB-r.setP)}</td></tr>`:'')+
     `<tr><td><b>Instalación${r.inst===2?' (2 cuotas)':''}</b></td><td class="n"><b>${usd(r.setP)}</b></td></tr>`;
   const ahora=r.inst===2?r.setP/2:r.setP;
-  return `<div class="qh"><div class="br">${esc($('brand').value.trim()||'Mi marca')}<small>Web · Agente de WhatsApp · Dashboard · Redes</small></div>
+  return `<div class="qh"><div class="br">${esc($('brand').value.trim()||'Mi marca')}<small>Web · Panel médico · Historias médicas · Redes</small></div>
    <div class="tt"><b>PRESUPUESTO</b><span>${qn?'N.º '+esc(qn)+' · ':''}${fd(hoy)}</span></div></div><div class="gl"></div>
    <div class="qb"><div class="to"><div><div class="k">Preparado para</div><b>${esc(cli)}</b>${esc(esp)}</div><div style="text-align:right"><div class="k">Válido hasta</div><b>${fd(vence)}</b>${val} días</div></div>
    <table><tr><th style="text-align:left">Servicio</th><th class="n" style="text-align:right">Instalación</th><th class="n" style="text-align:right">Mensual</th></tr>${rows}${msgs}</table>
    <div class="sum"><div><div class="to" style="margin:0 0 8px"><div class="k">Condiciones</div></div><ul class="cond">
-     <li>El dominio, la cuenta de Meta, la app y el número de WhatsApp quedan a nombre del médico.</li>
+     <li>El dominio queda a nombre del médico y los datos de sus pacientes son suyos${hasAg?'; también la cuenta de Meta y el número de WhatsApp':''}.</li>
+     ${r.fm?'<li>El primer mes de mensualidad es gratis.</li>':''}
+     ${r.fz?'<li>La mensualidad queda congelada por 12 meses desde el inicio.</li>':''}
      <li>${D?`Puedes pagar mes a mes o un año por adelantado; el pago anual tiene ${S.per[iA][2]}% de descuento.`:`Mensualidad en USD, pago ${esc(r.per[0].toLowerCase())}${r.d?` con ${Math.round(r.d*100)}% de descuento ya aplicado`:''}.`}</li>
      <li>Método de pago: ${esc(r.met[0])}${r.tras&&r.com?' (incluye la comisión del método)':''}.</li>
      ${r.inst===2?`<li>Instalación en 2 cuotas de ${usd2(r.setP/2)}: la segunda al mes siguiente.</li>`:''}
-     <li>Los mensajes de recordatorio se envían solo a pacientes que aceptan recibirlos.</li></ul></div>
+     ${hasAg?'<li>Los mensajes de recordatorio se envían solo a pacientes que aceptan recibirlos.</li>':''}</ul></div>
    <div><table>${instRow}${D?'':`<tr><td>Mensualidad</td><td class="n">${usd2(r.mesNet)}</td></tr><tr><td>Periodo</td><td class="n">${esc(r.per[0])} · ${r.m} ${r.m>1?'meses':'mes'}</td></tr>${r.tras&&r.com?`<tr><td>Comisión ${esc(r.met[0])}</td><td class="n">${usd2(r.com)}</td></tr>`:''}`}</table>
-   ${D?'':`<div class="pay"><span>Total a pagar para iniciar</span><b>${usd2(r.total)}</b><small>${ahora?usd2(ahora)+' de instalación + ':''}${usd2(r.mesNet*r.m)} ${r.m>1?`del periodo ${esc(r.per[0].toLowerCase())} (${r.m} meses)`:'del primer mes'}</small></div>`}</div></div>
-   ${D?`<div class="opts"><div class="op"><span>Opción A · Pago mensual</span><b>${usd2(rM.mesNet)}<i>/mes</i></b><p>Para iniciar: <strong>${usd2(rM.total)}</strong><br>${ahora?usd2(ahora)+' de instalación + ':''}primer mes${rM.tras&&rM.com?' + comisión':''}.<br>Luego ${usd2(rM.mesNet)} cada mes.</p></div>
-   <div class="op best"><span>Opción B · Pago anual · ahorra ${S.per[iA][2]}%</span><b>${usd2(rA.mesNet)}<i>/mes</i></b><p>Para iniciar: <strong>${usd2(rA.total)}</strong><br>${ahora?usd2(ahora)+' de instalación + ':''}12 meses (${usd2(rA.mesNet*12)})${rA.tras&&rA.com?' + comisión':''}.<br>Ahorras ${usd2((rM.mesNet-rA.mesNet)*12)} al año.</p></div></div>`:''}
+   ${D?'':`<div class="pay"><span>Total a pagar para iniciar</span><b>${usd2(r.total)}</b><small>${ahora?usd2(ahora)+' de instalación + ':''}${usd2(r.mesNet*r.m-r.free)} ${r.m>1?`del periodo ${esc(r.per[0].toLowerCase())} (${r.m} meses${r.fm?', uno gratis':''})`:(r.fm?'(primer mes gratis)':'del primer mes')}</small></div>`}</div></div>
+   ${D?`<div class="opts"><div class="op"><span>Opción A · Pago mensual</span><b>${usd2(rM.mesNet)}<i>/mes</i></b><p>Para iniciar: <strong>${usd2(rM.total)}</strong><br>${ahora?usd2(ahora)+' de instalación':''}${rM.fm?(ahora?'; primer mes gratis':'Primer mes gratis'):(ahora?' + ':'')+'primer mes'}${rM.tras&&rM.com?' + comisión':''}.<br>Luego ${usd2(rM.mesNet)} cada mes.</p></div>
+   <div class="op best"><span>Opción B · Pago anual · ahorra ${S.per[iA][2]}%</span><b>${usd2(rA.mesNet)}<i>/mes</i></b><p>Para iniciar: <strong>${usd2(rA.total)}</strong><br>${ahora?usd2(ahora)+' de instalación + ':''}${rA.fm?`12 meses con uno gratis (${usd2(rA.mesNet*11)})`:`12 meses (${usd2(rA.mesNet*12)})`}${rA.tras&&rA.com?' + comisión':''}.<br>Ahorras ${usd2((rM.mesNet-rA.mesNet)*12)} al año.</p></div></div>`:''}
    </div>
    <div class="qf"><span>${esc($('brand').value.trim())}</span><span>${esc($('contact').value.trim())}</span></div>`;
 }
 
-const SD={web:'Sitio con consultorios, mapa, WhatsApp y privacidad. Hosting incluido.',dom:'.com a tu nombre, renovación anual incluida.',ag:'Responde, agenda y envía recordatorios con IA.',num:'Línea dedicada para el asistente.',p1:'Tu agenda en panel.tudominio.com, como app.',p2:'Agenda, pacientes y recordatorios, sincronizado.',p3:'Varios médicos, sedes y roles.',int:'Las citas de WhatsApp entran solas al panel.',rb:'12 publicaciones al mes con imágenes con IA.',rp:'20 publicaciones + reels con video con IA.'};
-const SN={web:'Web',dom:'Dominio',ag:'Agente WA',num:'Número',p1:'Dashboard N1',p2:'Dashboard N2',p3:'Dashboard N3',int:'Conexión WA↔Dashboard',rb:'Redes básico',rp:'Redes pro'};
-const PL_PK=[['Presencia',['web','dom']],['Consultorio inteligente',['web','dom','ag','p2','int']],['Completo',['web','dom','ag','p2','int','rb']]];
+const SD={web:'Sitio con consultorios, mapa, WhatsApp y privacidad. Dominio .com a tu nombre y hosting incluidos.',p1:'Tu agenda y tareas en panel.tudominio.com, como app.',p2:'Agenda, tareas, usuario para tu secretaria y avisos.',p3:'Varios médicos, sedes y roles.',hc:'Historias, informes, reposos y récipes con tu membrete.',rb:'12 publicaciones al mes con imágenes con IA.',rp:'20 publicaciones al mes más reels con IA.'};
+const SN={web:'Web',p1:'Panel personal',p2:'Panel consultorio',p3:'Panel clínica',hc:'Historias médicas',rb:'Redes básico',rp:'Redes pro'};
+const PL_PK=[['Presencia',['web'],null],['Consultorio digital',['web','p2','hc'],0],['Consultorio + redes',['web','p2','hc','rb'],1]];
 function priceHTML(){
   const iA=S.per.findIndex(p=>p[1]===12),dA=iA>=0?S.per[iA][2]/100:0;
   const row=k=>{const p=S.p[k];return`<tr><td><b>${esc(p[0])}</b><small>${esc(SD[k]||'')}</small></td><td class="n">${instPrice(k)?usd(instPrice(k)):'Incluida'}</td><td class="n">${usd2(p[2])}</td><td class="n an">${usd2(p[2]*(1-dA))}</td></tr>`};
   const grp=(t,ks)=>`<tr><td colspan="4" style="background:#FBF6E6;font-weight:800;color:#0B1F3A;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px">${t}</td></tr>`+ks.map(row).join('');
-  const pk=PL_PK.map(([n,ks],i)=>{const inst=ks.reduce((a,k)=>a+instPrice(k),0),mes=ks.reduce((a,k)=>a+S.p[k][2],0);
+  const pk=PL_PK.map(([n,ks,pi],i)=>{const q=pi!=null&&S.pk[pi]?S.pk[pi]:[0,0,0,0],inst=ks.reduce((a,k)=>a+instPrice(k),0)-(+q[2]||0),mes=ks.reduce((a,k)=>a+S.p[k][2],0)-(+q[3]||0);
     return`<div class="${i===1?'best':''}"><b>${esc(n)}</b><p>${ks.map(k=>SN[k]).join(' + ')}</p><p style="margin-top:8px">Instalación ${usd(inst)}<br><strong>${usd2(mes)}</strong>/mes · o ${usd2(mes*(1-dA))}/mes anual</p></div>`}).join('');
   const b=esc($('brand').value.trim()||'Mi marca');
-  return`<div class="qh"><div class="br">${b}<small>Web · Agente de WhatsApp · Dashboard · Redes</small></div><div class="tt"><b>${esc($('plT').value.trim()||'Lista de precios')}</b><span>Precios en USD · vigentes hasta ${esc($('plV').value.trim())}</span></div></div><div class="gl"></div>
+  return`<div class="qh"><div class="br">${b}<small>Web · Panel médico · Historias médicas · Redes</small></div><div class="tt"><b>${esc($('plT').value.trim()||'Lista de precios')}</b><span>Precios en USD · vigentes hasta ${esc($('plV').value.trim())}</span></div></div><div class="gl"></div>
   <div class="qb" style="padding-top:20px">
   <table><tr><th style="text-align:left">Servicio</th><th class="n" style="text-align:right">Instalación<br>(pago único)</th><th class="n" style="text-align:right">Pago<br>mensual</th><th class="n" style="text-align:right">Pago anual<br>(por mes, −${Math.round(dA*100)}%)</th></tr>
-  ${grp('Presencia en internet',['web','dom'])}${grp('Agente de WhatsApp',['ag','num'])}${grp('Dashboard (panel médico)',['p1','p2','p3','int'])}${grp('Redes sociales',['rb','rp'])}</table>
+  ${grp('Página web',['web'])}${grp('Panel médico',['p1','p2','p3'])}${grp('Historias médicas',['hc'])}${grp('Redes sociales (extra)',['rb','rp'])}</table>
   <h5>Paquetes sugeridos</h5><div class="pk">${pk}</div>
-  <h5>Cómo funciona</h5><ul class="cond"><li>Elige los servicios que quieras; cada uno se puede contratar por separado.</li><li>La conexión agente ↔ Dashboard requiere el agente y el Dashboard nivel 2 o 3. El número nuevo solo aplica si no tienes un número libre para el agente.</li><li>Pago mensual, o anual por adelantado con ${Math.round(dA*100)}% de descuento. La instalación se paga una sola vez.</li><li>Métodos de pago: ${S.met.map(m=>esc(m[0])).join(', ')}.</li><li>El dominio, la cuenta de Meta y el número de WhatsApp quedan a tu nombre. Con tu elección te preparo un presupuesto personalizado.</li></ul></div>
+  <h5>Cómo funciona</h5><ul class="cond"><li>Elige los servicios que quieras; cada uno se puede contratar por separado.</li><li>Los paquetes tienen precio especial frente a los servicios por separado.</li><li>Pago mensual, o anual por adelantado con ${Math.round(dA*100)}% de descuento. La instalación se paga una sola vez.</li><li>Métodos de pago: ${S.met.map(m=>esc(m[0])).join(', ')}.</li><li>El dominio queda a tu nombre y los datos de tus pacientes son tuyos. Con tu elección te preparo un presupuesto personalizado.</li><li>Próximamente: asistente de WhatsApp conectado al panel.</li></ul></div>
   <div class="qf"><span>${b}</span><span>${esc($('contact').value.trim())}</span></div>`;
 }
 function fitOne(w,d){const k=Math.min(1,($(w).clientWidth-28)/794);$(d).style.transform=`scale(${k})`;$(w).style.height=($(d).offsetHeight*k+28)+'px'}
@@ -484,7 +507,7 @@ $('plPdf').addEventListener('click',()=>dl('pdf','pdoc','Lista-de-precios'));$('
 try{const b=JSON.parse(localStorage.getItem('calc-medicos-brand')||'null');if(b){$('brand').value=b[0];$('contact').value=b[1]}}catch(e){}
 ['brand','contact'].forEach(id=>$(id).addEventListener('input',()=>{try{localStorage.setItem('calc-medicos-brand',JSON.stringify([$('brand').value,$('contact').value]))}catch(e){}}));
 fillSelects();setTables();$('ipct').value=S.instPct;
-['m_web','m_dom','m_ag','m_pan','m_int'].forEach(id=>$(id).checked=true);
+['m_web','m_pan','m_hc'].forEach(id=>$(id).checked=true);
 render();
 }
 </script>
