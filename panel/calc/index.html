@@ -215,10 +215,16 @@ details summary{cursor:pointer;font:700 18px 'Red Hat Display';padding:4px 0;min
   <div class="qwrap" id="qwrap"><div class="qdoc" id="qdoc"></div></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
     <button class="btn" id="dlPdf">Descargar PDF</button><button class="btn" id="dlPng">Descargar PNG</button>
-    <button class="btn alt" id="cp">Copiar texto</button><button class="btn alt" id="cp2">Copiar versión corta para WhatsApp</button></div>
+    <button class="btn alt" id="sv">Guardar presupuesto</button><button class="btn alt" id="cp">Copiar texto</button><button class="btn alt" id="cp2">Copiar versión corta para WhatsApp</button></div>
   <p class="note" id="dlNote">El presupuesto no muestra tus costos ni tu ganancia.</p>
   <pre class="q" id="quote" hidden></pre></div>
 
+<div class="card" id="histCard"><h2>Presupuestos guardados</h2>
+  <p class="note" style="margin:-4px 0 12px">Se guardan solos al descargar o copiar un presupuesto, o con «Guardar presupuesto». Quedan en este navegador: descarga un respaldo de vez en cuando.</p>
+  <div class="row" style="margin-bottom:12px"><label class="f">Buscar médico o número<input type="text" id="hq" placeholder="Ej.: Dra. Pérez"></label></div>
+  <div class="scroll"><table id="hist"></table></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn alt" id="hCsv">Descargar lista (Excel / CSV)</button><button class="btn alt" id="hBak">Descargar respaldo</button><button class="btn alt" id="hImp">Cargar respaldo</button><input type="file" id="hFile" accept="application/json,.json" hidden></div>
+  <p class="note" id="hNote" style="margin:8px 0 0"></p></div>
 <div class="card"><h2>Lista de precios para médicos</h2>
   <p class="note" style="margin:-4px 0 12px">Una hoja con todos los servicios y sus precios (instalación, mensual y anual) para que el médico elija. Usa tus precios actuales.</p>
   <div class="row" style="margin-bottom:12px"><label class="f">Título<input type="text" id="plT" value="Lista de precios 2026"></label><label class="f">Vigente hasta<input type="text" id="plV" value="31 de marzo de 2027"></label></div>
@@ -503,11 +509,58 @@ async function dl(kind,id,name){
   catch(e){toast(e&&e.code==='declined'?'Descarga cancelada':'No se pudo descargar'+(e&&e.code?' ('+e.code+')':''))}}
 $('dlPdf').addEventListener('click',()=>dl('pdf'));$('dlPng').addEventListener('click',()=>dl('png'));
 $('plPdf').addEventListener('click',()=>dl('pdf','pdoc','Lista-de-precios'));$('plPng').addEventListener('click',()=>dl('png','pdoc','Lista-de-precios'));
-{const d=new Date();$('qn').value=`P-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-01`}
+
 try{const b=JSON.parse(localStorage.getItem('calc-medicos-brand')||'null');if(b){$('brand').value=b[0];$('contact').value=b[1]}}catch(e){}
 ['brand','contact'].forEach(id=>$(id).addEventListener('input',()=>{try{localStorage.setItem('calc-medicos-brand',JSON.stringify([$('brand').value,$('contact').value]))}catch(e){}}));
+// ---- historial de presupuestos ----
+const HK='calc-medicos-presupuestos';
+let H=[];try{H=JSON.parse(localStorage.getItem(HK))||[]}catch(e){H=[]}
+const saveH=()=>{try{localStorage.setItem(HK,JSON.stringify(H));return true}catch(e){toast('No se pudo guardar en este navegador');return false}};
+const FIELDS=['cli','esp','pan_n','red_n','per','met','dx','inst','dIp','dIm','citas','rpc','avm','mkt','val','qn'];
+const CHECKS=['m_web','m_pan','m_hc','m_red','m_ag','m_int','m_num','tras','dI','fm','fz','dual'];
+const EST=['Enviado','Aceptado','Rechazado','Borrador'];
+function nextQn(){const d=new Date(),pre=`P-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-`;
+  const ns=H.filter(h=>h.n.startsWith(pre)).map(h=>parseInt(h.n.slice(pre.length))||0);return pre+String((ns.length?Math.max(...ns):0)+1).padStart(2,'0')}
+function snapQ(){const r=calc(sel()),o={f:{},c:{}};FIELDS.forEach(id=>o.f[id]=$(id).value);CHECKS.forEach(id=>o.c[id]=$(id).checked);
+  return{n:$('qn').value.trim()||nextQn(),fecha:new Date().toISOString(),cli:$('cli').value.trim(),esp:$('esp').value.trim(),
+    serv:r.lines.filter(l=>!['msg','ia','pk'].includes(l.k)).map(l=>l.n),inst:r.setP,mes:r.mesNet,total:r.total,per:r.per[0],met:r.met[0],fund:$('fm').checked&&$('dI').checked,form:o}}
+function storeQ(silent){if(!calc(sel()).lines.length){if(!silent)toast('Elige al menos un servicio');return}
+  if(!$('qn').value.trim())$('qn').value=nextQn();
+  {const ex=H.find(h=>h.n===$('qn').value.trim());if(ex&&ex.cli!==$('cli').value.trim())$('qn').value=nextQn()}
+  const q=snapQ(),i=H.findIndex(h=>h.n===q.n);
+  if(i>=0){q.estado=H[i].estado;q.creado=H[i].creado||H[i].fecha;H[i]=q}else{q.estado='Enviado';q.creado=q.fecha;H.unshift(q)}
+  if(saveH()){renderH();if(!silent)toast('Presupuesto '+q.n+' guardado')}}
+function openQ(n){const q=H.find(h=>h.n===n);if(!q)return;
+  Object.entries(q.form.f).forEach(([k,v])=>{if($(k))$(k).value=v});Object.entries(q.form.c).forEach(([k,v])=>{if($(k))$(k).checked=v});
+  render();if($('qwrap').scrollIntoView)$('qwrap').scrollIntoView({behavior:'smooth'});toast('Abierto '+n+' con tus precios actuales')}
+function renderH(){const t=($('hq').value||'').toLowerCase().trim(),L=H.filter(h=>!t||(h.cli+' '+h.n+' '+h.esp).toLowerCase().includes(t));
+  const fd=s=>new Date(s).toLocaleDateString('es-VE',{day:'2-digit',month:'short',year:'numeric'});
+  $('hist').innerHTML=H.length?'<tr><th>N.º</th><th>Fecha</th><th>Médico</th><th>Servicios</th><th class="n">Instalación</th><th class="n">Mensual</th><th>Estado</th><th></th></tr>'+
+   L.map(h=>`<tr><td>${esc(h.n)}${h.fund?'<br><small class="note">Fundador</small>':''}</td><td>${fd(h.creado||h.fecha)}</td><td>${esc(h.cli||'—')}${h.esp?`<br><small class="note">${esc(h.esp)}</small>`:''}</td><td><small>${esc(h.serv.join(', '))}</small></td><td class="n">${usd(h.inst)}</td><td class="n">${usd2(h.mes)}<br><small class="note">${esc(h.per)}</small></td>
+    <td><select data-hs="${esc(h.n)}" aria-label="Estado ${esc(h.n)}" style="min-width:120px">${EST.map(e=>`<option${e===h.estado?' selected':''}>${e}</option>`).join('')}</select></td>
+    <td style="white-space:nowrap"><button class="btn alt" data-ho="${esc(h.n)}" style="padding:8px 12px">Abrir</button> <button class="btn alt" data-hd="${esc(h.n)}" style="padding:8px 12px" aria-label="Borrar ${esc(h.n)}">Borrar</button></td></tr>`).join(''):'<tr><td class="note">Todavía no hay presupuestos guardados.</td></tr>';
+  const ac=H.filter(h=>h.estado==='Aceptado');
+  $('hNote').textContent=H.length?`${H.length} presupuesto${H.length>1?'s':''} · ${ac.length} aceptado${ac.length===1?'':'s'}${ac.length?` (${usd2(ac.reduce((a,h)=>a+h.mes,0))}/mes en total)`:''}.`:''}
+$('hist').addEventListener('click',e=>{const o=e.target.closest('[data-ho]'),d=e.target.closest('[data-hd]');
+  if(o)openQ(o.dataset.ho);
+  if(d&&confirm('¿Borrar el presupuesto '+d.dataset.hd+'?')){H=H.filter(h=>h.n!==d.dataset.hd);saveH();renderH()}});
+$('hist').addEventListener('change',e=>{const s=e.target.closest('[data-hs]');if(!s)return;e.stopPropagation();const h=H.find(x=>x.n===s.dataset.hs);if(h){h.estado=s.value;saveH();renderH()}});
+$('hq').addEventListener('input',e=>{e.stopPropagation();renderH()});
+$('sv').addEventListener('click',()=>storeQ(false));
+['dlPdf','dlPng','cp','cp2'].forEach(id=>$(id).addEventListener('click',()=>storeQ(true),true));
+const saveFile=async(name,data,type)=>{if(!DL){toast('Descarga no disponible en esta vista');return}try{await DL.save({filename:name,data:new Blob([data],{type})});toast('Listo')}catch(e){toast('No se pudo descargar')}};
+$('hCsv').addEventListener('click',()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const rows=[['Número','Fecha','Médico','Especialidad','Servicios','Instalación USD','Mensual USD','Periodo','Método','Total inicial USD','Fundador','Estado']].concat(H.map(h=>[h.n,(h.creado||h.fecha).slice(0,10),h.cli,h.esp,h.serv.join(' + '),h.inst.toFixed(2),h.mes.toFixed(2),h.per,h.met,h.total.toFixed(2),h.fund?'Sí':'No',h.estado]));
+  saveFile('Presupuestos-ServDigiMed.csv','\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv')});
+$('hBak').addEventListener('click',()=>saveFile(`Respaldo-presupuestos-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(H,null,1),'application/json'));
+$('hImp').addEventListener('click',()=>$('hFile').click());
+$('hFile').addEventListener('change',async e=>{e.stopPropagation();const f=e.target.files[0];if(!f)return;
+  try{const a=JSON.parse(await f.text());if(!Array.isArray(a))throw 0;let n=0;a.forEach(q=>{if(q&&q.n&&q.form&&!H.some(h=>h.n===q.n)){H.push(q);n++}});
+    H.sort((x,y)=>(y.creado||y.fecha).localeCompare(x.creado||x.fecha));saveH();renderH();toast(n+' presupuesto(s) cargado(s)')}catch(err){toast('El archivo no es un respaldo válido')}
+  e.target.value=''});
 fillSelects();setTables();$('ipct').value=S.instPct;
 ['m_web','m_pan','m_hc'].forEach(id=>$(id).checked=true);
+$('qn').value=nextQn();renderH();
 render();
 }
 </script>
