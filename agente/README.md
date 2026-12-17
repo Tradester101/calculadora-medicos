@@ -41,5 +41,10 @@ ejemplos - Ver ejemplos de webs
 propuestas - PDF de cada servicio
 privacidad - Datos de tus pacientes
 preguntas - Preguntas frecuentes
+solicitud - Enviar mi solicitud
 contacto - Hablar con nosotros
 ```
+
+## Formulario de solicitud (`api/solicitud.js` + `sitio/solicitud.html`)
+
+La página `servdigimed.morpheus-md.com/solicitud.html` se abre desde la web y, dentro de Telegram, como mini app desde el botón «Enviar mi solicitud» del bot. Envía los datos a `/api/solicitud`, que manda la solicitud completa al chat de `TELEGRAM_ADMIN_CHAT_ID`. Si vino del bot (initData válido), le confirma a la persona en su chat y el aviso trae `#u<id>` para responderle. Campo trampa `sitio_web` contra spam; CORS solo para el dominio del sitio y sus vistas previas.
