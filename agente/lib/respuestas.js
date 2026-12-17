@@ -19,6 +19,13 @@ const LISTA =
   "📋 Historias médicas, informes, reposos y récipes\n" +
   "📱 Manejo de tus redes sociales (extra)";
 
+const NECESITAMOS =
+  "Tu nombre completo, tu logo si lo tienes (si no, podemos diseñarte uno con costo adicional), la ubicación del consultorio, un número de contacto del consultorio o personal, y un correo de contacto.";
+const PAGOS =
+  "Aceptamos varios métodos. Preferimos divisas (Zelle, USDT o efectivo), con descuento, porque los servicios en línea que usamos se pagan en divisas. En bolívares el monto es otro. Puedes pagar mensual o anual.";
+const SOPORTE =
+  `Escríbenos a ${CORREO}, así queda registro de tu solicitud. Respondemos de lunes a viernes, de 8 am a 7 pm.`;
+
 function bienvenida(origen) {
   const saludo = origen === "ESTUDIO"
     ? "¡Hola! 👋 Qué bueno que llegaste desde Instagram. Soy el asistente de ServDigiMed."
@@ -104,10 +111,12 @@ export const R = {
       "<b>🛠️ Cómo trabajamos</b>\n\n" +
       "1. Conversamos: entendemos tu especialidad, tus sedes y cómo atiendes hoy.\n" +
       "2. Eliges tu estilo: web, panel y paleta, con las opciones de la página.\n" +
-      "3. Dominio y diseño: registramos tu dominio a tu nombre y armamos tu web.\n" +
+      "3. Dominio y diseño: te damos opciones de dominio basadas en tu nombre, eliges una y armamos tu web.\n" +
       "4. Configuramos tu web y tu panel: horarios, servicios y mensajes.\n" +
-      "5. Lo revisas: pruebas todo antes de que lo vea cualquier paciente.\n" +
-      "6. Entrega y acompañamiento: te enseñamos a usarlo y ajustamos lo que haga falta.",
+      "5. Probamos que todo funcione y lo revisas antes de que lo vea cualquier paciente.\n" +
+      "6. Entrega y acompañamiento: la primera semana usas tus herramientas nuevas, nos cuentas errores o mejoras y las hacemos.\n\n" +
+      "<b>Tiempo:</b> en promedio 1 semana, a veces menos, según el trabajo.\n\n" +
+      `<b>Qué necesitamos de ti:</b> ${NECESITAMOS}`,
     botones: [[url("🧩 Empezar: arma tu paquete", "#estilos")]],
   },
   ejemplos: {
@@ -143,12 +152,24 @@ export const R = {
   preguntas: {
     text:
       "<b>❓ Preguntas frecuentes</b>\n\n" +
-      "<b>¿El dominio queda a mi nombre?</b> Sí. Te acompañamos en el registro de tunombre.com.\n\n" +
+      "<b>¿Cuánto tarda?</b> En promedio 1 semana, a veces menos, según el trabajo. Antes de entregar hacemos pruebas para verificar que todo funcione.\n\n" +
+      `<b>¿Qué necesitan de mí?</b> ${NECESITAMOS}\n\n` +
+      "<b>¿Cómo se elige el dominio?</b> Te damos opciones basadas en tu nombre y tú eliges, o nos dices el que tienes en mente.\n\n" +
+      "<b>¿Puedo pedir cambios después?</b> Sí. La primera semana te pedimos usar tus herramientas nuevas y anotar errores o mejoras, para corregir lo máximo en pocos intentos.\n\n" +
+      `<b>¿Cómo se paga?</b> ${PAGOS}\n\n` +
+      `<b>¿Y si algo falla?</b> ${SOPORTE}\n\n` +
       "<b>¿Puedo contratar solo la web o solo el panel?</b> Sí. Cada servicio funciona por separado y se puede ampliar después.\n\n" +
-      "<b>¿Puedo cambiar algo después?</b> Sí. Revisas todo antes de que lo vea un paciente y, después de la entrega, ajustamos lo que haga falta.\n\n" +
-      "<b>¿Y las redes sociales?</b> Son un extra opcional. Primero ordenamos tu base digital y luego, si quieres, te ayudamos con tus redes.\n\n" +
+      "<b>¿Y las redes sociales?</b> Son un extra opcional, cuando lo necesites.\n\n" +
       "<b>¿Ya está el asistente de WhatsApp?</b> Todavía no. Llegará próximamente.",
     botones: [[btn("💬 Tengo otra pregunta", "contacto")]],
+  },
+  pagos: {
+    text: `<b>💳 Formas de pago</b>\n\n${PAGOS}\n\nEl monto depende de lo que elijas: arma tu paquete en la web y te enviamos la propuesta.`,
+    botones: [[url("🧩 Arma tu paquete", "#estilos")]],
+  },
+  soporte: {
+    text: `<b>🛟 Soporte</b>\n\n${SOPORTE}`,
+    botones: [],
   },
   contacto: {
     text:
@@ -184,8 +205,10 @@ export const R = {
 const CLAVES = [
   ["whatsapp", /\b(whatsapp|whats app|wasap|asistente virtual|chatbot)\b/],
   ["fundadores", /\bfundador/],
-  ["como_funciona", /\b(como funciona|como trabajan|pasos|proceso|entrega|cuanto tarda|tiempo)\b/],
-  ["precio", /\b(precio|precios|costo|costos|cuesta|cuanto|tarifa|tarifas|pago|pagar)\b/],
+  ["como_funciona", /\b(como funciona|como trabajan|pasos|proceso|entrega|cuanto tarda|tiempo|requisitos|que necesitan|logo)\b/],
+  ["pagos", /\b(pago|pagos|pagar|zelle|usdt|efectivo|divisas|dolares|bolivares|transferencia|mensual|anual)\b/],
+  ["soporte", /\b(soporte|falla|fallas|error|errores|problema|problemas)\b/],
+  ["precio", /\b(precio|precios|costo|costos|cuesta|cuanto|tarifa|tarifas)\b/],
   ["cotizar", /\b(cotiz|presupuesto|paquete)/],
   ["privacidad", /\b(privacidad|seguridad|seguro|segura|datos|confidencial)/],
   ["propuestas", /\b(pdf|propuesta|propuestas|catalogo|folleto)\b/],
