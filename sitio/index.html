@@ -312,7 +312,7 @@ footer .wrap{display:grid;gap:10px}
    <span class="kicker">Clientes fundadores</span>
    <h2 style="margin:0">Condiciones especiales para los primeros médicos</h2>
    <p class="sub">Estamos abriendo cupos para los primeros consultorios. Escríbenos y te contamos las condiciones.</p>
-   <div><a class="btn navy" href="#contacto" data-wa>Quiero ser cliente fundador</a></div>
+   <div><a class="btn navy" href="solicitud?origen=fundadores">Quiero ser cliente fundador</a></div>
   </div>
  </div>
 </section>
@@ -337,7 +337,8 @@ footer .wrap{display:grid;gap:10px}
   <h2>Hablemos de tu consultorio</h2>
   <p class="sub" id="ctc-msg">Cuéntanos tu especialidad y qué te gustaría resolver primero.</p>
   <div class="cta">
-   <a class="btn gold" id="wa-main" href="#contacto" data-wa>Escribir por correo</a>
+   <a class="btn gold" href="solicitud">Enviar mi solicitud</a>
+   <a class="btn line" id="wa-main" href="#contacto" data-wa>Escribir por correo</a>
    <a class="btn line" id="ig-main" href="https://t.me/servdigimed" target="_blank" rel="noopener">Canal de Telegram</a>
   </div>
  </div>
@@ -406,7 +407,7 @@ function mailLink(subject,text){return "mailto:"+CONFIG.email+"?subject="+encode
 function setLinks(){
   $$("[data-wa]").forEach(function(a){a.href=mailLink("Información de ServDigiMed","Hola, quiero información de ServDigiMed.")});
   $$("[data-wa-sel]").forEach(function(a){a.href=mailLink("Mi selección en ServDigiMed",summaryText())});
-  $("#ctc-msg").textContent="Escríbenos por correo ("+CONFIG.email+") o por Telegram. Cuéntanos tu especialidad y qué te gustaría resolver primero.";
+  $("#ctc-msg").textContent="Envía tu solicitud, escríbenos por correo ("+CONFIG.email+") o por Telegram. Cuéntanos tu especialidad y qué te gustaría resolver primero.";
   var ig=$("#ig-main");
   if(CONFIG.telegram){ig.hidden=false;ig.href="https://t.me/"+CONFIG.telegram;ig.target="_blank";ig.rel="noopener"}
 }

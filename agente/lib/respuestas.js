@@ -7,10 +7,14 @@ export const CANAL = "https://t.me/servdigimed";
 
 const url = (texto, ancla) => ({ text: texto, url: `${SITIO}/${ancla}` });
 const btn = (texto, data) => ({ text: texto, callback_data: data });
+export const FORMULARIO = `${SITIO}/solicitud?origen=bot`;
+const app = (texto) => ({ text: texto, web_app: { url: FORMULARIO } });
+const BOTON_SOLICITUD = app("📝 Enviar mi solicitud");
 
 export const MENU = [
   [btn("🩺 Servicios", "servicios"), btn("📋 Historias médicas", "historias")],
   [url("🧩 Arma tu paquete", "#estilos"), btn("💬 Hablar con nosotros", "contacto")],
+  [BOTON_SOLICITUD],
 ];
 
 const LISTA =
@@ -84,7 +88,7 @@ export const R = {
       "En la web eliges el estilo de tu página y de tu panel, la paleta de colores y los servicios que te interesan. " +
       "Al final nos envías tu selección y te respondemos con la propuesta. No es definitivo: lo ajustamos contigo.\n\n" +
       "Los primeros médicos, nuestros clientes fundadores, tienen condiciones especiales.",
-    botones: [[url("🧩 Arma tu paquete", "#estilos")]],
+    botones: [[url("🧩 Arma tu paquete", "#estilos")], [BOTON_SOLICITUD]],
   },
   precio: {
     text:
@@ -98,7 +102,7 @@ export const R = {
       "<b>⭐ Clientes fundadores</b>\n\n" +
       "Estamos abriendo cupos para los primeros consultorios, con condiciones especiales. " +
       "Escríbenos tu nombre y tu especialidad, y te contamos las condiciones.",
-    botones: [[btn("💬 Quiero ser cliente fundador", "contacto")]],
+    botones: [[BOTON_SOLICITUD], [btn("💬 Hablar con nosotros", "contacto")]],
   },
   whatsapp: {
     text:
@@ -171,19 +175,26 @@ export const R = {
     text: `<b>🛟 Soporte</b>\n\n${SOPORTE}`,
     botones: [],
   },
+  solicitud: {
+    text:
+      "<b>📝 Solicita tu propuesta</b>\n\n" +
+      "Toca el botón y llena el formulario con tus datos y lo que te interesa. Toma unos 3 minutos y te escribimos con tu propuesta.\n\n" +
+      "Usamos tus datos solo para preparar tu propuesta y contactarte.",
+    botones: [[BOTON_SOLICITUD]],
+  },
   contacto: {
     text:
       "<b>💬 Hablemos</b>\n\n" +
       "Escríbeme aquí tu nombre, tu especialidad y qué te gustaría resolver primero, y te respondemos por este chat.\n\n" +
       `También puedes escribirnos a ${CORREO}. Las novedades las publicamos en nuestro canal: ${CANAL}`,
-    botones: [],
+    botones: [[BOTON_SOLICITUD]],
   },
   contactoSinEquipo: {
     text:
       "<b>💬 Hablemos</b>\n\n" +
       `Escríbenos a ${CORREO} con tu nombre, tu especialidad y qué te gustaría resolver primero, y te respondemos.\n\n` +
       `Las novedades las publicamos en nuestro canal: ${CANAL}`,
-    botones: [],
+    botones: [[BOTON_SOLICITUD]],
   },
   hola: {
     text: "¡Hola! 👋 ¿En qué te ayudo? Toca una opción o escríbeme lo que buscas.",
@@ -203,6 +214,7 @@ export const R = {
 
 // Palabras clave (sin acentos, en minúsculas). El orden importa: gana la primera que coincide.
 const CLAVES = [
+  ["solicitud", /\b(solicitud|formulario|contratar|contrato|inscribir|inscribirme|registrarme|empezar)\b/],
   ["whatsapp", /\b(whatsapp|whats app|wasap|asistente virtual|chatbot)\b/],
   ["fundadores", /\bfundador/],
   ["como_funciona", /\b(como funciona|como trabajan|pasos|proceso|entrega|cuanto tarda|tiempo|requisitos|que necesitan|logo)\b/],
@@ -225,7 +237,7 @@ const CLAVES = [
 ];
 
 const COMANDOS = ["servicios", "cotizar", "historias", "contacto", "web", "panel", "fundadores",
-  "como_funciona", "ejemplos", "propuestas", "privacidad", "preguntas"];
+  "como_funciona", "ejemplos", "propuestas", "privacidad", "preguntas", "solicitud"];
 
 export const normalizar = (s) =>
   (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
