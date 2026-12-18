@@ -243,6 +243,18 @@ details summary{cursor:pointer;font:700 18px 'Red Hat Display';padding:4px 0;min
   <h3 style="font-size:17px;margin:18px 0 8px">Métodos de pago y periodos</h3>
   <div class="scroll"><table class="set" id="setM"></table></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn alt" id="rst">Restaurar valores de ejemplo</button></div>
+  <h3 style="font-size:17px;margin:22px 0 8px">Copia en Google Drive</h3>
+  <p class="note" style="margin:0 0 8px">Cada presupuesto que guardes, descargues o copies se sube también en PDF y PNG a la carpeta «Presupuestos ServDigiMed» de tu Drive. Se configura una vez en cada navegador:</p>
+  <ol class="note" style="margin:0 0 10px;padding-left:20px">
+   <li>Toca «Copiar código para Drive».</li>
+   <li>Abre script.google.com con la cuenta de Google donde quieres la carpeta, crea un proyecto nuevo, borra lo que trae y pega.</li>
+   <li>Toca Implementar › Nueva implementación › Aplicación web. Ejecutar como: Yo. Quién tiene acceso: Cualquier usuario. Autoriza con tu cuenta.</li>
+   <li>Copia la URL de la aplicación web, pégala abajo y toca «Probar».</li></ol>
+  <div class="row" style="align-items:end"><label class="f">URL de la aplicación web<input type="text" id="drvUrl" placeholder="https://script.google.com/macros/s/…/exec"></label>
+   <label class="f">Clave (la misma del código)<input type="text" id="drvKey"></label></div>
+  <label style="display:flex;gap:10px;align-items:center;margin-top:10px"><input type="checkbox" id="drvOn" checked> Subir la copia a Drive automáticamente</label>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn alt" id="drvCode">Copiar código para Drive</button><button class="btn alt" id="drvTest">Probar</button></div>
+  <p class="note" id="drvNote" style="margin:8px 0 0"></p>
 </details></div>
 <p class="note">Fuentes de los costos de ejemplo: tarifas por mensaje de WhatsApp para «Resto de Latinoamérica» (Meta / SleekFlow, oct. 2026), Vercel Pro $20/mes (vercel.com/pricing) y números de WhatsApp desde unos $3/mes en proveedores como Zernio o Twilio. Meta solo regala números +1 555 para pruebas.</p>
 </main>
@@ -490,6 +502,8 @@ function priceHTML(){
 function fitOne(w,d){const k=Math.min(1,($(w).clientWidth-28)/794);$(d).style.transform=`scale(${k})`;$(w).style.height=($(d).offsetHeight*k+28)+'px'}
 function fitDoc(){fitOne('qwrap','qdoc');if($('pdoc'))fitOne('pwrap','pdoc')}
 const fitRO=new ResizeObserver(fitDoc);fitRO.observe($('qwrap'));fitRO.observe($('pwrap'));
+let snapLk=Promise.resolve();
+function snapL(id){const p=snapLk.then(()=>snap(id));snapLk=p.catch(()=>{});return p}
 async function snap(id){await document.fonts.ready;const d=$(id||'qdoc'),t=d.style.transform;d.style.transform='none';
   try{return await html2canvas(d,{scale:2,backgroundColor:'#ffffff',useCORS:true})}finally{d.style.transform=t;fitDoc()}}
 const fname=ext=>`Presupuesto-${($('cli').value.trim()||'medico').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')}.${ext}`;
@@ -501,7 +515,7 @@ async function dl(kind,id,name){
   if(typeof html2canvas==='undefined'){toast('No cargó el generador de imágenes');return}
   if(!DL){toast('Descarga no disponible en esta vista');return}
   toast('Generando…');
-  try{const c=await snap(id);let data;
+  try{const c=await snapL(id);let data;
     if(kind==='png'){data=await new Promise(res=>c.toBlob(res,'image/png'))}
     else{const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'mm',format:'a4'});const w=210,h=c.height*w/c.width;
       let W=w,H=h,x=0;if(H>297){W=w*297/H;H=297;x=(210-W)/2}pdf.addImage(c.toDataURL('image/jpeg',0.95),'JPEG',x,0,W,H);data=pdf.output('blob')}
@@ -529,14 +543,14 @@ function storeQ(silent){if(!calc(sel()).lines.length){if(!silent)toast('Elige al
   {const ex=H.find(h=>h.n===$('qn').value.trim());if(ex&&ex.cli!==$('cli').value.trim())$('qn').value=nextQn()}
   const q=snapQ(),i=H.findIndex(h=>h.n===q.n);
   if(i>=0){q.estado=H[i].estado;q.creado=H[i].creado||H[i].fecha;H[i]=q}else{q.estado='Enviado';q.creado=q.fecha;H.unshift(q)}
-  if(saveH()){renderH();if(!silent)toast('Presupuesto '+q.n+' guardado')}}
+  if(saveH()){renderH();if(!silent)toast('Presupuesto '+q.n+' guardado');setTimeout(()=>upDrive(q.n),60)}}
 function openQ(n){const q=H.find(h=>h.n===n);if(!q)return;
   Object.entries(q.form.f).forEach(([k,v])=>{if($(k))$(k).value=v});Object.entries(q.form.c).forEach(([k,v])=>{if($(k))$(k).checked=v});
   render();if($('qwrap').scrollIntoView)$('qwrap').scrollIntoView({behavior:'smooth'});toast('Abierto '+n+' con tus precios actuales')}
 function renderH(){const t=($('hq').value||'').toLowerCase().trim(),L=H.filter(h=>!t||(h.cli+' '+h.n+' '+h.esp).toLowerCase().includes(t));
   const fd=s=>new Date(s).toLocaleDateString('es-VE',{day:'2-digit',month:'short',year:'numeric'});
   $('hist').innerHTML=H.length?'<tr><th>N.º</th><th>Fecha</th><th>Médico</th><th>Servicios</th><th class="n">Instalación</th><th class="n">Mensual</th><th>Estado</th><th></th></tr>'+
-   L.map(h=>`<tr><td>${esc(h.n)}${h.fund?'<br><small class="note">Fundador</small>':''}</td><td>${fd(h.creado||h.fecha)}</td><td>${esc(h.cli||'—')}${h.esp?`<br><small class="note">${esc(h.esp)}</small>`:''}</td><td><small>${esc(h.serv.join(', '))}</small></td><td class="n">${usd(h.inst)}</td><td class="n">${usd2(h.mes)}<br><small class="note">${esc(h.per)}</small></td>
+   L.map(h=>`<tr><td>${esc(h.n)}${h.fund?'<br><small class="note">Fundador</small>':''}</td><td>${fd(h.creado||h.fecha)}</td><td>${esc(h.cli||'—')}${h.esp?`<br><small class="note">${esc(h.esp)}</small>`:''}</td><td><small>${esc(h.serv.join(', '))}</small></td><td class="n">${usd(h.inst)}</td><td class="n">${usd2(h.mes)}<br><small class="note">${esc(h.per)}</small>${h.drive?'<br><small class="note">En Drive ✓</small>':''}</td>
     <td><select data-hs="${esc(h.n)}" aria-label="Estado ${esc(h.n)}" style="min-width:120px">${EST.map(e=>`<option${e===h.estado?' selected':''}>${e}</option>`).join('')}</select></td>
     <td style="white-space:nowrap"><button class="btn alt" data-ho="${esc(h.n)}" style="padding:8px 12px">Abrir</button> <button class="btn alt" data-hd="${esc(h.n)}" style="padding:8px 12px" aria-label="Borrar ${esc(h.n)}">Borrar</button></td></tr>`).join(''):'<tr><td class="note">Todavía no hay presupuestos guardados.</td></tr>';
   const ac=H.filter(h=>h.estado==='Aceptado');
@@ -558,6 +572,36 @@ $('hFile').addEventListener('change',async e=>{e.stopPropagation();const f=e.tar
   try{const a=JSON.parse(await f.text());if(!Array.isArray(a))throw 0;let n=0;a.forEach(q=>{if(q&&q.n&&q.form&&!H.some(h=>h.n===q.n)){H.push(q);n++}});
     H.sort((x,y)=>(y.creado||y.fecha).localeCompare(x.creado||x.fecha));saveH();renderH();toast(n+' presupuesto(s) cargado(s)')}catch(err){toast('El archivo no es un respaldo válido')}
   e.target.value=''});
+// ---- copia en Google Drive ----
+const DK='calc-medicos-drive';let DRV={url:'',key:'',on:true};
+try{DRV=Object.assign(DRV,JSON.parse(localStorage.getItem(DK))||{})}catch(e){}
+if(!DRV.key){const a=new Uint8Array(9);crypto.getRandomValues(a);DRV.key='sdm-'+Array.from(a,b=>b.toString(36).padStart(2,'0')).join('').slice(0,14)}
+const saveD=()=>{try{localStorage.setItem(DK,JSON.stringify(DRV))}catch(e){}};saveD();
+$('drvUrl').value=DRV.url;$('drvKey').value=DRV.key;$('drvOn').checked=DRV.on!==false;
+['drvUrl','drvKey'].forEach(id=>$(id).addEventListener('input',e=>{e.stopPropagation();DRV.url=$('drvUrl').value.trim();DRV.key=$('drvKey').value.trim();saveD()}));
+$('drvOn').addEventListener('change',e=>{e.stopPropagation();DRV.on=$('drvOn').checked;saveD()});
+const GS="// ServDigiMed \u00b7 Guarda en tu Drive la copia en PDF y PNG de cada presupuesto de la calculadora.\n// Pega este c\u00f3digo en script.google.com con la cuenta de Google donde quieres la carpeta.\nconst CLAVE = '__CLAVE__';            // la misma clave que aparece en la calculadora (Ajustes)\nconst CARPETA = 'Presupuestos ServDigiMed';\n\nfunction doPost(e) {\n  try {\n    const d = JSON.parse(e.postData.contents);\n    if (d.key !== CLAVE) return out({ ok: false, error: 'La clave no coincide' });\n    const it = DriveApp.getFoldersByName(CARPETA);\n    const carpeta = it.hasNext() ? it.next() : DriveApp.createFolder(CARPETA);\n    if (d.test) return out({ ok: true, folder: carpeta.getUrl() });\n    const nombre = String(d.name || 'Presupuesto').replace(/[\\\\/:*?\"<>|]/g, '-').slice(0, 120);\n    const files = [];\n    [['pdf', 'application/pdf'], ['png', 'image/png']].forEach(function (x) {\n      if (!d[x[0]]) return;\n      const fn = nombre + '.' + x[0];\n      const viejos = carpeta.getFilesByName(fn);\n      while (viejos.hasNext()) viejos.next().setTrashed(true);   // reemplaza la versi\u00f3n anterior\n      const blob = Utilities.newBlob(Utilities.base64Decode(d[x[0]]), x[1], fn);\n      files.push(carpeta.createFile(blob).getUrl());\n    });\n    return out({ ok: true, folder: carpeta.getUrl(), files: files });\n  } catch (err) {\n    return out({ ok: false, error: String(err) });\n  }\n}\n\nfunction out(o) {\n  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);\n}\n";
+$('drvCode').addEventListener('click',()=>{if(!DRV.key){toast('Escribe una clave');return}copy(GS.replace('__CLAVE__',DRV.key.replace(/'/g,'')))});
+const drvOk=u=>/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u);
+async function postD(body){const r=await fetch(DRV.url,{method:'POST',body:JSON.stringify(body)});return r.json()}
+$('drvTest').addEventListener('click',async()=>{if(!drvOk(DRV.url)){$('drvNote').textContent='La URL debe ser la de la aplicación web y terminar en /exec.';return}
+  $('drvNote').textContent='Probando…';
+  try{const j=await postD({key:DRV.key,test:true});$('drvNote').textContent=j.ok?'Conectado. La carpeta «Presupuestos ServDigiMed» está lista en tu Drive.':'Drive respondió: '+(j.error||'error')}
+  catch(e){$('drvNote').textContent='No se pudo conectar. Revisa que la URL sea la de la aplicación web y que el acceso sea «Cualquier usuario».'}});
+const b64=blob=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=rej;f.readAsDataURL(blob)});
+async function upDrive(n){
+  if(!DRV.on||!drvOk(DRV.url)||!DRV.key)return;
+  const h=H.find(x=>x.n===n);if(!h||typeof html2canvas==='undefined'||!window.jspdf)return;
+  const sig=JSON.stringify([h.form,h.inst,h.mes,h.total]);if(h.driveSig===sig)return;
+  try{const c=await snapL('qdoc');
+    const png=await new Promise(r=>c.toBlob(r,'image/png'));
+    const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'mm',format:'a4'});const w=210,ht=c.height*w/c.width;let W=w,Hh=ht,x=0;if(Hh>297){W=w*297/Hh;Hh=297;x=(210-W)/2}
+    pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',x,0,W,Hh);
+    const name=(h.n+' '+(h.cli||'Médico')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 .-]+/g,' ').replace(/\s+/g,' ').trim();
+    const j=await postD({key:DRV.key,name,pdf:await b64(pdf.output('blob')),png:await b64(png)});
+    if(!j.ok)throw new Error(j.error||'error');
+    h.drive=new Date().toISOString();h.driveSig=sig;saveH();renderH();toast('Copia en Drive: '+h.n)}
+  catch(e){toast('No se pudo subir a Drive: '+(e.message||'sin conexión'))}}
 fillSelects();setTables();$('ipct').value=S.instPct;
 ['m_web','m_pan','m_hc'].forEach(id=>$(id).checked=true);
 $('qn').value=nextQn();renderH();
